@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SeoulMate AI — Personalized Seoul Travel Itinerary</title>
+  <style>
+    /* =======================================================================
+       DESIGN TOKENS & RESET (Zero external dependencies)
+       ======================================================================= */
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef1f7;
+      --ink: #161b2e;
+      --muted: #5a647d;
+      --border: #dfe4ef;
+      --primary: #253668;
+      --primary-ink: #ffffff;
+      --accent: #d94645;
+      --accent-soft: #fdecec;
+      --amber-bg: #fff8e6;
+      --amber-border: #f3d285;
+      --amber-ink: #5d3d00;
+      --ok-bg: #e7f7ef;
+      --ok-ink: #136c44;
+      --info-bg: #eaf2ff;
+      --info-ink: #1d4ed8;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 8px 24px rgba(22, 27, 46, 0.06);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input { font-family: inherit; }
+
+    /* =======================================================================
+       HEADER & SNS DISCLAIMER BANNER
+       ======================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(37, 54, 104, 0.2);
+    }
+
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      background: var(--surface-alt);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    .saved-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .saved-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .count-pill {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .sns-banner {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-ink);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .sns-tags {
+      display: inline-flex;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .sns-chip {
+      background: #fff;
+      border: 1px solid var(--amber-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* =======================================================================
+       MAIN LAYOUT
+       ======================================================================= */
+    .grid-layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 410px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid-layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .field-group { margin-bottom: 18px; }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    .duration-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .duration-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .duration-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filters-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .stay-picker {
+      position: relative;
+      margin-top: 10px;
+    }
+
+    .stay-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0 10px;
+    }
+
+    .stay-input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 9px 4px;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .clear-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .stay-dropdown {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      max-height: 240px;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+      z-index: 30;
+    }
+
+    .stay-dropdown.open { display: block; }
+
+    .stay-option {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 9px 12px;
+      text-align: left;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stay-option:last-child { border-bottom: 0; }
+    .stay-option:hover { background: var(--accent-soft); }
+
+    .stay-cluster-tag {
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .primary-cta {
+      width: 100%;
+      border: 0;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--accent), #b93130);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 13px 16px;
+      cursor: pointer;
+      margin-top: 14px;
+      box-shadow: 0 8px 18px rgba(217, 70, 69, 0.25);
+    }
+
+    .primary-cta:hover { filter: brightness(1.04); }
+
+    /* =======================================================================
+       RESULTS, DAY TABS & MINI-MAP
+       ======================================================================= */
+    .results-stack { display: flex; flex-direction: column; gap: 18px; }
+
+    .results-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .results-title { margin: 4px 0 0; font-size: 24px; font-weight: 800; color: var(--primary); }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-match { background: var(--ok-bg); color: var(--ok-ink); }
+    .badge-stay { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid var(--amber-border); }
+    .badge-must { background: var(--accent-soft); color: var(--accent); }
+    .badge-hours { background: var(--info-bg); color: var(--info-ink); }
+    .badge-neutral { background: var(--surface-alt); color: var(--primary); }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .ghost-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ghost-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .day-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .day-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .day-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 250px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: #eef4fa;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .map-svg { width: 100%; height: 100%; display: block; }
+
+    .map-node { cursor: pointer; }
+    .map-node:hover circle { stroke-width: 4; }
+
+    /* =======================================================================
+       NUMBERED ITINERARY CARDS
+       ======================================================================= */
+    .transit-line {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 0 6px 22px;
+      border-left: 2px dashed var(--border);
+      margin-left: 17px;
+    }
+
+    .stop-card {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .stop-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .stop-body { flex: 1; min-width: 0; }
+
+    .stop-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .stop-name { margin: 2px 0; font-size: 18px; font-weight: 800; }
+    .stop-sub { font-size: 13px; color: var(--muted); font-weight: 600; margin-left: 6px; }
+
+    .cameo-line {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+      margin: 2px 0 8px;
+    }
+
+    .stop-desc { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+
+    .tip-box {
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .nearby-toggle {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nearby-list {
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .nearby-list.open { display: flex; }
+
+    .nearby-link {
+      text-decoration: none;
+      font-size: 12px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nearby-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .icon-btn.saved {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* =======================================================================
+       MODAL & TOAST
+       ======================================================================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 20, 36, 0.55);
+      z-index: 60;
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .route-btn { display: block; text-align: center; margin-top: 10px; padding: 11px; border-radius: var(--radius-sm); background: var(--primary); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">SM</div>
+        <div>
+          <div class="brand-title">SeoulMate AI</div>
+          <div class="brand-sub" id="t-subtitle">Personalized Seoul Itinerary for Global Travelers</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" id="btn-lang-en" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="btn-lang-ko" data-lang="ko">한국어</button>
+        </div>
+        <button type="button" class="saved-btn" id="btn-open-saved">
+          <span id="t-saved-label">Saved</span>
+          <span class="count-pill" id="saved-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="sns-banner" role="note">
+      <div id="t-sns-notice">
+        Notice: Recommendations are based on general web information. Please cross-check real-time operating hours, closures, and pop-ups on SNS (Instagram, TikTok, etc.) before visiting.
+      </div>
+      <div class="sns-tags">
+        <span class="sns-chip">Instagram</span>
+        <span class="sns-chip">TikTok</span>
+      </div>
+    </div>
+
+    <div class="grid-layout">
+      <!-- Left: Preference Controls -->
+      <aside class="card">
+        <div class="field-group">
+          <span class="section-label" id="t-label-interests">Interests (Multi-select)</span>
+          <div class="chip-grid" id="interest-chips"></div>
+        </div>
+
+        <div class="field-group">
+          <span class="section-label" id="t-label-duration">Trip Duration</span>
+          <div class="duration-grid" id="duration-buttons"></div>
+        </div>
+
+        <div class="field-group">
+          <label class="section-label" for="trip-date" id="t-label-date">Trip start date</label>
+          <input type="date" id="trip-date" class="duration-btn" style="width:100%" />
+        </div>
+
+        <div class="field-group">
+          <span class="section-label" id="t-label-companion">Companions</span>
+          <div class="chip-grid" id="companion-chips"></div>
+        </div>
+
+        <div class="field-group">
+          <span class="section-label" id="t-label-filters">Helpful Filters</span>
+          <div class="filters-box">
+            <label class="toggle-row">
+              <input type="checkbox" id="filter-veg" />
+              <span id="t-filter-veg">Show vegan restaurants</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="filter-halal" />
+              <span id="t-filter-halal">Show halal restaurants</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="filter-card" />
+              <span id="t-filter-card">Foreign card / Tax refund friendly</span>
+            </label>
+
+            <div class="stay-picker">
+              <span class="section-label" id="t-label-stay">Accommodation (Districts, areas or hotel)</span>
+              <div class="stay-input-wrap">
+                <input
+                  type="text"
+                  id="stay-search"
+                  class="stay-input"
+                  placeholder="Search e.g. 용산구, 마포구, 강남구, Itaewon..."
+                  autocomplete="off"
+                />
+                <button type="button" class="clear-btn" id="stay-clear" aria-label="Clear accommodation">×</button>
+              </div>
+              <div class="stay-dropdown" id="stay-dropdown" role="listbox"></div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="primary-cta" id="btn-generate">Generate Seoul Course</button>
+      </aside>
+
+      <!-- Right: Results -->
+      <main class="results-stack" id="results-root"></main>
+    </div>
+  </div>
+
+  <!-- Saved Spots Modal -->
+  <div class="modal-backdrop" id="saved-modal" aria-hidden="true">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:18px;font-weight:800;" id="t-modal-title">Saved Spots</h3>
+        <button type="button" class="ghost-btn" id="btn-close-saved">✕</button>
+      </div>
+      <div id="saved-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =====================================================================
+      // 1. CONSTANTS & DATA
+      // =====================================================================
+      const STORAGE_KEY = 'seoulmate_ai_saved_spots_v1';
+
+      const DISTRICTS = {
+        Buam: { en: 'Buam & Seochon', ko: '부암·서촌', color: '#4d7c0f', x: 30, y: 34 },
+        Dongdaemun: { en: 'Dongdaemun', ko: '동대문·낙산', color: '#0f766e', x: 74, y: 60 },
+        Yeouido: { en: 'Yeouido & Noryangjin', ko: '여의도·노량진', color: '#1d4ed8', x: 24, y: 144 },
+        Jongno:  { en: 'Jongno',  ko: '종로',   color: '#d94645', x: 38, y: 58 },
+        Euljiro: { en: 'Euljiro', ko: '을지로', color: '#ea580c', x: 48, y: 74 },
+        Yongsan: { en: 'Yongsan', ko: '용산',   color: '#0e9f6e', x: 36, y: 126 },
+        Itaewon: { en: 'Itaewon', ko: '이태원', color: '#db2777', x: 49, y: 114 },
+        Hongdae: { en: 'Hongdae', ko: '홍대',   color: '#d97706', x: 18, y: 92 },
+        Seongsu: { en: 'Seongsu', ko: '성수',   color: '#253668', x: 69, y: 102 },
+        Gangnam: { en: 'Gangnam', ko: '강남',   color: '#7c3aed', x: 63, y: 176 },
+        Jamsil:  { en: 'Jamsil',  ko: '잠실',   color: '#0284c7', x: 86, y: 168 }
+      };
+
+      const SEOUL_25_GU = [
+        { gu: '종로구', en: 'Jongno-gu', cluster: 'Jongno' },
+        { gu: '중구', en: 'Jung-gu', cluster: 'Euljiro' },
+        { gu: '용산구', en: 'Yongsan-gu', cluster: 'Yongsan' },
+        { gu: '성동구', en: 'Seongdong-gu', cluster: 'Seongsu' },
+        { gu: '광진구', en: 'Gwangjin-gu', cluster: 'Seongsu' },
+        { gu: '동대문구', en: 'Dongdaemun-gu', cluster: 'Dongdaemun' },
+        { gu: '중랑구', en: 'Jungnang-gu', cluster: 'Euljiro' },
+        { gu: '성북구', en: 'Seongbuk-gu', cluster: 'Dongdaemun' },
+        { gu: '강북구', en: 'Gangbuk-gu', cluster: 'Jongno' },
+        { gu: '도봉구', en: 'Dobong-gu', cluster: 'Jongno' },
+        { gu: '노원구', en: 'Nowon-gu', cluster: 'Jongno' },
+        { gu: '은평구', en: 'Eunpyeong-gu', cluster: 'Hongdae' },
+        { gu: '서대문구', en: 'Seodaemun-gu', cluster: 'Hongdae' },
+        { gu: '마포구', en: 'Mapo-gu', cluster: 'Hongdae' },
+        { gu: '양천구', en: 'Yangcheon-gu', cluster: 'Hongdae' },
+        { gu: '강서구', en: 'Gangseo-gu', cluster: 'Hongdae' },
+        { gu: '구로구', en: 'Guro-gu', cluster: 'Yongsan' },
+        { gu: '금천구', en: 'Geumcheon-gu', cluster: 'Yongsan' },
+        { gu: '영등포구', en: 'Yeongdeungpo-gu', cluster: 'Yeouido' },
+        { gu: '동작구', en: 'Dongjak-gu', cluster: 'Yeouido' },
+        { gu: '관악구', en: 'Gwanak-gu', cluster: 'Gangnam' },
+        { gu: '서초구', en: 'Seocho-gu', cluster: 'Gangnam' },
+        { gu: '강남구', en: 'Gangnam-gu', cluster: 'Gangnam' },
+        { gu: '송파구', en: 'Songpa-gu', cluster: 'Jamsil' },
+        { gu: '강동구', en: 'Gangdong-gu', cluster: 'Jamsil' }
+      ];
+
+      const INTERESTS = [
+        { id: 'kculture', en: 'K-Culture', ko: 'K-컬처' },
+        { id: 'local', en: 'Local & Popups', ko: '로컬·팝업' },
+        { id: 'hiking', en: 'K-Hiking', ko: 'K-등산' },
+        { id: 'heritage', en: 'Heritage', ko: '전통·역사' },
+        { id: 'shopping', en: 'Shopping & Food', ko: '쇼핑·먹거리' }
+      ];
+
+      const DURATIONS = [
+        { id: 'half', days: 1, spots: 5, en: 'Half Day', ko: '반나절' },
+        { id: 'one', days: 1, spots: 5, en: '1 Day', ko: '당일' },
+        { id: 'two', days: 2, spots: 5, en: '2 Days', ko: '1박 2일' },
+        { id: 'three_plus', days: 4, spots: 5, en: '3+ Days', ko: '3박 4일+' }
+      ];
+
+      const COMPANIONS = [
+        { id: 'solo', en: 'Solo', ko: '혼자' },
+        { id: 'friends', en: 'Friends', ko: '친구' },
+        { id: 'family', en: 'Family', ko: '가족' }
+      ];
+
+      const SPOTS = [
+        {
+          id: 'n_seoul_tower', district: 'Yongsan', must: true,
+          en: 'N Seoul Tower', ko: '남산타워',
+          cameoEn: 'My Love from the Star, Boys Over Flowers, KPop Demon Hunters (film)',
+          cameoKo: '별에서 온 그대, 꽃보다 남자, 케이팝 데몬 헌터스(영화)',
+          hoursEn: '10:00 - 22:30', hoursKo: '10:00 - 22:30',
+          tags: ['kculture', 'hiking'], veg: true, halal: false, card: true, tax: false, duration: 90,
+          descEn: 'Panoramic mountaintop observatory, cable car, and love locks overlooking Seoul.',
+          descKo: '케이블카와 전망대, 사랑의 자물쇠로 유명한 서울 대표 랜드마크입니다.',
+          tipEn: 'Verify cable car wait times on IG/TikTok; T-money works on Namsan buses.',
+          tipKo: '케이블카 대기 현황을 인스타·틱톡으로 확인하고 순환버스는 티머니를 이용하세요.'
+        },
+        {
+          id: 'gwangjang_market', district: 'Jongno', must: true,
+          en: 'Gwangjang Market', ko: '광장시장',
+          cameoEn: 'Street Food: Asia (Netflix docuseries)',
+          cameoKo: '길 위의 셰프들(넷플릭스 다큐)',
+          hoursEn: '09:00 - 22:30', hoursKo: '09:00 - 22:30',
+          tags: ['shopping', 'local', 'heritage'], veg: true, halal: false, card: false, tax: false, duration: 75,
+          descEn: 'Historic market famous for bindaetteok (mung bean pancakes), knife noodles, and kimbap.',
+          descKo: '빈대떡, 칼국수, 마약김밥 등 전통 먹거리가 모인 필수 시장입니다.',
+          tipEn: 'Carry small KRW cash for outdoor stalls; solo counter seating is common.',
+          tipKo: '노점 이용 시 현금(원화)을 준비하고 바 좌석에서 혼밥하기 좋습니다.'
+        },
+        {
+          id: 'gyeongbokgung', district: 'Jongno', must: false,
+          en: 'Gyeongbokgung Palace', ko: '경복궁',
+          cameoEn: 'The Moon Embracing the Sun, Kingdom',
+          cameoKo: '해를 품은 달, 킹덤',
+          hoursEn: '09:00 - 18:00 (Tue closed)', hoursKo: '09:00 - 18:00 (화 휴궁)',
+          tags: ['heritage', 'kculture'], veg: false, halal: false, card: true, tax: false, duration: 90,
+          descEn: 'Joseon dynasty royal palace with guard-changing ceremonies and Hanbok walks.',
+          descKo: '수문장 교대식과 한복 체험이 어우러진 조선 대표 궁궐입니다.',
+          tipEn: 'Hanbok wearers enter free; check seasonal night opening notices.',
+          tipKo: '한복 착용 시 무료 입장이며 야간 개장 일정을 미리 확인하세요.'
+        },
+        {
+          id: 'euljiro_nogari', district: 'Euljiro', must: false,
+          en: 'Euljiro Nogari Alley', ko: '을지로 노가리 골목',
+          cameoEn: '',
+          cameoKo: '',
+          hoursEn: '13:00 - 00:00', hoursKo: '13:00 - 24:00',
+          tags: ['local', 'shopping'], veg: false, halal: false, card: true, tax: false, duration: 85,
+          descEn: 'Retro outdoor beer alley packed with neon signs and grilled dried pollock.',
+          descKo: '레트로 조명 아래 생맥주와 노가리를 즐기는 힙지로 대표 골목입니다.',
+          tipEn: 'Arrive before 18:00 for outdoor tables; check live crowd clips on TikTok.',
+          tipKo: '야외 좌석은 18시 이전 방문이 유리하며 틱톡에서 현장 분위기를 확인하세요.'
+        },
+        {
+          id: 'itaewon_danbam', district: 'Itaewon', must: false,
+          en: 'Itaewon & DanBam Alley', ko: '이태원·단밤 골목',
+          cameoEn: 'Itaewon Class',
+          cameoKo: '이태원 클라쓰',
+          hoursEn: '11:00 - 23:00', hoursKo: '11:00 - 23:00',
+          tags: ['kculture', 'local', 'shopping'], veg: true, halal: true, card: true, tax: true, duration: 90,
+          descEn: 'International district famed for Itaewon Class, Halal dining, and rooftop views.',
+          descKo: '〈이태원 클라쓰〉로 유명한 글로벌 거리로 할랄 맛집과 루프탑이 많습니다.',
+          tipEn: 'Great area for Halal & vegan menus; verify pop-up hours on Instagram.',
+          tipKo: '할랄·비건 선택지가 풍부하며 팝업 영업은 인스타그램으로 확인하세요.'
+        },
+        {
+          id: 'cu_ramyun_hongdae', district: 'Hongdae', must: false,
+          en: 'CU Ramyun Library Hongdae', ko: 'CU 라면 라이브러리 홍대',
+          cameoEn: '',
+          cameoKo: '',
+          hoursEn: '24 Hours', hoursKo: '24시간 운영',
+          tags: ['shopping', 'kculture', 'local'], veg: true, halal: false, card: true, tax: false, duration: 60,
+          descEn: 'Viral convenience store wall with 230+ instant noodles and self-cooking stations.',
+          descKo: '230여 종 라면 진열대와 즉석 조리기로 유명한 체험형 편의점입니다.',
+          tipEn: 'Foreign cards work at checkout; clean your tray at the return station.',
+          tipKo: '해외 카드 결제 가능하며 식사 후 반납대에 용기를 정리해 주세요.'
+        },
+        {
+          id: 'oliveyoung_seongsu', district: 'Seongsu', must: false,
+          en: 'Olive Young N Seongsu', ko: '올리브영N 성수',
+          cameoEn: '',
+          cameoKo: '',
+          hoursEn: '10:00 - 22:00', hoursKo: '10:00 - 22:00',
+          tags: ['shopping', 'kculture', 'local'], veg: true, halal: false, card: true, tax: true, duration: 90,
+          descEn: 'Multi-story K-beauty flagship with skincare testing zones and Musinsa Beauty nearby.',
+          descKo: '스킨케어 체험존과 무신사 뷰티 등 트렌드 매장이 모인 성수 핵심 스폿입니다.',
+          tipEn: 'Bring your physical passport for instant tax refund eligibility.',
+          tipKo: '즉시 환급 안내를 위해 실물 여권을 지참하세요.'
+        },
+        {
+          id: 'coex_library', district: 'Gangnam', must: false,
+          en: 'COEX Starfield Library', ko: '코엑스 별마당도서관',
+          cameoEn: 'Record of Youth',
+          cameoKo: '청춘기록',
+          hoursEn: '10:30 - 22:00', hoursKo: '10:30 - 22:00',
+          tags: ['kculture', 'shopping'], veg: true, halal: false, card: true, tax: true, duration: 75,
+          descEn: 'Towering open bookshelves inside a mall with easy tax-refund shopping.',
+          descKo: '대형 서가 포토존과 쇼핑·택스리펀드가 편리한 실내 명소입니다.',
+          tipEn: 'Great rainy-day backup; confirm event/popup schedules on Instagram.',
+          tipKo: '우천 시 적합하며 행사 일정은 인스타그램에서 확인하세요.'
+        },
+        {
+          id: 'seokchon_lake', district: 'Jamsil', must: false,
+          en: 'Seokchon Lake & Lotte Tower', ko: '석촌호수·롯데월드타워',
+          cameoEn: '',
+          cameoKo: '',
+          hoursEn: '24h (Tower ~22:30)', hoursKo: '24시간 (타워 ~22:30)',
+          tags: ['hiking', 'local', 'kculture'], veg: true, halal: false, card: true, tax: true, duration: 85,
+          descEn: 'Lakeside walking loop framing Lotte World Tower with cafes and bakeries.',
+          descKo: '롯데월드타워 전망과 호수 산책로, 송리단길 카페가 이어지는 코스입니다.',
+          tipEn: 'Sunset and cherry blossom seasons draw heavy crowds—check live clips.',
+          tipKo: '일몰·벚꽃 시즌에는 인파가 많으니 실시간 영상을 참고하세요.'
+        },
+        {id:'bukchon',district:'Jongno',must:false,ko:'북촌한옥마을',en:'Bukchon Hanok Village',hoursKo:'방문 제한시간 확인',hoursEn:'Check visiting hours',tags:['heritage','kculture'],cameoKo:'도깨비, 미스터 션샤인, 선재 업고 튀어',cameoEn:'Goblin, Mr. Sunshine, Lovely Runner',descKo:'한옥 골목 산책. 주민 거주지이니 조용히 관람하세요.',descEn:'Hanok alleys. Residents live here, so keep quiet.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:75},
+        {id:'ikseon',district:'Jongno',must:false,ko:'익선동 한옥거리',en:'Ikseon-dong Hanok Street',hoursKo:'매장별 상이',hoursEn:'Varies by shop',tags:['local','shopping'],cameoKo:'',cameoEn:'',descKo:'한옥을 개조한 카페·편집숍 골목입니다.',descEn:'Cafes and shops in renovated hanok.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:75},
+        {id:'ddp',district:'Dongdaemun',must:false,ko:'동대문디자인플라자(DDP)',en:'Dongdaemun Design Plaza',hoursKo:'10:00 - 20:00',hoursEn:'10:00 - 20:00',tags:['kculture','shopping'],cameoKo:'선재 업고 튀어, 청춘기록, 미지의 서울',cameoEn:'Lovely Runner, Record of Youth, Our Unwritten Seoul',descKo:'곡선형 건축과 전시, 야경 명소입니다.',descEn:'Curved landmark with exhibitions and night views.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:75},
+        {id:'cheonggye',district:'Euljiro',must:false,ko:'청계천',en:'Cheonggyecheon Stream',hoursKo:'상시 개방',hoursEn:'Open all day',tags:['local','hiking'],cameoKo:'',cameoEn:'',descKo:'도심 속 물길 산책로입니다.',descEn:'A walking stream through downtown.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:75},
+        {id:'euljiro_print',district:'Euljiro',must:false,ko:'을지로 힙지로 골목',en:'Hipjiro Alleys',hoursKo:'매장별 상이',hoursEn:'Varies by shop',tags:['local'],cameoKo:'',cameoEn:'',descKo:'인쇄소 골목에 숨은 카페와 바를 찾아보세요.',descEn:'Hidden cafes and bars among print shops.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:75},
+        {id:'nmk',district:'Yongsan',must:false,ko:'국립중앙박물관',en:'National Museum of Korea',hoursKo:'10:00 - 18:00',hoursEn:'10:00 - 18:00',tags:['heritage','kculture'],cameoKo:'',cameoEn:'',descKo:'한국 유물을 한눈에 보는 대표 박물관입니다.',descEn:'Korea’s flagship history museum.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:75},
+        {id:'hybe',district:'Yongsan',must:false,ko:'용리단길',en:'Yongnidan-gil',hoursKo:'매장별 상이',hoursEn:'Varies by shop',tags:['local','shopping'],cameoKo:'',cameoEn:'',descKo:'신용산역 주변의 트렌디한 맛집 거리입니다.',descEn:'Trendy dining street near Sinyongsan.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:75},
+        {id:'war',district:'Yongsan',must:false,ko:'전쟁기념관',en:'War Memorial of Korea',hoursKo:'09:30 - 18:00 (월 휴관)',hoursEn:'09:30 - 18:00 (Mon closed)',tags:['heritage'],cameoKo:'',cameoEn:'',descKo:'한국전쟁과 근현대사를 살펴봅니다.',descEn:'Korean War and modern history.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:75},
+        {id:'haebang',district:'Itaewon',must:false,ko:'해방촌·경리단길',en:'Haebangchon & Gyeongnidan',hoursKo:'매장별 상이',hoursEn:'Varies by shop',tags:['local','hiking'],cameoKo:'',cameoEn:'',descKo:'남산 자락의 언덕 골목과 루프탑입니다.',descEn:'Hillside alleys and rooftops below Namsan.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:75},
+        {id:'leeum',district:'Itaewon',must:false,ko:'리움미술관',en:'Leeum Museum of Art',hoursKo:'10:00 - 18:00 (월 휴관)',hoursEn:'10:00 - 18:00 (Mon closed)',tags:['heritage','kculture'],cameoKo:'',cameoEn:'',descKo:'고미술과 현대미술을 함께 봅니다.',descEn:'Traditional and contemporary art.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:75},
+        {id:'yeonnam',district:'Hongdae',must:false,ko:'연남동 경의선숲길',en:'Yeonnam Forest Park',hoursKo:'상시 개방',hoursEn:'Open all day',tags:['local','hiking'],cameoKo:'',cameoEn:'',descKo:'폐철길 공원을 따라 카페가 이어집니다.',descEn:'A rail-line park lined with cafes.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:75},
+        {id:'mangwon',district:'Hongdae',must:false,ko:'망원시장',en:'Mangwon Market',hoursKo:'10:00 - 20:00',hoursEn:'10:00 - 20:00',tags:['shopping','local'],cameoKo:'',cameoEn:'',descKo:'현지인이 즐기는 먹거리 시장입니다.',descEn:'A food market locals love.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:75},
+        {id:'seoulforest',district:'Seongsu',must:false,ko:'서울숲',en:'Seoul Forest',hoursKo:'상시 개방',hoursEn:'Open all day',tags:['hiking','local'],cameoKo:'',cameoEn:'',descKo:'성수 카페거리와 가까운 큰 공원입니다.',descEn:'A large park near Seongsu cafes.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:75},
+        {id:'nakwon',district:'Seongsu',must:false,ko:'성수낙낙',en:'Seongsu Nakk Nakk',hoursKo:'매장별 상이',hoursEn:'Varies by shop',tags:['local','kculture'],cameoKo:'미지의 서울',cameoEn:'Our Unwritten Seoul',descKo:'옛 창고를 바꾼 복합문화공간입니다.',descEn:'A warehouse turned culture space.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:75},
+        {id:'bongeun',district:'Gangnam',must:false,ko:'봉은사',en:'Bongeunsa Temple',hoursKo:'새벽 - 저녁',hoursEn:'Dawn - evening',tags:['heritage'],cameoKo:'',cameoEn:'',descKo:'빌딩 숲 맞은편의 천년 고찰입니다.',descEn:'An ancient temple facing skyscrapers.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:75},
+        {id:'garosu',district:'Gangnam',must:false,ko:'신사동 가로수길',en:'Garosu-gil',hoursKo:'매장별 상이',hoursEn:'Varies by shop',tags:['shopping','local'],cameoKo:'',cameoEn:'',descKo:'은행나무 길의 패션·뷰티 거리입니다.',descEn:'Ginkgo-lined fashion and beauty street.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:75},
+        {id:'lotteworld',district:'Jamsil',must:false,ko:'롯데월드 어드벤처',en:'Lotte World Adventure',hoursKo:'운영시간 날짜별 상이',hoursEn:'Varies by date',tags:['kculture'],cameoKo:'천국의 계단',cameoEn:'Stairway to Heaven',descKo:'실내외 테마파크입니다.',descEn:'Indoor and outdoor theme park.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:75},
+        {id:'olympic',district:'Jamsil',must:false,ko:'올림픽공원',en:'Olympic Park',hoursKo:'05:00 - 22:00',hoursEn:'05:00 - 22:00',tags:['hiking','local'],cameoKo:'',cameoEn:'',descKo:'넓은 잔디와 산책로가 있습니다.',descEn:'Wide lawns and walking trails.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:75},
+        {id:'insadong',district:'Jongno',must:false,ko:'인사동 거리',en:'Insadong Street',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['heritage','shopping'],cameoKo:'',cameoEn:'',descKo:'전통 공예품과 찻집이 모인 거리입니다.',descEn:'Traditional crafts and teahouses.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'myeongdong',district:'Euljiro',must:false,ko:'명동거리',en:'Myeongdong Street',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['shopping','local'],cameoKo:'',cameoEn:'',descKo:'뷰티 매장과 길거리 음식이 모여 있습니다.',descEn:'Beauty stores and street food.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'yongsanpark',district:'Yongsan',must:false,ko:'용산가족공원',en:'Yongsan Family Park',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['hiking','local'],cameoKo:'',cameoEn:'',descKo:'박물관 옆의 한적한 산책 공원입니다.',descEn:'A quiet park beside the museum.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'hannam',district:'Itaewon',must:false,ko:'한남동 카페거리',en:'Hannam-dong Cafe Street',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['local','shopping'],cameoKo:'',cameoEn:'',descKo:'편집숍과 카페가 이어지는 골목입니다.',descEn:'Boutiques and cafes.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'antique',district:'Itaewon',must:false,ko:'이태원 앤틱가구거리',en:'Itaewon Antique Furniture Street',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['heritage','shopping'],cameoKo:'',cameoEn:'',descKo:'빈티지 가구와 소품을 구경합니다.',descEn:'Vintage furniture and curios.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'hongstreet',district:'Hongdae',must:false,ko:'홍대 걷고싶은거리',en:'Hongdae Walking Street',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['kculture','local'],cameoKo:'',cameoEn:'',descKo:'버스킹과 젊은 분위기를 즐깁니다.',descEn:'Busking and youth culture.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'hapjeong',district:'Hongdae',must:false,ko:'합정 카페거리',en:'Hapjeong Cafe Street',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['local','shopping'],cameoKo:'',cameoEn:'',descKo:'개성 있는 카페와 서점이 있습니다.',descEn:'Independent cafes and bookshops.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'yeonmu',district:'Seongsu',must:false,ko:'성수 연무장길',en:'Yeonmujang-gil',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['local','shopping'],cameoKo:'',cameoEn:'',descKo:'팝업스토어가 자주 열리는 거리입니다.',descEn:'A street known for pop-ups.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'ttukseom',district:'Seongsu',must:false,ko:'뚝섬한강공원',en:'Ttukseom Hangang Park',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['hiking','local'],cameoKo:'',cameoEn:'',descKo:'한강을 보며 쉬어가기 좋습니다.',descEn:'Relax by the Han River.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'rodeo',district:'Gangnam',must:false,ko:'압구정 로데오거리',en:'Apgujeong Rodeo Street',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['shopping','kculture'],cameoKo:'',cameoEn:'',descKo:'패션 매장과 맛집이 모인 거리입니다.',descEn:'Fashion shops and dining.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'seonjeong',district:'Gangnam',must:false,ko:'선정릉',en:'Seonjeongneung Royal Tombs',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['heritage','hiking'],cameoKo:'',cameoEn:'',descKo:'도심 속 조선 왕릉 숲길입니다.',descEn:'Royal tombs and wooded paths.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'songridan',district:'Jamsil',must:false,ko:'송리단길',en:'Songnidan-gil',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['local','shopping'],cameoKo:'',cameoEn:'',descKo:'석촌호수 인근의 카페 골목입니다.',descEn:'Cafe alleys near Seokchon Lake.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'lottemall',district:'Jamsil',must:false,ko:'롯데월드몰',en:'Lotte World Mall',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['shopping','kculture'],cameoKo:'',cameoEn:'',descKo:'쇼핑과 식사를 실내에서 즐깁니다.',descEn:'Indoor shopping and dining.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'jahamun',district:'Buam',must:false,ko:'자하문터널',en:'Jahamun Tunnel',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['kculture','local'],cameoKo:'기생충',cameoEn:'Parasite',descKo:'영화 속 폭우 귀갓길 장면의 계단과 터널입니다. 차량 통행에 주의하세요.',descEn:'The tunnel and stairs from the rainstorm scene. Watch for traffic.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'yundong',district:'Buam',must:false,ko:'윤동주문학관',en:'Yun Dong-ju Literature House',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['heritage'],cameoKo:'',cameoEn:'',descKo:'시인 윤동주를 기리는 작은 문학관입니다.',descEn:'A small museum honoring poet Yun Dong-ju.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'seokpa',district:'Buam',must:false,ko:'석파정 서울미술관',en:'Seokpajeong & Seoul Museum',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['heritage','kculture'],cameoKo:'',cameoEn:'',descKo:'미술관과 옛 별서 정원을 함께 봅니다.',descEn:'An art museum with a historic garden.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'tongin',district:'Buam',must:false,ko:'통인시장',en:'Tongin Market',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['shopping','local'],cameoKo:'',cameoEn:'',descKo:'서촌의 정겨운 골목 시장입니다.',descEn:'A friendly alley market in Seochon.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'suseong',district:'Buam',must:false,ko:'수성동계곡',en:'Suseong-dong Valley',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['hiking','local'],cameoKo:'',cameoEn:'',descKo:'인왕산 자락의 짧은 산책 코스입니다.',descEn:'A short walk at the foot of Inwangsan.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'naksan',district:'Dongdaemun',must:false,ko:'낙산공원',en:'Naksan Park',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['hiking','heritage','kculture'],cameoKo:'',cameoEn:'',descKo:'성곽길 따라 서울 야경을 봅니다.',descEn:'City views along the fortress wall.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'heunginji',district:'Dongdaemun',must:false,ko:'흥인지문(동대문)',en:'Heunginjimun Gate',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['heritage'],cameoKo:'',cameoEn:'',descKo:'한양도성의 동쪽 대문입니다.',descEn:'The eastern gate of old Seoul.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'daehakro',district:'Dongdaemun',must:false,ko:'대학로',en:'Daehangno Theater Street',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['kculture','local'],cameoKo:'',cameoEn:'',descKo:'소극장과 거리 문화의 중심지입니다.',descEn:'Small theaters and street culture.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'dakhanmari',district:'Dongdaemun',must:false,ko:'동대문 닭한마리 골목',en:'Dakhanmari Alley',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['shopping','local'],cameoKo:'',cameoEn:'',descKo:'닭 한 마리를 끓여 먹는 노포 골목입니다.',descEn:'Old restaurants serving whole-chicken hotpot.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'noryangjin',district:'Yeouido',must:false,ko:'노량진 수산시장',en:'Noryangjin Fish Market',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['shopping','local','kculture'],cameoKo:'',cameoEn:'',descKo:'해산물을 고르고 식당에서 바로 맛봅니다.',descEn:'Pick fresh seafood and have it prepared on site.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'yeouidopark',district:'Yeouido',must:false,ko:'여의도 한강공원',en:'Yeouido Hangang Park',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['hiking','local','kculture'],cameoKo:'',cameoEn:'',descKo:'한강 피크닉 명소입니다.',descEn:'A favorite riverside picnic spot.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'hyundai',district:'Yeouido',must:false,ko:'더현대 서울',en:'The Hyundai Seoul',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['shopping','kculture'],cameoKo:'',cameoEn:'',descKo:'팝업과 실내 정원이 있는 백화점입니다.',descEn:'A department store with pop-ups and indoor gardens.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'seonyudo',district:'Yeouido',must:false,ko:'선유도공원',en:'Seonyudo Park',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['hiking','local'],cameoKo:'',cameoEn:'',descKo:'옛 정수장을 바꾼 한강 섬 공원입니다.',descEn:'A river island park in a former water plant.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'ifc',district:'Yeouido',must:false,ko:'IFC몰',en:'IFC Mall',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['shopping'],cameoKo:'',cameoEn:'',descKo:'여의도역과 연결된 실내 쇼핑몰입니다.',descEn:'An indoor mall linked to Yeouido Station.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60},
+        {id:'namdaemun',district:'Euljiro',must:false,ko:'남대문시장',en:'Namdaemun Market',hoursKo:'방문 전 확인',hoursEn:'Check before visiting',tags:['shopping','heritage'],cameoKo:'',cameoEn:'',descKo:'서울의 오래된 대형 전통시장입니다.',descEn:'One of Seoul’s oldest large markets.',tipKo:'',tipEn:'',veg:false,halal:false,card:true,tax:false,duration:60}
+      ];
+
+      // [ko, en, Google place id, road/area, straight-line metres from the sight]
+      const NEARBY = {"n_seoul_tower":[["해방촌닭","Haebangchondak","ChIJkUlNKsejfDUR7CwW83dt_WE","용산구 신흥로",730],["카페 i.O 남산타워","Cafe i.O","ChIJk_bwK0OjfDURVadkhqsJiMM","남산서울타워",230],["르슈망","Le Chemin","ChIJVVKq3pqjfDURCY0daCvAVx0","용산구 신흥로",760]],"gwangjang_market":[["누이네육회빈대떡","Nuine Yukhoe Bindaetteok","ChIJZxyHpMSjfDUReNoy9cSltdQ","종로구 광장시장",140],["어니언 광장시장","Onion Gwangjang","ChIJ2w7xR_CjfDURFmGWexViv-Q","종로구 청계천로 215",170],["123젤라또 광장시장","123 Gelato","ChIJrUrsHQCjfDURs9pGgkac2XU","종로구 동호로",180]],"gyeongbokgung":[["연남토마 북촌점","Yeonnam Toma Bukchon","ChIJXyd7bsSifDURkIJ_7n24nww","종로구 북촌로5길",510],["인텔리젠시아 서촌","Intelligentsia Seochon","ChIJ8Xo3YBmjfDURkGPZ7R0JyYc","종로구 자하문로 34",470],["통인스윗","Tongin Sweet","ChIJrSGcHAajfDURiIUgvy4SI20","종로구 통인동",650]],"bukchon":[["스낵서울 삼청동","Snack Seoul","ChIJ4duWsDSjfDURoeGEJSQgAVw","종로구 팔판길",220],["오설록 티하우스 북촌","Osulloc Tea House","ChIJx3KYRuSjfDURTmn2MdETH0k","종로구 북촌로 45",200],["자이소 안국","Jaiso Anguk","ChIJ3fN5LQCjfDURlVJUyFhM52E","종로구 북촌로 10",570]],"ikseon":[["인사동수제비","Insadong Sujebi","ChIJRV_Dy8KifDURgKpYPHbdobc","종로구 인사동8길",310],["어니언 안국","Cafe Onion Anguk","ChIJLXL2BvijfDURmTrYFPQIGUc","종로구 계동길 5",450],["자이소 안국","Jaiso Anguk","ChIJ3fN5LQCjfDURlVJUyFhM52E","종로구 북촌로 10",500]],"insadong":[["인사동수제비","Insadong Sujebi","ChIJRV_Dy8KifDURgKpYPHbdobc","종로구 인사동8길",40],["컴포타블 안국","Komfortabel Anguk","ChIJa-Iz4B-jfDURL9MfTRzyXhQ","종로구 윤보선길",310],["쫀디펍","Jjondi Pub","ChIJT1SXM_ajfDUR8JQ18cPWn3I","종로구 윤보선길",260]],"euljiro_nogari":[["골수 감자탕 을지로","Golsu Gamjatang","ChIJ0SOlCHGjfDURhBdmfEsv1As","중구 을지로14길",140],["카페 코인 명동","Cafe Coin","ChIJk00ySfCifDURS-iJGvInYg4","중구 명동6길",770],["오뷔르 베이커리","Ovur Bakery","ChIJ1-hmZFmjfDURNSfDg0bHocM","중구 수표로10길",320]],"cheonggye":[["삼봉도담","Sambong Dodam","ChIJYTfhViujfDURNObXt6pGbyQ","종로구 우정국로",540],["카페 코인 명동","Cafe Coin","ChIJk00ySfCifDURS-iJGvInYg4","중구 명동6길",850],["적당 을지로","JeokDang","ChIJCaQ_972jfDURvmpIsdmoT0Q","중구 을지로 29",370]],"euljiro_print":[["골수 감자탕 을지로","Golsu Gamjatang","ChIJ0SOlCHGjfDURhBdmfEsv1As","중구 을지로14길",20],["카페 코인 명동","Cafe Coin","ChIJk00ySfCifDURS-iJGvInYg4","중구 명동6길",790],["오뷔르 베이커리","Ovur Bakery","ChIJ1-hmZFmjfDURNSfDg0bHocM","중구 수표로10길",210]],"myeongdong":[["미미면가","Mimi Myeonga","ChIJ0STTHwCjfDURTD6pRNA1-hg","중구 명동8가길",320],["카페 코인 명동","Cafe Coin","ChIJk00ySfCifDURS-iJGvInYg4","중구 명동6길",110],["적당 을지로","JeokDang","ChIJCaQ_972jfDURvmpIsdmoT0Q","중구 을지로 29",470]],"namdaemun":[["남대문 돈까스","Namdaemun Tonkatsu","ChIJcZW58_SifDURcOIpYAKIFXM","중구 남대문시장길",160],["카페 코인 명동","Cafe Coin","ChIJk00ySfCifDURS-iJGvInYg4","중구 명동6길",710],["적당 을지로","JeokDang","ChIJCaQ_972jfDURvmpIsdmoT0Q","중구 을지로 29",870]],"ddp":[["도깨비불고기","Dokkaebi Bulgogi","ChIJP4auLSOjfDUR90oUdTMFCfc","중구 을지로43길",190],["정그리다","Jeonggeurida","ChIJaTTIe6ejfDURo-TQQHxrpXk","종로구 낙산성곽길",550],["베이커리텐","Bakery Ten","ChIJqZW0ij2jfDURJ1qtKa4VGnA","중구 다산로33길",430]],"naksan":[["고봉당 혜화","Gobongdang","ChIJz_LFDQ2jfDUR2mLP_BOhLoc","종로구 대명1길",660],["카페 개뿔","Cafe Gaebbul","ChIJMVxe_DGjfDURXMKnNuhxJAc","종로구 낙산성곽서1길",280],["메리그린","Merry Green","ChIJ3Qfd9P-jfDURovUFQzVisq0","종로구 대학로11길",780]],"heunginji":[["도깨비불고기","Dokkaebi Bulgogi","ChIJP4auLSOjfDUR90oUdTMFCfc","중구 을지로43길",410],["정그리다","Jeonggeurida","ChIJaTTIe6ejfDURo-TQQHxrpXk","종로구 낙산성곽길",70],["123젤라또 광장시장","123 Gelato","ChIJrUrsHQCjfDURs9pGgkac2XU","종로구 동호로",700]],"daehakro":[["고봉당 혜화","Gobongdang","ChIJz_LFDQ2jfDUR2mLP_BOhLoc","종로구 대명1길",150],["콘크리트 팔레트","Concrete Palette","ChIJlek1tbajfDUR8MDpNFt4ilw","종로구 대학로 125",40],["메리그린","Merry Green","ChIJ3Qfd9P-jfDURovUFQzVisq0","종로구 대학로11길",250]],"dakhanmari":[["도깨비불고기","Dokkaebi Bulgogi","ChIJP4auLSOjfDUR90oUdTMFCfc","중구 을지로43길",340],["정그리다","Jeonggeurida","ChIJaTTIe6ejfDURo-TQQHxrpXk","종로구 낙산성곽길",380],["123젤라또 광장시장","123 Gelato","ChIJrUrsHQCjfDURs9pGgkac2XU","종로구 동호로",380]],"jahamun":[["소소한풍경","Sosohan Punggyeong","ChIJfedh9LGifDURp1ZBzdT5y_Q","종로구 자하문로40길",200],["클럽에스프레소","Club Espresso","ChIJP4ijwbGifDUR1CEL2t4zaew","종로구 창의문로 132",190],["라프랏","LAPRAT","ChIJm8OoI4mjfDURCGijv-5WxJk","종로구 부암동",570]],"yundong":[["소소한풍경","Sosohan Punggyeong","ChIJfedh9LGifDURp1ZBzdT5y_Q","종로구 자하문로40길",160],["클럽에스프레소","Club Espresso","ChIJP4ijwbGifDUR1CEL2t4zaew","종로구 창의문로 132",80],["라프랏","LAPRAT","ChIJm8OoI4mjfDURCGijv-5WxJk","종로구 부암동",760]],"seokpa":[["소소한풍경","Sosohan Punggyeong","ChIJfedh9LGifDURp1ZBzdT5y_Q","종로구 자하문로40길",370],["클럽에스프레소","Club Espresso","ChIJP4ijwbGifDUR1CEL2t4zaew","종로구 창의문로 132",350],["라프랏","LAPRAT","ChIJm8OoI4mjfDURCGijv-5WxJk","종로구 부암동",580]],"tongin":[["서촌식당","Seochon Sikdang","ChIJk3SfLzqjfDUR3kpZIlmXeQE","종로구 옥인동",80],["인텔리젠시아 서촌","Intelligentsia Seochon","ChIJ8Xo3YBmjfDURkGPZ7R0JyYc","종로구 자하문로 34",250],["통인스윗","Tongin Sweet","ChIJrSGcHAajfDURiIUgvy4SI20","종로구 통인동",120]],"suseong":[["서촌식당","Seochon Sikdang","ChIJk3SfLzqjfDUR3kpZIlmXeQE","종로구 옥인동",460],["인텔리젠시아 서촌","Intelligentsia Seochon","ChIJ8Xo3YBmjfDURkGPZ7R0JyYc","종로구 자하문로 34",650],["통인스윗","Tongin Sweet","ChIJrSGcHAajfDURiIUgvy4SI20","종로구 통인동",450]],"nmk":[["카페멜랑","Cafe Melange Brunch","ChIJAVUhvl2hfDURH91L65-zWTI","용산구 이촌동",1170],["카페 아티제 동부이촌","Cafe Artisee Ichon","ChIJWzXxKvShfDURRGlAcuHaW4s","용산구 이촌로 278",650],["바게티 용산","Bagetti","ChIJn3KJRgCjfDURNKmkSHQ4X_Q","용산구 한강대로40길",990]],"hybe":[["현선이네 용산","Hyunsunine Tteokbokki","ChIJdTzCvxyifDURTAkVGkH-TO8","용산구 한강대로39길",170],["도토리 용산","Dotori Yongsan","ChIJn-vMImGjfDURrcUXrmSpLVw","용산구 한강대로52길",220],["바게티 용산","Bagetti","ChIJn3KJRgCjfDURNKmkSHQ4X_Q","용산구 한강대로40길",130]],"war":[["현선이네 용산","Hyunsunine Tteokbokki","ChIJdTzCvxyifDURTAkVGkH-TO8","용산구 한강대로39길",910],["도토리 용산","Dotori Yongsan","ChIJn-vMImGjfDURrcUXrmSpLVw","용산구 한강대로52길",640],["테디뵈르하우스 용산","Teddy Beurre House","ChIJMwGXZaKjfDUReQrMXejDmcc","용산구 한강대로40가길",670]],"yongsanpark":[["카페멜랑","Cafe Melange Brunch","ChIJAVUhvl2hfDURH91L65-zWTI","용산구 이촌동",1200],["카페 아티제 동부이촌","Cafe Artisee Ichon","ChIJWzXxKvShfDURRGlAcuHaW4s","용산구 이촌로 278",620],["바게티 용산","Bagetti","ChIJn3KJRgCjfDURNKmkSHQ4X_Q","용산구 한강대로40길",1370]],"itaewon_danbam":[["타닥타닥 솥밥","Tadak Tadak Pot Rice","ChIJlTBwXQSjfDUR40ZE_CDAaQI","용산구 이태원로45길",450],["맥심플랜트","Maxim Plant","ChIJ-9VNi1GjfDURDUg_MSuPYc8","용산구 이태원로 250",620],["알페도","Alpedo","ChIJOwfOh-WjfDURXhIUy7sp5NQ","용산구 이태원로 174",130]],"haebang":[["해방촌닭","Haebangchondak","ChIJkUlNKsejfDUR7CwW83dt_WE","용산구 신흥로",400],["해방공원 HB01","HB01 Cafe","ChIJ95FSaumjfDURQAo-hIcmv0Q","용산구 신흥로",410],["트람 해방촌","Tram Haebangchon","ChIJLzRarByjfDURR1VtJGeEVGI","용산구 신흥로",370]],"leeum":[["난포 한남","Nanpo Hannam","ChIJ-7hxGyGjfDURoWHDMw9NZiI","용산구 이태원로49길",150],["맥심플랜트","Maxim Plant","ChIJ-9VNi1GjfDURDUg_MSuPYc8","용산구 이태원로 250",230],["레종데트르","Raison d’être","ChIJv0DE8dKjfDURCS4ZcTaIu1Q","용산구 이태원로42길",250]],"hannam":[["난포 한남","Nanpo Hannam","ChIJ-7hxGyGjfDURoWHDMw9NZiI","용산구 이태원로49길",110],["맥심플랜트","Maxim Plant","ChIJ-9VNi1GjfDURDUg_MSuPYc8","용산구 이태원로 250",60],["레종데트르","Raison d’être","ChIJv0DE8dKjfDURCS4ZcTaIu1Q","용산구 이태원로42길",110]],"antique":[["타닥타닥 솥밥","Tadak Tadak Pot Rice","ChIJlTBwXQSjfDUR40ZE_CDAaQI","용산구 이태원로45길",530],["맥심플랜트","Maxim Plant","ChIJ-9VNi1GjfDURDUg_MSuPYc8","용산구 이태원로 250",690],["알페도","Alpedo","ChIJOwfOh-WjfDURXhIUy7sp5NQ","용산구 이태원로 174",280]],"cu_ramyun_hongdae":[["미쓰족발 홍대","Myth Jokbal","ChIJeX9fGsOYfDUR0fW_Af-GMjQ","마포구 어울마당로",100],["센트럴사이트 연남","Centralsite Coffee","ChIJ6Zz-vuWZfDURg2waFm-VEZ4","마포구 연희로",800],["레또르떼 연남","Le Torte","ChIJnTMSdeiYfDURwNwO4vsoGEY","마포구 연남동",600]],"yeonnam":[["오이지 연남","Oiji Yeonnam","ChIJdSF748OZfDUR_c2YsqRUEcs","마포구 연희로1길",70],["센트럴사이트 연남","Centralsite Coffee","ChIJ6Zz-vuWZfDURg2waFm-VEZ4","마포구 연희로",240],["레또르떼 연남","Le Torte","ChIJnTMSdeiYfDURwNwO4vsoGEY","마포구 연남동",270]],"mangwon":[["대게특별시 망원시장","Crabcity","ChIJHbALKk2ZfDURlENPvFTBRp4","마포구 망원동",100],["픽트로스터리 망원","Pict Roastery","ChIJUbHAyg-ZfDURQmr5TlDshig","마포구 월드컵로23길",110],["두두리두팡","Duduri Dupang","ChIJm46g5qSZfDUR5aIjp-Z4zdE","마포구 월드컵로23길",200]],"hongstreet":[["미쓰족발 홍대","Myth Jokbal","ChIJeX9fGsOYfDUR0fW_Af-GMjQ","마포구 어울마당로",200],["센트럴사이트 연남","Centralsite Coffee","ChIJ6Zz-vuWZfDURg2waFm-VEZ4","마포구 연희로",910],["레또르떼 연남","Le Torte","ChIJnTMSdeiYfDURwNwO4vsoGEY","마포구 연남동",710]],"hapjeong":[["각시보쌈","Gaksi Bossam","ChIJN3SwztWYfDURermP-vvhkrk","마포구 성지길",220],["블러 합정","Blurr","ChIJjcKT-YqZfDURjF5QpLFWiVs","마포구 합정동",500],["두두리두팡","Duduri Dupang","ChIJm46g5qSZfDUR5aIjp-Z4zdE","마포구 월드컵로23길",980]],"oliveyoung_seongsu":[["웅칼국수 성수","Woongkal Noodle","ChIJJzdUa6SlfDURdFlv9bm25cQ","성동구 아차산로",140],["루프 성수","Looop Cafe","ChIJhTmvJC2lfDUR-kPpC4EExKw","성동구 연무장5길",310],["아쿠아산타 성수","Aqua Santa","ChIJDbaCQXilfDURzGP4JG5vOnQ","성동구 연무장길 81",380]],"seoulforest":[["늘봄숯불갈비 서울숲","Neulbom Galbi","ChIJJZr8N1SlfDURaBZmsRVnQ3I","성동구 왕십리로5길",680],["하이라인 성수","Highline","ChIJqzFI6XKlfDURAVFt9IfmxoE","성동구 성덕정9길",1260],["라프레 성수","Rafre Fruit Dessert","ChIJz-nWS9OjfDURnKZUkJB1zgc","성동구 서울숲2길",360]],"nakwon":[["송화산시도삭면","Songhua Cut Noodles","ChIJq7ToG-ykfDURQj8VM09MwYY","광진구 뚝섬로27길",910],["테라코타 카페","Terracotta","ChIJnQG3OCOlfDURP1Yt5W7IbTM","광진구 능동로 169",720],["아쿠아산타 성수","Aqua Santa","ChIJDbaCQXilfDURzGP4JG5vOnQ","성동구 연무장길 81",770]],"yeonmu":[["웅칼국수 성수","Woongkal Noodle","ChIJJzdUa6SlfDURdFlv9bm25cQ","성동구 아차산로",280],["루프 성수","Looop Cafe","ChIJhTmvJC2lfDUR-kPpC4EExKw","성동구 연무장5길",380],["아쿠아산타 성수","Aqua Santa","ChIJDbaCQXilfDURzGP4JG5vOnQ","성동구 연무장길 81",220]],"ttukseom":[["송화산시도삭면","Songhua Cut Noodles","ChIJq7ToG-ykfDURQj8VM09MwYY","광진구 뚝섬로27길",990],["뚝방길 홍차가게","Ttukbang Tea Shop","ChIJm69LM4ilfDURMB2KE79tCxY","광진구 자양강변길",360],["로이 베이커리","Roi Bakery","ChIJ02sb_SKlfDURbwfQCzzjkZw","광진구 자양동",560]],"coex_library":[["하동관 코엑스","Hadongkwan","ChIJr_FvJ0CkfDUR-hjmnYkbDqk","강남구 영동대로 513",130],["테라로사 코엑스","Terarosa Coffee","ChIJRZO7336lfDURDCIvfC4eC2M","강남구 영동대로 513",20],["르비지테","Revisité","ChIJa4Pl1aSlfDURvusS3T6XVsA","강남구 삼성로107길",780]],"bongeun":[["하동관 코엑스","Hadongkwan","ChIJr_FvJ0CkfDUR-hjmnYkbDqk","강남구 영동대로 513",470],["테라로사 코엑스","Terarosa Coffee","ChIJRZO7336lfDURDCIvfC4eC2M","강남구 영동대로 513",590],["르비지테","Revisité","ChIJa4Pl1aSlfDURvusS3T6XVsA","강남구 삼성로107길",700]],"seonjeong":[["하동관 코엑스","Hadongkwan","ChIJr_FvJ0CkfDUR-hjmnYkbDqk","강남구 영동대로 513",980],["해머스미스 커피","Hammersmith Coffee","ChIJKXzNcAykfDURn1vjbxCSLRY","강남구 봉은사로 417",390],["르비지테","Revisité","ChIJa4Pl1aSlfDURvusS3T6XVsA","강남구 삼성로107길",300]],"garosu":[["압구정 제주집","Apgujeong Jejujip","ChIJzfA-0lijfDURWli7b25n6HI","강남구 논현로152길",730],["맥코이 커피","McCoy’s Coffee","ChIJzdbUCo6jfDURjpKN1HLisvA","강남구 언주로159길",790],["쇼토 신사","Shoto Patisserie","ChIJQWlPsRujfDUR9vq7wFJwCpI","강남구 압구정로18길",370]],"rodeo":[["압구정미역","Apgujeong Miyeok","ChIJG4_qJACjfDUR7tPAnxWuf7s","강남구 압구정로30길",870],["크레스타운 압구정","Crestown Coffee","ChIJecqJLxWjfDURCRHzown8swM","강남구 압구정로46길",220],["비비드 압구정로데오","Beebeede","ChIJsY19LwCjfDURLnXarurG6BQ","강남구 선릉로161길",20]],"seokchon_lake":[["갓잇 송리단길","God Eat","ChIJA6sDP3alfDURsHlZBjqqhPM","송파구 송파동",620],["카페 헤리터 잠실","Kafe Heriter","ChIJVQ3BIQClfDURHmUegWw3lBw","송파구 올림픽로 240",280],["디저티스트","Dessertist","ChIJ6wUVuX6lfDUR3Lujcb89Rp8","송파구 송파동",590]],"lotteworld":[["갓잇 송리단길","God Eat","ChIJA6sDP3alfDURsHlZBjqqhPM","송파구 송파동",880],["카페 헤리터 잠실","Kafe Heriter","ChIJVQ3BIQClfDURHmUegWw3lBw","송파구 올림픽로 240",150],["디저티스트","Dessertist","ChIJ6wUVuX6lfDUR3Lujcb89Rp8","송파구 송파동",840]],"olympic":[["효미역 올림픽공원","Hyo Seaweed Soup","ChIJv7K5VhqlfDURnoJOxvzYcog","송파구 위례성대로 56",710],["카페 아티제 올림픽공원","Cafe Artisee Olympic","ChIJhwqQHHClfDURlwfp-MP8WCU","송파구 방이동",800],["카페 헤게 올림픽공원","Cafe Hege","ChIJ4VT0PUelfDURc8rLJBpPOFk","송파구 백제고분로50길",910]],"songridan":[["갓잇 송리단길","God Eat","ChIJA6sDP3alfDURsHlZBjqqhPM","송파구 송파동",70],["르브리에","Le Briller","ChIJdbE4N7elfDURENbIR6JukbY","송파구 백제고분로43길",180],["디저티스트","Dessertist","ChIJ6wUVuX6lfDUR3Lujcb89Rp8","송파구 송파동",150]],"lottemall":[["갓잇 송리단길","God Eat","ChIJA6sDP3alfDURsHlZBjqqhPM","송파구 송파동",530],["카페 헤리터 잠실","Kafe Heriter","ChIJVQ3BIQClfDURHmUegWw3lBw","송파구 올림픽로 240",470],["디저티스트","Dessertist","ChIJ6wUVuX6lfDUR3Lujcb89Rp8","송파구 송파동",460]],"noryangjin":[["청해진 노량진","Cheonghaejin","ChIJha-sPl2ffDUR0LtLiUEevFU","동작구 노들로 674",10],["카페꼼마 여의도","Cafe Comma Yeouido","ChIJjVr-ZeqffDURcXGqefGQcJs","영등포구 국제금융로8길",1100],["zznn 베이크샵","zznn Bake Shop","ChIJ5ekg7u2ffDUR5Sc9JeaO8Ns","동작구 만양로8길",860]],"yeouidopark":[["진주집 여의도","Jinju House","ChIJg3mO-z2ffDURxBvzNdq99p4","영등포구 국제금융로6길",980],["카페꼼마 여의도","Cafe Comma Yeouido","ChIJjVr-ZeqffDURcXGqefGQcJs","영등포구 국제금융로8길",870],["테디뵈르하우스 더현대","Teddy Beurre House","ChIJwT3V2FeffDURuiFdMTZ5fG0","영등포구 여의대로 108",460]],"hyundai":[["진주집 여의도","Jinju House","ChIJg3mO-z2ffDURxBvzNdq99p4","영등포구 국제금융로6길",590],["카페꼼마 여의도","Cafe Comma Yeouido","ChIJjVr-ZeqffDURcXGqefGQcJs","영등포구 국제금융로8길",520],["테디뵈르하우스 더현대","Teddy Beurre House","ChIJwT3V2FeffDURuiFdMTZ5fG0","영등포구 여의대로 108",20]],"seonyudo":[["묘미식당 선유","Myomi Sikdang","ChIJB_PaWcGefDURTiWjzyRK33s","영등포구 선유로49길",940],["에이바우트커피 선유도","About Coffee Seonyudo","ChIJrVNtoXGffDURhaEUNLoZbf4","영등포구 선유로 254",950],["두두리두팡","Duduri Dupang","ChIJm46g5qSZfDUR5aIjp-Z4zdE","마포구 월드컵로23길",1650]],"ifc":[["진주집 여의도","Jinju House","ChIJg3mO-z2ffDURxBvzNdq99p4","영등포구 국제금융로6길",500],["카페꼼마 여의도","Cafe Comma Yeouido","ChIJjVr-ZeqffDURcXGqefGQcJs","영등포구 국제금융로8길",520],["테디뵈르하우스 더현대","Teddy Beurre House","ChIJwT3V2FeffDURuiFdMTZ5fG0","영등포구 여의대로 108",260]]};
+      const AREA = {Jongno:'종로',Euljiro:'을지로',Yongsan:'용산',Itaewon:'이태원',Hongdae:'홍대',Seongsu:'성수',Gangnam:'강남',Jamsil:'잠실'};
+      function findArea(text) {
+        const v = text.trim().toLowerCase();
+        if (!v) return null;
+        const all = [...SEOUL_25_GU, ...HOODS];
+        return all.find(g => [g.gu, g.en, g.en.replace('-gu', '')].some(n => n.toLowerCase() === v))
+          || all.find(g => v.includes(g.gu.toLowerCase()) || v.includes(g.en.toLowerCase().replace('-gu', '')))
+          || null;
+      }
+      const naver = q => `https://map.naver.com/p/search/${encodeURIComponent(q)}`;
+      const esc = v => String(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+      const place = s => `${s.ko} 서울`;
+      function directionsUrl(from, to, via = []) {
+        let u = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(to)}`;
+        if (from) u += `&origin=${encodeURIComponent(from)}`;
+        u += via.length ? `&waypoints=${encodeURIComponent(via.join('|'))}` : '&travelmode=transit';
+        return u;
+      }
+      function routeUrl(stops) {
+        const p = stops.map(place);
+        return p.length > 1 ? directionsUrl(p[0], p[p.length - 1], p.slice(1, -1)) : googleMapsUrl(p[0]);
+      }
+      function nearbyHtml(stop, isEn) {
+        const icons = ['🍽', '☕', '🍰'];
+        return NEARBY[stop.id].map(([ko, en, id, road, m], i) => {
+          const g = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ko)}&query_place_id=${id}`;
+          const dist = m < 1000 ? `${m}m` : `${(m / 1000).toFixed(1)}km`;
+          return `<span><a class="nearby-link" href="${g}" target="_blank" rel="noopener noreferrer">${icons[i]} ${isEn ? en : ko} · ${dist}</a> <a class="nearby-link" title="Naver Map" aria-label="${en} on Naver Map" href="${naver(`${ko} ${road}`)}" target="_blank" rel="noopener noreferrer">N</a></span>`;
+        }).join('');
+      }
+
+      const COORD = {"n_seoul_tower":[37.5512,126.9882],"gwangjang_market":[37.5701,126.9996],"gyeongbokgung":[37.5796,126.977],"bukchon":[37.5826,126.9836],"ikseon":[37.5744,126.9896],"insadong":[37.5743,126.9856],"euljiro_nogari":[37.5665,126.9915],"cheonggye":[37.5692,126.9787],"euljiro_print":[37.5655,126.9925],"myeongdong":[37.5636,126.985],"namdaemun":[37.5592,126.9775],"ddp":[37.5668,127.0094],"naksan":[37.5806,127.0075],"heunginji":[37.5711,127.0095],"daehakro":[37.5822,127.0019],"dakhanmari":[37.5704,127.0059],"jahamun":[37.5931,126.9639],"yundong":[37.5924,126.9668],"seokpa":[37.5928,126.962],"tongin":[37.5807,126.9698],"suseong":[37.5811,126.9648],"nmk":[37.5239,126.9804],"hybe":[37.5305,126.971],"war":[37.5366,126.977],"yongsanpark":[37.5215,126.9835],"itaewon_danbam":[37.5346,126.9946],"haebang":[37.542,126.987],"leeum":[37.5385,126.9992],"hannam":[37.5366,127.0005],"antique":[37.5325,126.9955],"cu_ramyun_hongdae":[37.555,126.923],"yeonnam":[37.56,126.925],"mangwon":[37.556,126.906],"hongstreet":[37.554,126.923],"hapjeong":[37.5495,126.914],"oliveyoung_seongsu":[37.5445,127.0558],"seoulforest":[37.5444,127.0374],"nakwon":[37.546,127.065],"yeonmu":[37.5425,127.056],"ttukseom":[37.5294,127.0699],"coex_library":[37.51,127.06],"bongeun":[37.5149,127.0573],"seonjeong":[37.5088,127.049],"garosu":[37.5207,127.0229],"rodeo":[37.5273,127.0392],"seokchon_lake":[37.51,127.101],"lotteworld":[37.5111,127.0981],"olympic":[37.5209,127.1215],"songridan":[37.5095,127.1085],"lottemall":[37.5137,127.1042],"noryangjin":[37.5149,126.9385],"yeouidopark":[37.5284,126.9326],"hyundai":[37.5259,126.9284],"seonyudo":[37.5434,126.9002],"ifc":[37.5251,126.9256]};
+      const DIET = { halal: [["질할브로스 이태원", "Jilhal Bros Itaewon", 37.53491, 126.99209, "ChIJS6r0PgKjfDURN4stnwOlBLs"], ["케르반 이태원", "Kervan Itaewon", 37.53433, 126.99536, "ChIJYz8_5UqifDURoTNrx5awj3Y"], ["이드 할랄 한식", "EID Halal Korean", 37.53322, 126.99639, "ChIJa0VtDbWjfDURqx-5tftT9es"], ["BSJ 할랄 명동", "BSJ Chicken & Wok", 37.56419, 126.9849, "ChIJfagKuXmjfDURIJbhWBpCaXQ"], ["마리먹자", "Mari Meokja", 37.5605, 126.9843, "ChIJUQUefG2jfDURvVSzOfM3-H8"], ["질할브로스 광화문", "Jilhal Bros Gwanghwamun", 37.57107, 126.97893, "ChIJ4-w0huuifDURb2FfFMefim8"], ["체리가든", "Cherry Garden", 37.5723, 127.014, "ChIJ0X7IQw2jfDURa8XanOsn0cw"], ["이프타르", "IFTAR", 37.57764, 126.96955, "ChIJWYgsHGejfDURl1AHaq_DZRY"], ["BSJ 할랄 홍대", "BSJ Chicken Hongdae", 37.55369, 126.92247, "ChIJ6RE4M4SZfDUR1Wg-tLFRqqs"], ["질할브로스 홍대", "Jilhal Bros Hongdae", 37.55894, 126.9244, "ChIJvyX8MuiYfDURvi_ujJAhm7o"], ["질할브로스 청담", "Jilhal Bros Cheongdam", 37.52527, 127.04983, "ChIJ-xriO3ukfDURTsDziMUQQrM"], ["케르반 코엑스", "Kervan COEX", 37.51146, 127.05886, "ChIJm_PtY2qkfDUR7UFsmCK6IBA"]], veg: [["정미소 익선동", "Jeongmiso Gimbap", 37.57452, 126.99002, "ChIJcThqSwCjfDUR2cT-7y-9pWg"], ["산촌", "Sanchon Temple Food", 37.57378, 126.98606, "ChIJYY2vctGjfDURVRwnLTU_rhM"], ["오세계향", "Osegye Hyang", 37.57463, 126.98525, "ChIJrRpuw8KifDUR1Waj4T_oADU"], ["플랜트 베이커리 해방촌", "Plant Bakery HBC", 37.54126, 126.98627, "ChIJwdrFLeqjfDUR7Mr9kpCP1s8"], ["플랜트 이태원", "Plant Cafe Itaewon", 37.53316, 126.99421, "ChIJc-OJfkqifDURdUR7a57047c"], ["풀 망원", "Pul", 37.55503, 126.90502, "ChIJtUMJ0SaZfDURMj0iGvL-V38"], ["베밥 홍대", "Bebab", 37.55289, 126.92374, "ChIJabVo68OZfDUReP7-Ok07hyk"], ["담솥 성수", "Damsot Seongsu", 37.54343, 127.05464, "ChIJgXtCleelfDURFWjehha4OZI"], ["풀리김밥 성수", "Fully Gimbap", 37.54692, 127.05281, "ChIJD-JCLdClfDURloAJsTFjnas"], ["마히나 비건 테이블", "Mahina Vegan Table", 37.52362, 127.02303, "ChIJJZu9xOmjfDURZzYRPw3zzi0"]] };
+      const CLOSED = { gyeongbokgung: [2], war: [1], leeum: [1], yundong: [1], seokpa: [1, 2], seonjeong: [1] };
+      const DAY_KO = ['일','월','화','수','목','금','토'], DAY_EN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      const FIT = { solo: ['local','heritage'], friends: ['shopping','kculture'], family: ['heritage','hiking'] };
+      const metres = (a, b) => Math.hypot((a[0]-b[0])*111000, (a[1]-b[1])*88300);
+      function byDistance(list) {
+        const night = ['n_seoul_tower','naksan'];
+        const rest = list.filter(x => !night.includes(x.id)), out = [rest.shift()].filter(Boolean);
+        while (rest.length) {
+          const last = COORD[out[out.length-1].id];
+          rest.sort((a, b) => metres(last, COORD[a.id]) - metres(last, COORD[b.id]));
+          out.push(rest.shift());
+        }
+        return out.concat(list.filter(x => night.includes(x.id)));
+      }
+      function dayDate(i) {
+        const v = document.getElementById('trip-date').value;
+        if (!v) return null;
+        const d = new Date(`${v}T00:00:00`);
+        d.setDate(d.getDate() + i);
+        return d;
+      }
+      function closedBadge(id, date, isEn) {
+        const c = CLOSED[id];
+        if (!c) return '';
+        const days = c.map(n => isEn ? DAY_EN[n] : DAY_KO[n]).join(isEn ? ', ' : '·');
+        return date && c.includes(date.getDay())
+          ? `<span class="badge badge-must">⚠ ${isEn ? `Closed on your visit day (${days}). Plan another day` : `방문일 휴무(${days}요일) · 다른 날 방문 추천`}</span>`
+          : `<span class="badge badge-stay">${isEn ? `Closed ${days}` : `매주 ${days} 휴무`}</span>`;
+      }
+      function dietHtml(stop, isEn) {
+        return ['halal','veg'].filter(k => document.getElementById(`filter-${k}`).checked).map(k => {
+          const here = COORD[stop.id];
+          const p = [...DIET[k]].sort((a, b) => metres(here, [a[2],a[3]]) - metres(here, [b[2],b[3]]))[0];
+          const m = Math.round(metres(here, [p[2],p[3]]) / 10) * 10;
+          const label = k === 'halal' ? (isEn ? 'Halal' : '할랄') : (isEn ? 'Vegan' : '비건');
+          return `<div class="nearby-list open"><a class="nearby-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p[0])}&query_place_id=${p[4]}" target="_blank" rel="noopener noreferrer"><strong>${label}</strong> ${isEn ? p[1] : p[0]} · ${m < 1000 ? m + 'm' : (m/1000).toFixed(1) + 'km'}</a></div>`;
+        }).join('');
+      }
+
+      // neighbourhoods: ko|en|gu|cluster
+      const HOODS = `부암동|Buam-dong|종로구|Buam;명동|Myeongdong|중구|Euljiro;충무로|Chungmuro|중구|Euljiro;동대문|Dongdaemun|중구|Dongdaemun;서울역|Seoul Station|중구|Yongsan;남대문|Namdaemun|중구|Euljiro;인사동|Insadong|종로구|Jongno;익선동|Ikseon-dong|종로구|Jongno;북촌|Bukchon|종로구|Jongno;서촌|Seochon|종로구|Buam;광화문|Gwanghwamun|종로구|Jongno;혜화·대학로|Hyehwa Daehangno|종로구|Dongdaemun;홍대입구|Hongik Univ.|마포구|Hongdae;연남동|Yeonnam|마포구|Hongdae;합정|Hapjeong|마포구|Hongdae;망원|Mangwon|마포구|Hongdae;공덕|Gongdeok|마포구|Hongdae;상암|Sangam DMC|마포구|Hongdae;신촌|Sinchon|서대문구|Hongdae;이대|Ewha Univ.|서대문구|Hongdae;이태원|Itaewon|용산구|Itaewon;한남동|Hannam|용산구|Itaewon;해방촌|Haebangchon|용산구|Itaewon;용산역|Yongsan Station|용산구|Yongsan;성수|Seongsu|성동구|Seongsu;왕십리|Wangsimni|성동구|Seongsu;건대입구|Konkuk Univ.|광진구|Seongsu;청량리|Cheongnyangni|동대문구|Euljiro;회기|Hoegi|동대문구|Euljiro;상봉|Sangbong|중랑구|Euljiro;성신여대|Sungshin Univ.|성북구|Jongno;수유|Suyu|강북구|Jongno;창동|Chang-dong|도봉구|Jongno;공릉|Gongneung|노원구|Jongno;연신내|Yeonsinnae|은평구|Hongdae;목동|Mok-dong|양천구|Hongdae;김포공항|Gimpo Airport|강서구|Hongdae;마곡|Magok|강서구|Hongdae;신도림|Sindorim|구로구|Yongsan;가산디지털단지|Gasan Digital Complex|금천구|Yongsan;여의도|Yeouido|영등포구|Yeouido;영등포|Yeongdeungpo|영등포구|Yeouido;노량진|Noryangjin|동작구|Yeouido;사당|Sadang|동작구|Gangnam;신림|Sillim|관악구|Gangnam;서울대입구|Seoul Nat’l Univ.|관악구|Gangnam;고속터미널|Express Bus Terminal|서초구|Gangnam;교대|Seoul Edu. Univ.|서초구|Gangnam;강남역|Gangnam Station|강남구|Gangnam;역삼|Yeoksam|강남구|Gangnam;삼성·코엑스|Samseong COEX|강남구|Gangnam;압구정|Apgujeong|강남구|Gangnam;청담|Cheongdam|강남구|Gangnam;신사·가로수길|Sinsa|강남구|Gangnam;잠실역|Jamsil Station|송파구|Jamsil;송리단길|Songnidan-gil|송파구|Jamsil;천호|Cheonho|강동구|Jamsil`
+        .split(';').map(r => { const [ko, en, gu, cluster] = r.split('|'); return { gu: ko, en, parent: gu, cluster }; });
+
+      const I18N = {
+        en: {
+          subtitle: 'Personalized Seoul Itinerary for Global Travelers',
+          saved: 'Saved',
+          sns: 'Recommendations are based only on information published on the internet and may be out of date. Before visiting, check Instagram, TikTok and other SNS for live hours, closures and pop-ups. Food, cafe and dessert picks were chosen using Google Maps reviews (December 2026), not Naver ratings.',
+          interests: 'Interests (Multi-select)',
+          duration: 'Trip Duration',
+          companion: 'Companions',
+          filters: 'Helpful Filters',
+          veg: 'Show vegan restaurants',
+          halal: 'Show halal restaurants',
+          card: 'Foreign card / Tax refund friendly',
+          stay: 'Accommodation (Districts, areas or hotel)',
+          stayPh: 'Search e.g. 용산구, 마포구, 강남구, Itaewon...',
+          generate: 'Generate Seoul Course',
+          modalTitle: 'Saved Spots',
+          emptySaved: 'No saved spots yet. Tap Save on any card.',
+          day: 'Day',
+          match: 'Match',
+          nearStay: 'Near Stay',
+          mustSee: 'Must-See',
+          shuffle: 'Shuffle',
+          copy: 'Copy',
+          gmaps: 'Google Maps',
+          mapTitle: 'Interactive 11-Area Mini-Map (Tap the map for Google Maps)',
+          cameo: 'On Screen',
+          hours: 'Hours',
+          tip: 'Tip',
+          nearby: 'Nearby Food / Cafe / Dessert',
+          cardOk: 'Card OK',
+          cashOnly: 'Cash Tip',
+          taxRefund: 'Tax Refund',
+          vegTag: 'Veg/Vegan',
+          halalTag: 'Halal',
+          transit: 'Transit',
+          copied: 'Itinerary copied!',
+          noMatch: 'No matching Seoul district found.'
+        },
+        ko: {
+          subtitle: '외국인 관광객 맞춤 서울 코스 추천',
+          saved: '저장됨',
+          sns: '본 추천은 인터넷에 공개된 정보만을 기반으로 하며 최신 상황과 다를 수 있습니다. 방문 전 인스타그램·틱톡 등 SNS의 실시간 정보로 영업시간·휴무·팝업을 꼭 확인하세요. 맛집·카페·디저트는 네이버 평점이 아닌 구글 지도 리뷰(2026년 12월)를 참고해 골랐습니다.',
+          interests: '관심사 (다중 선택)',
+          duration: '여행 기간',
+          companion: '동행 유형',
+          filters: '편의 필터',
+          veg: '비건 식당 함께 보기',
+          halal: '할랄 식당 함께 보기',
+          card: '해외카드 / 택스리펀드 가능',
+          stay: '숙소 위치 (자치구·동네·호텔 검색)',
+          stayPh: '예: 용산구, 마포구, 강남구, 송파구...',
+          generate: '서울 코스 생성하기',
+          modalTitle: '저장한 장소',
+          emptySaved: '저장한 장소가 없습니다. 카드의 저장 버튼을 눌러보세요.',
+          day: 'Day',
+          match: '일치도',
+          nearStay: '숙소 인근',
+          mustSee: '필수 코스',
+          shuffle: '새로 섞기',
+          copy: '일정 복사',
+          gmaps: '구글 지도',
+          mapTitle: '11개 권역 인터랙티브 미니맵 (지도를 누르면 구글 지도 연결)',
+          cameo: 'K-콘텐츠',
+          hours: '운영시간',
+          tip: '꿀팁',
+          nearby: '근처 맛집 · 카페 · 디저트',
+          cardOk: '카드 가능',
+          cashOnly: '현금 권장',
+          taxRefund: '택스리펀드',
+          vegTag: '비건/채식',
+          halalTag: '할랄',
+          transit: '이동',
+          copied: '일정이 클립보드에 복사되었습니다.',
+          noMatch: '일치하는 지역가 없습니다.'
+        }
+      };
+
+      // =====================================================================
+      // 2. STATE & HELPERS
+      // =====================================================================
+      const state = {
+        lang: 'en',
+        interests: ['kculture', 'shopping', 'local'],
+        duration: 'three_plus',
+        companion: 'friends',
+        stayGu: null,
+        activeDay: 0,
+        expandedNearby: {},
+        savedIds: loadSavedIds(),
+        picked: {},
+        itinerary: null
+      };
+
+      function loadSavedIds() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function persistSavedIds() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedIds));
+        } catch (_) {}
+      }
+
+      function googleMapsUrl(query) {
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${query} Seoul South Korea`)}`;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        window.clearTimeout(showToast._t);
+        showToast._t = window.setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function formatMinutes(totalMin) {
+        const h = Math.floor(totalMin / 60) % 24;
+        const m = totalMin % 60;
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      }
+
+      // =====================================================================
+      // 3. UI RENDERING (CONTROLS & STAY SEARCH)
+      // =====================================================================
+      function renderControls() {
+        const t = I18N[state.lang];
+        const isEn = state.lang === 'en';
+
+        document.getElementById('t-subtitle').textContent = t.subtitle;
+        document.getElementById('t-saved-label').textContent = t.saved;
+        document.getElementById('t-sns-notice').textContent = t.sns;
+        document.getElementById('t-label-interests').textContent = t.interests;
+        document.getElementById('t-label-duration').textContent = t.duration;
+        document.getElementById('t-label-companion').textContent = t.companion;
+        document.getElementById('t-label-filters').textContent = t.filters;
+        document.getElementById('t-filter-veg').textContent = t.veg;
+        document.getElementById('t-filter-halal').textContent = t.halal;
+        document.getElementById('t-filter-card').textContent = t.card;
+        document.getElementById('t-label-stay').textContent = t.stay;
+        document.getElementById('btn-generate').textContent = t.generate;
+        document.getElementById('t-label-date').textContent = isEn ? 'Trip start date' : '여행 시작일';
+        document.getElementById('t-modal-title').textContent = t.modalTitle;
+
+        document.getElementById('btn-lang-en').classList.toggle('active', isEn);
+        document.getElementById('btn-lang-ko').classList.toggle('active', !isEn);
+
+        const stayInput = document.getElementById('stay-search');
+        stayInput.placeholder = t.stayPh;
+        if (state.stayGu) {
+          stayInput.value = state.stayGu.custom ? state.stayGu.gu : isEn ? `${state.stayGu.en} (${state.stayGu.gu})` : `${state.stayGu.gu} (${state.stayGu.en})`;
+        }
+
+        document.getElementById('interest-chips').innerHTML = INTERESTS.map(item => `
+          <button type="button" class="choice-chip ${state.interests.includes(item.id) ? 'active' : ''}" data-interest="${item.id}">
+            ${isEn ? item.en : item.ko}
+          </button>
+        `).join('');
+
+        document.getElementById('duration-buttons').innerHTML = DURATIONS.map(d => `
+          <button type="button" class="duration-btn ${state.duration === d.id ? 'active' : ''}" data-duration="${d.id}">
+            ${isEn ? d.en : d.ko}
+          </button>
+        `).join('');
+
+        document.getElementById('companion-chips').innerHTML = COMPANIONS.map(c => `
+          <button type="button" class="choice-chip ${state.companion === c.id ? 'active' : ''}" data-companion="${c.id}">
+            ${isEn ? c.en : c.ko}
+          </button>
+        `).join('');
+
+        document.getElementById('saved-count').textContent = String(state.savedIds.length);
+      }
+
+      function renderStayDropdown(query = '') {
+        const isEn = state.lang === 'en';
+        const q = query.trim().toLowerCase();
+        const matches = [...SEOUL_25_GU, ...HOODS].filter(g =>
+          (g.parent || '').includes(q) ||
+          g.gu.toLowerCase().includes(q) ||
+          g.en.toLowerCase().includes(q) ||
+          g.cluster.toLowerCase().includes(q) ||
+          DISTRICTS[g.cluster].ko.includes(q)
+        );
+        const dd = document.getElementById('stay-dropdown');
+        const custom = q ? `<button type="button" class="stay-option" data-custom="1">${isEn ? 'Use as my hotel/address' : '이 호텔·주소를 숙소로 사용'}: ${esc(query.trim())}</button>` : '';
+        dd.innerHTML = matches.map(g => `
+          <button type="button" class="stay-option" data-gu="${g.gu}">
+            <span><strong>${isEn ? g.en : g.gu}</strong> <span style="color:var(--muted);">${isEn ? g.gu : g.en}</span></span>
+            <span class="stay-cluster-tag">${isEn ? DISTRICTS[g.cluster].en : DISTRICTS[g.cluster].ko}</span>
+          </button>
+        `).join('') + custom;
+      }
+
+      // =====================================================================
+      // 4. ITINERARY ENGINE (GUARANTEED MUST-SEES + STAY-DISTRICT PRIORITY)
+      // =====================================================================
+      function buildItinerary(shuffle = false) {
+        const dur = DURATIONS.find(d => d.id === state.duration) || DURATIONS[3];
+        const wantVeg = document.getElementById('filter-veg').checked;
+        const wantHalal = document.getElementById('filter-halal').checked;
+        const wantCard = document.getElementById('filter-card').checked;
+
+        const scoreSpot = (spot) => {
+          let score = spot.tags.filter(t => state.interests.includes(t)).length * 15;
+          if (wantCard && spot.card) score += 6;
+          if (spot.must) score += 40;
+          score += shuffle ? Math.random() * 12 : Math.random() * 2;
+          return score;
+        };
+
+        const districtKeys = Object.keys(DISTRICTS);
+        const rankedDistricts = districtKeys
+          .map(key => {
+            const topSum = SPOTS
+              .filter(s => s.district === key)
+              .sort((a, b) => scoreSpot(b) - scoreSpot(a))
+              .slice(0, dur.spots)
+              .reduce((acc, s) => acc + scoreSpot(s), 0);
+            return { key, score: topSum };
+          })
+          .sort((a, b) => b.score - a.score)
+          .map(x => x.key);
+
+        const stayCluster = state.stayGu && state.stayGu.cluster;
+        const fresh = districtKeys.filter(k => !(state.lastAreas || []).includes(k)).sort(() => Math.random() - 0.5);
+        const order = [...new Set([stayCluster, ...(shuffle ? fresh : ['Jongno', 'Yongsan', ...rankedDistricts])].filter(Boolean))];
+        state.lastAreas = order.slice(0, dur.days);
+
+        const days = [];
+        const usedIds = new Set();
+
+        for (let d = 0; d < dur.days; d++) {
+          const district = order[d];
+          let candidates = SPOTS
+            .filter(s => s.district === district)
+            .sort((a, b) => scoreSpot(b) - scoreSpot(a));
+
+          const chosen = [];
+          for (const c of candidates) {
+            if (chosen.length >= dur.spots) break;
+            if (!usedIds.has(c.id) || chosen.length === 0) {
+              chosen.push(c);
+              usedIds.add(c.id);
+            }
+          }
+          if (!chosen.length && candidates.length) chosen.push(candidates[0]);
+
+          days.push({ district, chosen });
+        }
+
+        // N Seoul Tower and Gwangjang Market are always in the course
+        SPOTS.filter(x => x.must).forEach(m => {
+          if (days.some(d => d.chosen.some(c => c.id === m.id))) return;
+          const day = days.find(d => d.district === m.district) || days[days.length - 1];
+          const i = day.chosen.map(c => !c.must).lastIndexOf(true);
+          if (day.chosen.length < dur.spots) day.chosen.push(m); else day.chosen[i] = m;
+        });
+
+        days.forEach((day, d) => {
+          let cursor = state.duration === 'half' ? 12 * 60 : 10 * 60;
+          day.stops = byDistance(day.chosen).map((spot, idx) => {
+            const travelMin = 0;
+            cursor += travelMin;
+            const start = formatMinutes(cursor);
+            cursor += Math.min(spot.duration, state.duration === 'half' ? 45 : 75);
+            return { ...spot, order: idx + 1, timeRange: `${start} - ${formatMinutes(cursor)}`, travelMin };
+          });
+          day.dayNumber = d + 1;
+          day.nearStay = d === 0 && stayCluster === day.district;
+        });
+        state.activeDay = 0;
+        state.itinerary = {
+          match: Math.round(100 * days.flatMap(d => d.stops).filter(x => x.tags.some(t => state.interests.includes(t))).length / days.flatMap(d => d.stops).length),
+          days
+        };
+        renderResults();
+      }
+
+      // =====================================================================
+      // 5. SVG MINI-MAP & RESULTS RENDERING
+      // =====================================================================
+      function buildMiniMapSvg(activeDistrict, stops, isEn) {
+        const activeMeta = DISTRICTS[activeDistrict];
+        const districtCircles = Object.entries(DISTRICTS).map(([key, d]) => {
+          const isActive = key === activeDistrict;
+          return `
+            <g transform="translate(${d.x}, ${d.y})">
+              <circle r="${isActive ? 8 : 5}" fill="${isActive ? d.color : '#94a3b8'}" opacity="${isActive ? '0.25' : '0.35'}" />
+              <circle r="${isActive ? 4.5 : 3}" fill="${isActive ? d.color : '#64748b'}" />
+              <text x="0" y="-8" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">
+                ${isEn ? d.en : d.ko}
+              </text>
+            </g>
+          `;
+        }).join('');
+
+        const stopNodes = stops.map((stop, i) => {
+          const base = DISTRICTS[stop.district] || activeMeta;
+          const offsetX = (i - (stops.length - 1) / 2) * 14;
+          const offsetY = (i % 2 === 0 ? -10 : 12);
+          const nx = Math.max(18, Math.min(92, base.x + offsetX));
+          const ny = Math.max(24, Math.min(210, base.y + offsetY));
+          const href = googleMapsUrl(`${stop.ko} ${stop.en}`);
+          return `
+            <a href="${href}" target="_blank" rel="noopener noreferrer" class="map-node" aria-label="Open ${stop.en} in Google Maps">
+              <g transform="translate(${nx}, ${ny})">
+                <circle r="11" fill="${activeMeta.color}" stroke="#ffffff" stroke-width="2.5" />
+                <text y="4" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">${stop.order}</text>
+              </g>
+            </a>
+          `;
+        }).join('');
+
+        return `
+          <svg class="map-svg" viewBox="0 0 108 230" role="img" aria-label="Seoul 11-area route mini-map">
+            <a href="${esc(routeUrl(stops))}" target="_blank" rel="noopener noreferrer" aria-label="Open route in Google Maps"><rect width="108" height="230" fill="transparent" /></a>
+            <path pointer-events="none" d="M0,138 Q54,126 108,144" fill="none" stroke="#93c5fd" stroke-width="10" opacity="0.65" />
+            <text x="98" y="156" text-anchor="end" font-size="7" fill="#3b82f6" font-weight="700">Han River</text>
+            ${districtCircles}
+            ${stopNodes}
+          </svg>
+        `;
+      }
+
+      function renderResults() {
+        const root = document.getElementById('results-root');
+        const t = I18N[state.lang];
+        const isEn = state.lang === 'en';
+        const it = state.itinerary;
+        if (!it || !it.days.length) return;
+
+        const dayObj = it.days[state.activeDay] || it.days[0];
+        const distMeta = DISTRICTS[dayObj.district];
+        const dayQuery = googleMapsUrl(`${distMeta.ko} ${distMeta.en}`);
+
+        const chosenStops = dayObj.stops.filter(x => state.picked[x.id]);
+        const routeStops = chosenStops.length ? chosenStops : dayObj.stops;
+
+        const tabsHtml = it.days.length > 1 ? `
+          <div class="day-tabs">
+            ${it.days.map((d, i) => `
+              <button type="button" class="day-tab ${i === state.activeDay ? 'active' : ''}" data-day="${i}">
+                ${t.day} ${d.dayNumber} · ${isEn ? DISTRICTS[d.district].en : DISTRICTS[d.district].ko}
+                ${d.nearStay ? ' ★' : ''}
+              </button>
+            `).join('')}
+          </div>
+        ` : '';
+
+        const stopsHtml = dayObj.stops.map(stop => {
+          const isSaved = state.savedIds.includes(stop.id);
+          const isOpen = Boolean(state.expandedNearby[stop.id]);
+          const prev = dayObj.stops[stop.order - 2];
+          const from = prev ? place(prev) : state.stayGu ? `${state.stayGu.gu} 서울` : '';
+          const transitHtml = from
+            ? `<div class="transit-line">${prev ? `${t.transit}` : (isEn ? 'From your stay' : '숙소에서 출발')} <a href="${esc(directionsUrl(from, place(stop)))}" target="_blank" rel="noopener noreferrer">${isEn ? 'Directions in Google Maps' : '구글 지도 길찾기'}</a></div>`
+            : '';
+
+          return `
+            ${transitHtml}
+            <article class="card stop-card">
+              <div class="stop-num">${stop.order}</div>
+              <div class="stop-body">
+                <div class="stop-top">
+                  <div>
+                    <div class="badge-row">
+                      <span class="badge badge-neutral">${isEn ? "Stay about" : "체류 약"} ${Math.min(stop.duration, 75)}${isEn ? " min" : "분"}</span>
+                      ${closedBadge(stop.id, dayDate(state.activeDay), isEn)}
+                      ${stop.tags.some(x => FIT[state.companion].includes(x)) ? `<span class="badge badge-match">${isEn ? "Good for " : ""}${COMPANIONS.find(c => c.id === state.companion)[isEn ? "en" : "ko"]}${isEn ? "" : " 추천"}</span>` : ""}
+                      <span class="badge badge-neutral">${isEn ? DISTRICTS[stop.district].en : DISTRICTS[stop.district].ko}</span>
+                      <span class="badge badge-hours">${t.hours}: ${isEn ? stop.hoursEn : stop.hoursKo}</span>
+                      ${stop.must ? `<span class="badge badge-must">${t.mustSee}</span>` : ''}
+                    </div>
+                    <h3 class="stop-name">
+                      ${isEn ? stop.en : stop.ko}
+                      <span class="stop-sub">${isEn ? stop.ko : stop.en}</span>
+                    </h3>
+                    ${stop.cameoKo ? `<div class="cameo-line">🎬 ${isEn ? stop.cameoEn : stop.cameoKo}</div>` : ''}
+                  </div>
+                  <div class="btn-row">
+                    <a class="ghost-btn" href="${googleMapsUrl(`${stop.ko} ${stop.en}`)}" target="_blank" rel="noopener noreferrer">
+                      ${t.gmaps} ↗
+                    </a>
+                    <button type="button" class="icon-btn ${isSaved ? 'saved' : ''}" data-save="${stop.id}">
+                      ${isSaved ? '♥' : '♡'} ${t.saved}
+                    </button>
+                  </div>
+                </div>
+
+                <p class="stop-desc">${isEn ? stop.descEn : stop.descKo}</p>
+
+                <div class="badge-row" style="margin-bottom:10px;">
+                  ${stop.tipKo ? `<span class="badge badge-match">${stop.card ? t.cardOk : t.cashOnly}</span>` : ''}
+                  ${stop.tax ? `<span class="badge badge-hours">${t.taxRefund}</span>` : ''}
+                </div>
+
+                ${stop.tipKo ? `<div class="tip-box"><strong>${t.tip}:</strong> ${isEn ? stop.tipEn : stop.tipKo}</div>` : ''}
+
+                <div class="nearby-list open">${nearbyHtml(stop, isEn)}</div>
+                ${dietHtml(stop, isEn)}
+                <label class="toggle-row" style="margin:10px 0 0"><input type="checkbox" data-pick="${stop.id}" ${state.picked[stop.id] ? "checked" : ""} /> ${isEn ? "Add to my route" : "내 동선에 담기"}</label>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        root.innerHTML = `
+          <section class="card results-header">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-match">${it.match}% ${t.match}</span>
+                ${dayObj.nearStay ? `<span class="badge badge-stay">${t.nearStay} · ${esc(isEn ? state.stayGu.en : state.stayGu.gu)}</span>` : ''}
+              </div>
+              <h2 class="results-title">${t.day} ${dayObj.dayNumber}: ${isEn ? distMeta.en : distMeta.ko}</h2>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="ghost-btn" id="btn-shuffle">${t.shuffle}</button>
+              <button type="button" class="ghost-btn" id="btn-copy">${t.copy}</button>
+              <a class="ghost-btn" href="${esc(routeUrl(routeStops))}" target="_blank" rel="noopener noreferrer">${t.gmaps} ↗</a>
+            </div>
+          </section>
+
+          ${tabsHtml}
+
+          <section class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:14px;color:var(--primary);">${t.mapTitle}</strong>
+              <span class="badge badge-neutral">${isEn ? distMeta.en : distMeta.ko}</span>
+            </div>
+            <div class="map-frame">${buildMiniMapSvg(dayObj.district, dayObj.stops, isEn)}</div>
+            <a class="route-btn" href="${esc(routeUrl(routeStops))}" target="_blank" rel="noopener noreferrer">${chosenStops.length ? (isEn ? `Open my ${chosenStops.length} picks in Google Maps` : `담은 ${chosenStops.length}곳 동선을 구글 지도에서 열기`) : (isEn ? "Open all 5 options in Google Maps" : "5곳 전체를 구글 지도에서 열기")}</a>
+          </section>
+
+          <div>${stopsHtml}</div>
+        `;
+      }
+
+      // =====================================================================
+      // 6. SAVED MODAL & CLIPBOARD
+      // =====================================================================
+      function renderSavedModal() {
+        const isEn = state.lang === 'en';
+        const list = document.getElementById('saved-list');
+        if (!state.savedIds.length) {
+          list.innerHTML = `<p style="color:var(--muted);font-size:14px;">${I18N[state.lang].emptySaved}</p>`;
+          return;
+        }
+        list.innerHTML = state.savedIds.map(id => {
+          const spot = SPOTS.find(s => s.id === id);
+          if (!spot) return '';
+          return `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);">
+              <div>
+                <strong>${isEn ? spot.en : spot.ko}</strong>
+                <div style="font-size:12px;color:var(--muted);">${isEn ? DISTRICTS[spot.district].en : DISTRICTS[spot.district].ko} · ${isEn ? spot.hoursEn : spot.hoursKo}</div>
+              </div>
+              <div class="btn-row">
+                <a class="ghost-btn" href="${googleMapsUrl(`${spot.ko} ${spot.en}`)}" target="_blank" rel="noopener noreferrer">Map ↗</a>
+                <button type="button" class="ghost-btn" data-save="${spot.id}">Remove</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function copyCurrentItinerary() {
+        if (!state.itinerary) return;
+        const isEn = state.lang === 'en';
+        const lines = ['SeoulMate AI — Seoul Itinerary'];
+        state.itinerary.days.forEach(d => {
+          lines.push(`\nDay ${d.dayNumber} (${isEn ? DISTRICTS[d.district].en : DISTRICTS[d.district].ko})`);
+          d.stops.forEach(s => {
+            lines.push(`${s.order}. ${isEn ? s.en : s.ko} (${isEn ? s.hoursEn : s.hoursKo})`);
+          });
+        });
+        const text = lines.join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(I18N[state.lang].copied)).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        showToast(I18N[state.lang].copied);
+      }
+
+      // =====================================================================
+      // 7. SAFE EVENT BINDING AFTER DOMContentLoaded
+      // =====================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        renderControls();
+        renderStayDropdown('');
+        buildItinerary(false);
+
+        document.getElementById('btn-lang-en').addEventListener('click', () => {
+          state.lang = 'en';
+          renderControls();
+          renderStayDropdown(document.getElementById('stay-search').value);
+          renderResults();
+        });
+
+        document.getElementById('btn-lang-ko').addEventListener('click', () => {
+          state.lang = 'ko';
+          renderControls();
+          renderStayDropdown(document.getElementById('stay-search').value);
+          renderResults();
+        });
+
+        document.getElementById('interest-chips').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-interest]');
+          if (!btn) return;
+          const id = btn.dataset.interest;
+          if (state.interests.includes(id)) {
+            if (state.interests.length > 1) {
+              state.interests = state.interests.filter(x => x !== id);
+            }
+          } else {
+            state.interests.push(id);
+          }
+          renderControls();
+          buildItinerary(false);
+        });
+
+        document.getElementById('duration-buttons').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-duration]');
+          if (!btn) return;
+          state.duration = btn.dataset.duration;
+          renderControls();
+          buildItinerary(false);
+        });
+
+        document.getElementById('companion-chips').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-companion]');
+          if (!btn) return;
+          state.companion = btn.dataset.companion;
+          renderControls();
+          buildItinerary(false);
+        });
+
+        document.getElementById('trip-date').addEventListener('change', renderResults);
+        ['filter-veg', 'filter-halal'].forEach(id => document.getElementById(id).addEventListener('change', renderResults));
+        ['filter-card'].forEach(id => {
+          document.getElementById(id).addEventListener('change', () => buildItinerary(false));
+        });
+
+        const stayInput = document.getElementById('stay-search');
+        const stayDd = document.getElementById('stay-dropdown');
+
+        stayInput.addEventListener('focus', () => {
+          renderStayDropdown(stayInput.value);
+          stayDd.classList.add('open');
+        });
+
+        stayInput.addEventListener('input', () => {
+          renderStayDropdown(stayInput.value);
+          stayDd.classList.add('open');
+        });
+
+        stayDd.addEventListener('click', (e) => {
+          if (e.target.closest('[data-custom]')) {
+            const v = stayInput.value.trim();
+            state.stayGu = { gu: v, en: v, custom: true, cluster: (findArea(v) || {}).cluster };
+            stayDd.classList.remove('open');
+            buildItinerary(false);
+            return;
+          }
+          const opt = e.target.closest('[data-gu]');
+          if (!opt) return;
+          const found = [...SEOUL_25_GU, ...HOODS].find(g => g.gu === opt.dataset.gu);
+          if (!found) return;
+          state.stayGu = found;
+          stayInput.value = state.lang === 'en' ? `${found.en} (${found.gu})` : `${found.gu} (${found.en})`;
+          stayDd.classList.remove('open');
+          buildItinerary(false);
+        });
+
+        document.getElementById('stay-clear').addEventListener('click', () => {
+          state.stayGu = null;
+          stayInput.value = '';
+          renderStayDropdown('');
+          stayDd.classList.remove('open');
+          buildItinerary(false);
+        });
+
+        const applyTyped = () => {
+          const v = stayInput.value.trim();
+          const shown = state.stayGu && (state.stayGu.custom ? v === state.stayGu.gu : v.includes(state.stayGu.gu));
+          const found = !shown && findArea(v);
+          if (found) state.stayGu = { gu: v, en: v, custom: true, cluster: found.cluster };
+          stayDd.classList.remove('open');
+          buildItinerary(false);
+        };
+        document.getElementById('btn-generate').addEventListener('click', applyTyped);
+        stayInput.addEventListener('keydown', e => { if (e.key === 'Enter') applyTyped(); });
+
+        const resultsRoot = document.getElementById('results-root');
+        resultsRoot.addEventListener('change', (e) => {
+          const id = e.target.dataset.pick;
+          if (!id) return;
+          state.picked[id] = e.target.checked;
+          renderResults();
+        });
+        resultsRoot.addEventListener('click', (e) => {
+          const tab = e.target.closest('[data-day]');
+          if (tab) {
+            state.activeDay = Number(tab.dataset.day) || 0;
+            renderResults();
+            return;
+          }
+          const nearbyBtn = e.target.closest('[data-nearby]');
+          if (nearbyBtn) {
+            const id = nearbyBtn.dataset.nearby;
+            state.expandedNearby[id] = !state.expandedNearby[id];
+            renderResults();
+            return;
+          }
+          const saveBtn = e.target.closest('[data-save]');
+          if (saveBtn) {
+            toggleSaved(saveBtn.dataset.save);
+            return;
+          }
+          if (e.target.closest('#btn-shuffle')) {
+            buildItinerary(true);
+            return;
+          }
+          if (e.target.closest('#btn-copy')) {
+            copyCurrentItinerary();
+          }
+        });
+
+        const modal = document.getElementById('saved-modal');
+        document.getElementById('btn-open-saved').addEventListener('click', () => {
+          renderSavedModal();
+          modal.classList.add('open');
+          modal.setAttribute('aria-hidden', 'false');
+        });
+        document.getElementById('btn-close-saved').addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+        document.getElementById('saved-list').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-save]');
+          if (btn) toggleSaved(btn.dataset.save);
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('.stay-picker')) {
+            stayDd.classList.remove('open');
+          }
+        });
+
+        function toggleSaved(spotId) {
+          if (state.savedIds.includes(spotId)) {
+            state.savedIds = state.savedIds.filter(x => x !== spotId);
+          } else {
+            state.savedIds.push(spotId);
+          }
+          persistSavedIds();
+          renderControls();
+          renderResults();
+          if (modal.classList.contains('open')) renderSavedModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
