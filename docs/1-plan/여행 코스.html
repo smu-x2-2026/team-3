@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울 맞춤 여행 코스 추천 서비스 기획서</title>
+<style>
+:root{--bg:#fff;--fg:#1d2430;--sub:#5a6475;--line:#d8dde6;--accent:#00843d;--soft:#eef6f1;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#141a22;--fg:#e8ecf2;--sub:#a5afbf;--line:#313b4a;--accent:#4cc481;--soft:#1b2a25}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:760px;margin:0 auto;padding:40px 20px}
+h1{font-size:2rem;line-height:1.35;margin:0 0 8px}
+h2{font-size:1.3rem;margin:44px 0 12px;padding-bottom:8px;border-bottom:3px solid var(--accent)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+header p{color:var(--sub);margin:0}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:var(--soft);white-space:nowrap}
+.route{list-style:none;padding:0;margin:20px 0}
+.route li{position:relative;padding:0 0 18px 28px;border-left:4px solid var(--accent);margin-left:8px}
+.route li:last-child{border-color:transparent;padding-bottom:0}
+.route li::before{content:"";position:absolute;left:-10px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+@media print{:root{--bg:#fff;--fg:#000;--sub:#444;--line:#bbb;--accent:#00843d;--soft:#eef6f1}h2,h3{break-after:avoid}tr,li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>서울 맞춤 여행 코스<br>자동 추천 서비스</h1>
+<p>외국인 관광객을 위한 웹 서비스 프로젝트 기획서</p>
+</header>
+
+<h2>1. 프로젝트 개요</h2>
+<table>
+<tr><th>프로젝트명</th><td>서울 맞춤 여행 코스 자동 추천 서비스</td></tr>
+<tr><th>개발 목적</th><td>서울을 방문하는 외국인 관광객에게 여행 전 개인 조건에 맞는 관광 코스를 추천해 여행 계획의 편의성을 높인다.</td></tr>
+<tr><th>서비스 소개</th><td>여행자 정보를 입력하면 관광지 선정부터 방문 순서, 일자별 일정까지 자동으로 구성하는 웹 서비스</td></tr>
+<tr><th>서비스 지역</th><td>서울특별시</td></tr>
+<tr><th>참여 인원</th><td>2명</td></tr>
+</table>
+
+<h2>2. 문제 정의 및 필요성</h2>
+<h3>현재 문제점</h3>
+<p>외국인 관광객은 숙소 위치, 관광지, 방문 코스 정보를 일일이 찾아 취합하기 어렵다. 숙소를 기준으로 어떤 곳을 어떤 순서로 방문할지 정하는 데 많은 시간이 든다.</p>
+<h3>발생 원인</h3>
+<p>관광 정보가 여러 플랫폼에 흩어져 있고, 서울의 지리에 익숙하지 않으며 언어 장벽도 있다.</p>
+<h3>해결 필요성과 차별성</h3>
+<p>필요한 것은 더 많은 정보가 아니라 정보를 하나의 일정으로 정리해 주는 과정이다. 본 서비스는 장소 목록을 나열하지 않고, 입력 조건에 맞춘 하나의 완성된 코스를 제시한다.</p>
+
+<h2>3. 서비스 상세 기획</h2>
+<h3>이용 대상</h3>
+<p>서울 여행을 준비하는 외국인 관광객</p>
+<h3>이용 시나리오</h3>
+<ol class="route">
+<li><strong>정보 입력</strong><br>관심사, 숙소 위치, 동행자 수, 체류 일수, 비건 여부 등 개인 특성</li>
+<li><strong>관광지 자동 선정</strong><br>조건에 맞는 관광지와 음식점을 필터링</li>
+<li><strong>방문 순서 결정</strong><br>숙소와 장소 간 이동 거리를 고려해 동선 구성</li>
+<li><strong>코스 확인</strong><br>체류 기간에 맞춘 일자별 일정 확인</li>
+</ol>
+<h3>핵심 기능</h3>
+<table>
+<tr><th>조건 기반 필터링</th><td>관심사와 식습관 등에 맞지 않는 장소를 제외</td></tr>
+<tr><th>코스 자동 생성</th><td>가장 적합한 코스 하나를 선정부터 순서까지 자동 구성</td></tr>
+<tr><th>지도 표시</th><td>서울 지도에 관광지 위치 표시</td></tr>
+<tr><th>일자별 일정</th><td>1일 차, 2일 차 등 날짜별 코스 제공</td></tr>
+<tr><th>상세 정보</th><td>이름, 주소, 간단한 설명</td></tr>
+<tr><th>이동 거리</th><td>관광지 사이의 거리와 전체 이동 거리 표시</td></tr>
+</table>
+
+<h2>4. 시스템 구성 및 개발 계획</h2>
+<h3>소프트웨어 구성</h3>
+<table>
+<tr><th>화면</th><td>HTML 기반 웹페이지</td></tr>
+<tr><th>지도</th><td>구글 맵(Google Maps) 연동</td></tr>
+<tr><th>데이터</th><td>한국관광공사 TourAPI 등 공공데이터를 활용하고, 비건 음식점 정보는 사전 조사</td></tr>
+<tr><th>제공 언어</th><td>영어, 한국어</td></tr>
+</table>
+<h3>코스 생성 방식</h3>
+<ol>
+<li>관심사, 동행 조건, 식습관에 맞는 장소를 추려 적합도 점수를 매긴다.</li>
+<li>체류 일수에 따라 방문 장소 수를 정하고, 가까운 장소끼리 같은 날로 묶는다.</li>
+<li>매일 숙소에서 출발해 가장 가까운 다음 장소를 차례로 연결한다.</li>
+<li>지도, 일정, 상세 정보를 화면에 출력한다.</li>
+</ol>
+<p>거리는 좌표 간 직선거리를 기준으로 하며, 대중교통 소요 시간은 개발 범위에서 제외한다.</p>
+
+<h2>5. 기대 효과 및 활용 가능성</h2>
+<table>
+<tr><th>이용 편의</th><td>장소 검색과 일정 구성에 드는 시간과 노력 감소</td></tr>
+<tr><th>효율적 관광</th><td>불필요한 이동을 줄여 한정된 여행 시간 활용</td></tr>
+<tr><th>경제·사회</th><td>지역 상권과 서울 관광 활성화에 기여</td></tr>
+<tr><th>사업화 가능성</th><td>숙박·체험 예약 제휴 수수료, 지역 업체 광고, 타 도시로 확장</td></tr>
+</table>
+
+<h2>6. 개발 일정</h2>
+<table>
+<tr><th>단계</th><th>주요 내용</th></tr>
+<tr><td>1</td><td>아이디어 구체화 및 화면 설계</td></tr>
+<tr><td>2</td><td>관광지 데이터 수집 및 정리</td></tr>
+<tr><td>3</td><td>필터링·코스 생성 로직 개발</td></tr>
+<tr><td>4</td><td>웹 화면 및 지도 구현</td></tr>
+<tr><td>5</td><td>테스트 및 개선</td></tr>
+<tr><td>6</td><td>최종 결과물 발표</td></tr>
+</table>
+
+<h2>7. 예상 문제점 및 해결 방안</h2>
+<table>
+<tr><th>예상 문제</th><th>해결 방안</th></tr>
+<tr><td>직선거리와 실제 이동 거리의 차이</td><td>직선거리임을 화면에 표시하고, 추후 길찾기 API 연동 검토</td></tr>
+<tr><td>휴무일·폐업 등 정보 변동</td><td>데이터를 정기적으로 갱신하고 방문 전 확인 안내</td></tr>
+<tr><td>비건 등 세부 정보 부족</td><td>비건 음식점을 사전에 조사해 반영</td></tr>
+</table>
+</main>
+</body>
+</html>
