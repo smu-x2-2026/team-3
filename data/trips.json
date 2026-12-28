@@ -1,0 +1,29 @@
+{
+  "skipStops": ["점심", "점심식사", "점심식사(국립중앙박물관 내 푸드코트 다채움)", "중식", "저녁식사", "저녁식사 및 숙박", "귀가"],
+  "dayTrips": [
+    { "course": "C01", "part": 1, "styles": ["먹거리", "역사·문화"] },
+    { "course": "C02", "part": 1, "styles": ["역사·문화"] },
+    { "course": "C03", "part": 1, "styles": ["먹거리", "자연·휴식"] },
+    { "course": "C04", "part": 1, "styles": ["역사·문화"] },
+    { "course": "KTC0e4810044a4b3485b2", "part": 1, "styles": ["자연·휴식"] },
+    { "course": "KTC0e4810044a4b3485b2", "part": 2, "styles": ["역사·문화"] },
+    { "course": "KTC0e4810044a4b3485b2", "part": 3, "styles": ["자연·휴식"] },
+    { "course": "KTC46b4f313ba56a7c460", "part": 1, "styles": ["자연·휴식"] },
+    { "course": "KTC46b4f313ba56a7c460", "part": 3, "styles": ["자연·휴식"] },
+    { "course": "KTC8ee8766e4234b39f6c", "part": 1, "styles": ["역사·문화"] },
+    { "course": "KTC8ee8766e4234b39f6c", "part": 3, "styles": ["역사·문화"] },
+    { "course": "KTCc9ae4e1a239dfc7f92", "part": 2, "styles": ["역사·문화"] },
+    { "course": "seoul-citytour-lowfloor", "part": 1, "styles": ["역사·문화"] },
+    { "course": "seoul-cheongwadae", "part": 1, "styles": ["역사·문화"], "openUnknown": true },
+    { "course": "seoul-jingwansa-eunpyeong", "part": 1, "styles": ["역사·문화"] },
+    { "course": "seoul-haneul-noeul", "part": 1, "styles": ["자연·휴식"] },
+    { "course": "seoul-museum-memorial", "part": 1, "styles": ["역사·문화"] }
+  ],
+  "longTrips": [
+    { "course": "KTC0e4810044a4b3485b2", "parts": [4, 1], "styles": ["자연·휴식", "역사·문화"] },
+    { "course": "KTC46b4f313ba56a7c460", "parts": [3, 1], "styles": ["자연·휴식"] },
+    { "course": "KTC8ee8766e4234b39f6c", "parts": [3, 1], "styles": ["역사·문화"] },
+    { "course": "KTC46b4f313ba56a7c460", "parts": [3, 1, 2], "styles": ["자연·휴식"] },
+    { "course": "KTC8ee8766e4234b39f6c", "parts": [3, 1, 2], "styles": ["역사·문화"] }
+  ]
+}
