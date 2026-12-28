@@ -9,7 +9,9 @@
 | 만드는 방식 | Next.js(App Router), TypeScript, Tailwind CSS로 웹을 만든다. **배포하지 않고 내 컴퓨터에서만** 돌린다. |
 | DB | DB는 **PostgreSQL**이다. 로컬에서만 쓰므로 설치가 필요 없는 PGlite(`@electric-sql/pglite`)를 쓰고, 데이터 폴더 `.pgdata/`는 `.gitignore`에 넣는다. |
 | KEY | `.env.local`에 직접 적기. Git, 보드, 채팅방에 올리지 않기 |
-| AI 기능 | 지금은 내 컴퓨터에서 클로드 키로. 배포용 KEY는 나중에 연결 |
+| AI 기능 | 내 컴퓨터에서만 클로드 KEY로 쓴다. 저장한 글 요약을 읽고 조건에 맞는 태그를 단다 |
+| 코스 모으는 곳 | 약자 커뮤니티와 약자가 직접 운영하는 블로그. 출처 주소를 꼭 남기기 |
+| 이동 거리 | 카카오맵, 네이버맵, 구글 지도 API 중 하나로 계산 (아직 정하지 않음) |
 | 읽을 데이터 | 엑셀이나 JSON으로 바꿔 `data/`에 넣기 |
 
 ## 처음 한 번 준비하기
@@ -29,5 +31,13 @@
 ## 로컬 PostgreSQL
 
 PGlite는 설치 없이 프로젝트 폴더 안에서 도는 PostgreSQL이에요. 데이터는 `.pgdata/`에 저장되고 Git에는 올리지 않아요. 팀원은 데이터 넣기 명령을 실행해 같은 내용을 채워요.
+
+- 처음 한 번 준비: `npm.cmd install`
+- 데이터 넣기: `npm.cmd run db:seed`
+- 저장된 코스 보기: `npm.cmd run db:show`
+- 장소 찾아 보기: `npm.cmd run db:show 은평한옥마을`
+- 원본 DB에서 서울 자료 다시 뽑기(원본 파일이 있는 사람만): `npm.cmd run db:export "원본 파일 경로"`
+
+서울 자료는 `data/seoul/`에 있다. 원본 DB는 커서 Git에 올리지 않는다. 전화번호와 사람 이름은 빼고 옮겼다. 접근성 기록의 "없음"은 시설이 없다는 뜻인지, 정보가 없다는 뜻인지 미확인이다.
 
 한 번에 한 프로그램만 열 수 있어요. 데이터 넣기를 할 때는 켜 둔 웹 서버를 먼저 꺼 주세요. Next.js에서 오류가 나면 AI에게 "`serverExternalPackages`에 `@electric-sql/pglite`가 있는지 확인해 줘"라고 하세요.

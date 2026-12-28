@@ -1,0 +1,150 @@
+[
+  {
+    "id": "seoul-citytour-lowfloor",
+    "title": "저상 시티투어버스로 도는 명동·남산·대학로",
+    "area": "중구·종로구",
+    "source_url": "https://theindigo.co.kr/archives/26364",
+    "source_kind": "장애 전문 매체의 당사자 연재 글",
+    "traveler": "전동휠체어 이용자",
+    "companions": null,
+    "published_on": "2021-11-26",
+    "checked_on": "2026-12-28",
+    "order_basis": "글에 순서가 적힘",
+    "summary": "저상 시티투어버스를 타고 내리며 명동, 남산, 동대문, 대학로를 돌아본 글. 버스 1층에 휠체어석이 1개 있고 2층은 계단이라 갈 수 없다.",
+    "caution": "2021년 글이다. 버스 노선과 요금은 지금과 다를 수 있다.",
+    "stops": [
+      {
+        "place": "명동성당",
+        "access_note": "옆문 쪽 경사로로 들어간다. 엘리베이터와 장애인 화장실이 있다."
+      },
+      {
+        "place": "명동 쇼핑거리",
+        "access_note": null
+      },
+      {
+        "place": "N서울타워",
+        "access_note": "완만한 길로 들어가 승강기를 탄다. 장애인 화장실이 있다. 옆 팔각정은 계단 때문에 위까지 못 간다."
+      },
+      {
+        "place": "동대문디자인플라자",
+        "access_note": "글쓴이는 접근성이 괜찮다고 했다. 자세한 시설은 글에 없다."
+      },
+      {
+        "place": "마로니에공원",
+        "access_note": null
+      }
+    ]
+  },
+  {
+    "id": "seoul-cheongwadae",
+    "title": "휠체어로 본 청와대",
+    "area": "종로구",
+    "source_url": "https://www.ablenews.co.kr/news/articleView.html?idxno=222282",
+    "source_kind": "장애 전문 매체의 당사자 연재 글",
+    "traveler": "휠체어 이용자",
+    "companions": null,
+    "published_on": "2025-06-13",
+    "checked_on": "2026-12-28",
+    "order_basis": "글에 순서가 적힘",
+    "summary": "경복궁역에서 정문으로 들어가 녹지원, 관저, 본관을 보고 영빈관은 밖에서 본 글. 장애인 화장실은 주요 동선 중간에 있다.",
+    "caution": "글에 2025년 8월부터 관람이 멈출 예정이라고 적혀 있다. 지금 관람할 수 있는지는 미확인이다.",
+    "stops": [
+      {
+        "place": "청와대 정문",
+        "access_note": "정문 오른쪽 나무 그늘길은 덜컹거림 없이 갈 수 있다."
+      },
+      {
+        "place": "청와대 녹지원",
+        "access_note": "앞에 쉬는 공간이 있다."
+      },
+      {
+        "place": "청와대 관저",
+        "access_note": "나무 데크길로 다닐 수 있다. 일부 구역은 들어갈 수 없다."
+      },
+      {
+        "place": "청와대 본관",
+        "access_note": "엘리베이터로 2층까지 갈 수 있다."
+      },
+      {
+        "place": "청와대 영빈관",
+        "access_note": "입구 계단 때문에 밖에서만 볼 수 있다."
+      }
+    ]
+  },
+  {
+    "id": "seoul-jingwansa-eunpyeong",
+    "title": "진관사와 은평한옥마을",
+    "area": "은평구",
+    "source_url": "https://www.ablenews.co.kr/news/articleView.html?idxno=214800",
+    "source_kind": "장애 전문 매체의 당사자 연재 글",
+    "traveler": "휠체어 이용자",
+    "companions": null,
+    "published_on": "2024-09-05",
+    "checked_on": "2026-12-28",
+    "order_basis": "글에 나온 차례",
+    "summary": "장애인콜택시로 진관사 주차장에 내려 절을 보고, 1km 남짓 떨어진 은평한옥마을과 박물관을 소개한 글.",
+    "caution": "절에서 혼자 내려올 때 위험했다고 적혀 있다.",
+    "stops": [
+      {
+        "place": "진관사",
+        "access_note": "옆길로 돌아 대웅전까지 간다. 주차장 장애인 화장실은 전동휠체어가 돌기에 좁다. 찻집 안은 들어가기 어렵다."
+      },
+      {
+        "place": "은평한옥마을",
+        "access_note": "대부분 사람이 사는 집이라 안을 보기 어렵다. 길 상태는 글에 없다."
+      },
+      {
+        "place": "은평역사한옥박물관",
+        "access_note": "장애인 화장실이 있다."
+      }
+    ]
+  },
+  {
+    "id": "seoul-haneul-noeul",
+    "title": "하늘공원과 노을공원",
+    "area": "마포구",
+    "source_url": "https://www.ablenews.co.kr/news/articleView.html?idxno=216215",
+    "source_kind": "장애 전문 매체의 당사자 연재 글",
+    "traveler": "휠체어 이용자",
+    "companions": null,
+    "published_on": "2024-11-12",
+    "checked_on": "2026-12-28",
+    "order_basis": "글에 나온 차례",
+    "summary": "전동휠체어로 하늘공원 억새밭을 둘러보고 옆의 노을공원을 소개한 글. 장애인콜택시로 하늘공원 입구까지 갈 수 있다.",
+    "caution": "식당은 없고 편의점만 있다고 적혀 있다.",
+    "stops": [
+      {
+        "place": "하늘공원",
+        "access_note": "전동휠체어로 오르기 크게 어렵지 않다. 걸으면 약 1km를 올라가야 한다. '편안한 길' 표지와 장애인 화장실이 있다."
+      },
+      {
+        "place": "노을공원",
+        "access_note": "곳곳에 장애인 화장실이 있다. 길의 경사는 글에 없다."
+      }
+    ]
+  },
+  {
+    "id": "seoul-museum-memorial",
+    "title": "국립중앙박물관과 전쟁기념관",
+    "area": "용산구",
+    "source_url": "https://curbfreewithcorylee.com/2025/07/12/wheelchair-accessible-seoul/",
+    "source_kind": "휠체어 이용자가 운영하는 개인 블로그(영어)",
+    "traveler": "전동휠체어 이용자",
+    "companions": null,
+    "published_on": "2025-07-12",
+    "checked_on": "2026-12-28",
+    "order_basis": "글에 순서가 적힘",
+    "summary": "2025년 초 서울에 4박 머문 여행 글 중 박물관 두 곳을 차례로 간 부분만 정리했다.",
+    "caution": "휠체어용 차량을 부른 여행이라 대중교통으로 가는 길은 글에 없다. 게시일은 글 주소에 적힌 날짜다.",
+    "stops": [
+      {
+        "place": "국립중앙박물관",
+        "access_note": "복도가 넓고 모든 층에 엘리베이터가 있다."
+      },
+      {
+        "place": "전쟁기념관",
+        "access_note": "길이 매끄럽고 엘리베이터가 있다."
+      }
+    ]
+  }
+]
