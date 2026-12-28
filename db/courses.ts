@@ -71,16 +71,24 @@ export async function saveCourses(db: PGlite, courses: Course[], seoul?: SeoulDa
         [c.id, c.title, c.area, c.source_url, c.source_kind, c.traveler, c.companions,
           c.published_on, c.checked_on, c.order_basis, c.summary, c.caution],
       );
-      await tx.query("DELETE FROM course_stops WHERE course_id = $1", [c.id]);
+      await tx.query("DELETE FROM course_stops WHERE course_id = $1 AND position > $2", [c.id, c.stops.length]);
       for (const [i, stop] of c.stops.entries()) {
         const name = aliases[stop.place] ?? stop.place;
         await tx.query(
           "INSERT INTO places (place_key, name) VALUES ($1, $2) ON CONFLICT (place_key) DO NOTHING",
           [placeKey(name), name],
         );
+        // 내용이 바뀐 장소만 지우고 새로 넣는다. 이때 옛 내용으로 붙인 이름표도 함께 지워진다.
+        await tx.query(
+          `DELETE FROM course_stops s USING places p
+            WHERE s.course_id = $1 AND s.position = $2 AND p.id = s.place_id
+              AND (p.place_key <> $3 OR s.access_note IS DISTINCT FROM $4)`,
+          [c.id, i + 1, placeKey(name), stop.access_note],
+        );
         await tx.query(
           `INSERT INTO course_stops (course_id, position, place_id, access_note)
-           SELECT $1, $2, id, $4 FROM places WHERE place_key = $3`,
+           SELECT $1, $2, id, $4 FROM places WHERE place_key = $3
+           ON CONFLICT (course_id, part, position) DO NOTHING`,
           [c.id, i + 1, placeKey(name), stop.access_note],
         );
       }

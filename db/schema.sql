@@ -103,8 +103,15 @@ CREATE TABLE IF NOT EXISTS course_tags (
 ALTER TABLE course_stops
   ADD COLUMN IF NOT EXISTS part       integer NOT NULL DEFAULT 1,
   ADD COLUMN IF NOT EXISTS part_title text;
-ALTER TABLE course_stops DROP CONSTRAINT IF EXISTS course_stops_pkey;
-ALTER TABLE course_stops ADD CONSTRAINT course_stops_pkey PRIMARY KEY (course_id, part, position);
+-- 기본키가 옛날 모양(칸 2개)일 때만 바꾼다.
+DO $$
+BEGIN
+  IF (SELECT cardinality(conkey) FROM pg_constraint
+       WHERE conrelid = 'course_stops'::regclass AND contype = 'p') = 2 THEN
+    ALTER TABLE course_stops DROP CONSTRAINT course_stops_pkey;
+    ALTER TABLE course_stops ADD CONSTRAINT course_stops_pkey PRIMARY KEY (course_id, part, position);
+  END IF;
+END $$;
 
 -- 어느 장소 이야기인지 원본에 나뉘어 있지 않아 코스에 붙여 둔다.
 CREATE TABLE IF NOT EXISTS course_access_notes (
@@ -146,3 +153,19 @@ SELECT o.id, o.place_id, o.feature,
        o.status AS original_status,
        o.source_id
   FROM observations o;
+
+-- 코스의 장소마다 붙이는 접근성 이름표. 근거 문장이 없으면 "확인됨"이 될 수 없다.
+-- "확인됨"은 글에 그렇게 적혀 있다는 뜻이다. method는 누가 붙였는지다.
+CREATE TABLE IF NOT EXISTS stop_tags (
+  course_id text    NOT NULL,
+  part      integer NOT NULL,
+  position  integer NOT NULL,
+  tag       text    NOT NULL,
+  status    text    NOT NULL CHECK (status IN ('확인됨', '미확인')),
+  evidence  text,
+  caution   text,
+  method    text    NOT NULL,
+  PRIMARY KEY (course_id, part, position, tag),
+  FOREIGN KEY (course_id, part, position) REFERENCES course_stops (course_id, part, position) ON DELETE CASCADE,
+  CHECK (status = '미확인' OR evidence IS NOT NULL)
+);
