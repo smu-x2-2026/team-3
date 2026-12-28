@@ -34,6 +34,8 @@ PGlite는 설치 없이 프로젝트 폴더 안에서 도는 PostgreSQL이에요
 
 - 처음 한 번 준비: `npm.cmd install`
 - 데이터 넣기: `npm.cmd run db:seed`
+- 웹 켜기: `npm.cmd run web` 실행 뒤 브라우저에서 `http://localhost:3000` 열기 (끄기: Ctrl+C)
+- 화면을 고치면서 볼 때만: `npm.cmd run dev` (개발용 연결이 막히면 화면은 보여도 버튼이 안 눌린다)
 - 저장된 코스 보기: `npm.cmd run db:show`
 - 장소 찾아 보기: `npm.cmd run db:show 은평한옥마을`
 - 연습용 이름표 붙이기: `npm.cmd run db:tag` (AI를 쓰지 않아 돈이 안 든다. 규칙은 `data/tag-rules.json`)
@@ -41,4 +43,16 @@ PGlite는 설치 없이 프로젝트 폴더 안에서 도는 PostgreSQL이에요
 
 서울 자료는 `data/seoul/`에 있다. 원본 DB는 커서 Git에 올리지 않는다. 전화번호와 사람 이름은 빼고 옮겼다. 접근성 기록의 "없음"은 시설이 없는지 정보가 없는지 알 수 없어 화면에 "미확인"으로 보여 준다(팀 결정). 화면과 추천은 `observations` 대신 `place_access`를 읽는다. "수유실 없음"처럼 "없음"으로 끝나는 태그도 추천에 쓰지 않는다.
 
-한 번에 한 프로그램만 열 수 있어요. 데이터 넣기를 할 때는 켜 둔 웹 서버를 먼저 꺼 주세요. Next.js에서 오류가 나면 AI에게 "`serverExternalPackages`에 `@electric-sql/pglite`가 있는지 확인해 줘"라고 하세요.
+화면은 `mockup/index_v7.html`을 기준으로 만들었다. 시안은 고치지 않고 참고만 한다.
+
+코스 짜는 기준(계산은 `lib/plan.ts`, 자료는 `data/conditions.json`과 `data/plan-rules.json`):
+
+- 고른 편의시설이 **모두 "확인됨"** 이고 관심사에 맞는 장소만 쓴다. "주의"나 "미확인"이면 뺀다.
+- 하루 3곳(최소 2곳)씩 가까운 곳끼리 묶는다. 장소 사이 거리는 하 2km, 중 6km, 상 제한 없음, 휠체어·도보는 1.5km 안이다. 길이 아니라 **직선거리**다. 지도 API를 정하면 실제 이동 거리로 바꾼다.
+- 코스끼리도 장소가 겹치지 않는다. 3개를 다 못 짜면 채우지 않고 바꿀 조건을 알려 준다.
+- 관심사는 장소 이름으로 나눈다(`data/plan-rules.json`의 `match`). v7의 분류에는 틀린 것이 있어 다시 나눴다. 팀 확인이 필요하다.
+- 지도는 KEY 없이 그린 그림이다. 장소 위치는 실제 좌표이고, 한강과 구 이름은 대략 넣었다.
+
+결과 아래 "이미 소개된 코스"는 당사자 글과 기관이 소개한 코스다(계산은 `lib/recommend.ts`, 목록은 `data/trips.json`). 고른 시설마다 한 곳 이상 확인된 코스만 보여 주고, "몇 곳 중 몇 곳"인지 함께 적는다.
+
+한 번에 한 프로그램만 열 수 있어요. 데이터 넣기를 할 때는 켜 둔 웹 서버를 먼저 끄고, 끝나면 다시 켜 주세요. 웹은 자료를 처음 한 번만 읽어요. Next.js에서 오류가 나면 AI에게 "`serverExternalPackages`에 `@electric-sql/pglite`가 있는지 확인해 줘"라고 하세요.

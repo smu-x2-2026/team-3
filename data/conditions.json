@@ -1,0 +1,16 @@
+{
+  "styles": ["역사·문화", "자연·휴식", "먹거리"],
+  "needs": [
+    { "id": "lift", "label": "엘리베이터", "feature": "엘리베이터", "detail": "",
+      "tag": "경사로·엘리베이터", "tagEvidence": "승강기|엘리베이터" },
+    { "id": "toilet", "label": "장애인 화장실", "feature": "지체장애 / 화장실", "detail": "",
+      "tag": "화장실", "tagEvidence": "" },
+    { "id": "step", "label": "입구 턱 없음", "feature": "접근로|출입통로|접근 동선", "detail": "무단차|(단차|턱|계단)(가|이)? ?없",
+      "tag": "계단 없음", "tagEvidence": "" },
+    { "id": "wheelchairRental", "label": "휠체어 대여", "feature": "휠체어 ?대여", "detail": "", "tag": null, "tagEvidence": "" },
+    { "id": "nursing", "label": "수유실", "feature": "수유실|영유아 편의", "detail": "", "tag": "수유실", "tagEvidence": "" },
+    { "id": "strollerRental", "label": "유모차 대여", "feature": "유모차 ?대여", "detail": "", "tag": null, "tagEvidence": "" }
+  ],
+  "cautionDetail": "가파|계단이 있|불편|요철|이용 불가",
+  "officialLabels": ["접근 경로", "출입구 유형", "출입구 단차", "출입구 경사로 기울기", "경사로 기울기", "장애인 화장실 위치", "휠체어 유형", "휠체어 대여 위치", "유모차 대여 장소"]
+}
