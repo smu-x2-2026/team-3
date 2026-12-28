@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { PGlite } from "@electric-sql/pglite";
 import { listStops, readCourses, saveCourses } from "./courses.ts";
-import { countAll } from "./report.ts";
+import { countAll, findPlaces, placeAccess } from "./report.ts";
 import { mergePlaces, readSeoul } from "./seoul.ts";
 
 test("서울 자료를 두 번 넣어도 개수가 같고, 빠진 기록이 없다", async () => {
@@ -20,6 +20,15 @@ test("서울 자료를 두 번 넣어도 개수가 같고, 빠진 기록이 없�
   assert.equal(first["출처"], seoul.sources.length);
   const { rows } = await db.query<{ n: number }>("SELECT count(*)::int AS n FROM place_origins");
   assert.equal(rows[0]!.n, seoul.places.length);
+  // 원본의 "없음"은 "미확인"으로 보이고, "있음"은 그대로다. 원본 기록은 남아 있다.
+  const [village] = await findPlaces(db, "은평한옥마을");
+  const access = new Map((await placeAccess(db, village!.id)).map((a) => [a.feature, a.status]));
+  assert.equal(access.get("영유아가족 / 유모차 대여"), "미확인");
+  assert.equal(access.get("지체장애 / 화장실"), "있음");
+  const { rows: shown } = await db.query("SELECT 1 FROM place_access WHERE status IN ('없음', '미조사')");
+  assert.equal(shown.length, 0);
+  const { rows: kept } = await db.query<{ n: number }>("SELECT count(*)::int AS n FROM observations WHERE status = '없음'");
+  assert.equal(kept[0]!.n, seoul.observations.filter((o) => o.status === "없음").length);
   // 당사자 코스 5개는 그대로 있다.
   assert.equal(new Set((await listStops(db)).map((r) => r.course_id)).size, courses.length);
   await db.close();

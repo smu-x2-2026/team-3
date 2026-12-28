@@ -26,7 +26,7 @@ export async function findPlaces(db: PGlite, word: string): Promise<PlaceHit[]> 
 
 export async function placeAccess(db: PGlite, id: number) {
   const { rows } = await db.query<{ feature: string; status: string; detail: string | null; url: string }>(
-    `SELECT o.feature, o.status, o.detail, s.url FROM observations o JOIN sources s ON s.id = o.source_id
-      WHERE o.place_id = $1 AND o.status <> '미조사' ORDER BY o.feature`, [id]);
+    `SELECT a.feature, a.status, a.detail, s.url FROM place_access a JOIN sources s ON s.id = a.source_id
+      WHERE a.place_id = $1 AND a.original_status <> '미조사' ORDER BY a.feature`, [id]);
   return rows;
 }

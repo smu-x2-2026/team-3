@@ -136,3 +136,13 @@ CREATE TABLE IF NOT EXISTS stories (
   source_date     text,
   checked_on      date
 );
+
+-- 화면과 추천은 observations 대신 이 표를 읽는다.
+-- 원본의 "없음"은 시설이 없는지 정보가 없는지 알 수 없어 "미확인"으로 보여 준다(팀 결정).
+CREATE OR REPLACE VIEW place_access AS
+SELECT o.id, o.place_id, o.feature,
+       CASE WHEN o.status IN ('없음', '미조사') THEN '미확인' ELSE o.status END AS status,
+       NULLIF(o.detail, '공식 상세표의 상태 항목') AS detail,
+       o.status AS original_status,
+       o.source_id
+  FROM observations o;
