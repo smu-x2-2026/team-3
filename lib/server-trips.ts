@@ -3,10 +3,12 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import bars from "../data/bars.json";
+import notes from "../data/detail-notes.json";
 import conditions from "../data/conditions.json";
 import rules from "../data/plan-rules.json";
 import picked from "../data/place-tips.json";
 import photos from "../data/seoul/photos.json";
+import written from "../data/short-tips.json";
 import visit from "../data/seoul/visit_tips.json";
 import { loadPlaces } from "../db/trips.ts";
 import type { Place } from "./plan.ts";
@@ -21,7 +23,7 @@ async function read(): Promise<Place[]> {
   if (!existsSync(dir)) throw new NoDataError();
   const db = await PGlite.create(dir);
   try {
-    return await loadPlaces(db, conditions, rules, bars, photos, { picked, visit });
+    return await loadPlaces(db, conditions, rules, bars, photos, { picked, visit, written }, notes);
   } finally {
     await db.close();
   }

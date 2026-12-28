@@ -136,7 +136,7 @@ export function Result({ choice, options, answer, error, onRetry, onApply, onCha
                     </div>
                   )}
                   {d.places.length === 0 && <p className="rounded-2xl bg-chip py-12 text-center text-sub">장소가 없어요</p>}
-                  <ol className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                  <ol className="grid sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
                     {d.places.map((p, i) => (
                       <PlaceCard key={p.id} place={p} order={i + 1} color={DAY_COLORS[d.index]!} choice={choice} needs={options.needs} next={d.places[i + 1]} km={d.km[i]} onRemove={() => remove(d.index, p)}
                         onMove={{ before: i > 0 ? () => move(d.index, p, -1) : null, after: i < d.places.length - 1 ? () => move(d.index, p, 1) : null }} />
@@ -159,11 +159,17 @@ export function Result({ choice, options, answer, error, onRetry, onApply, onCha
             </div>
           )}
           <p className="mt-10 text-sm text-sub">운영시간 및 실시간 공지는 가게별로 수시로 변경될 수 있으니 보다 정확한 정보는 웹사이트나 SNS 계정을 통해 확인해주세요.</p>
-          <p className="mt-1 text-sm text-sub">사진·시설 정보: 한국관광공사 열린관광 모두의 여행</p>
+          <p className="mt-1 text-sm text-sub">사진·시설 정보: 한국관광공사 열린관광 모두의 여행{checkedText(plan)}</p>
         </>
       )}
     </div>
   );
+}
+
+// 시설을 확인한 때. 장소마다 적지 않고 맨 아래에 한 번만, 가장 오래된 달로 적는다.
+function checkedText(plan: Plan): string {
+  const first = plan.days.flatMap((d) => d.places.flatMap((p) => Object.values(p.needs).flatMap((n) => n.facts.map((f) => f.checkedOn)))).sort()[0];
+  return first ? ` (${first.slice(0, 4)}년 ${Number(first.slice(5, 7))}월 확인)` : "";
 }
 
 function noFoodText(day: PlanDay, needs: string[]) {
@@ -208,11 +214,17 @@ function ChoicePanel({ choice, options }: { choice: PlanChoice; options: Options
   );
 }
 
+// ○는 초록, ✕는 갈색으로 보인다. 화면을 읽어 주는 프로그램에는 "있음", "없음"으로 들린다.
+function Marked({ text }: { text: string }) {
+  return text.split(/([○✕])/).map((part, i) => part === "○" || part === "✕"
+    ? <b key={i} className={`font-black [-webkit-text-stroke:1.5px_currentColor] ${part === "○" ? "text-green" : "text-warn"}`}><span aria-hidden>{part}</span><span className="sr-only">{part === "○" ? "있음" : "없음"}</span></b> : part);
+}
+
 function Tips({ list, name }: { list: NonNullable<Place["tips"]>; name: string }) {
   return (
     <ul className="space-y-1.5">
       {list.map((t, i) => (
-        <li key={i} className="break-keep">{t.text}
+        <li key={i} className="break-keep"><Marked text={t.text} />
           {t.url !== list[i + 1]?.url && <a href={t.url} target="_blank" rel="noreferrer" className="ml-1.5 text-xs text-sub underline underline-offset-2">출처<span className="sr-only"> {name} 꿀팁, 새 창</span></a>}
         </li>
       ))}
@@ -223,12 +235,16 @@ function Tips({ list, name }: { list: NonNullable<Place["tips"]>; name: string }
 type CardProps = { place: Place; order: number; color: string; choice: PlanChoice; needs: Need[]; next?: Place; km?: number; onRemove: () => void; onMove: { before: (() => void) | null; after: (() => void) | null } };
 
 function PlaceCard({ place, order, color, choice, needs, next, km, onRemove, onMove }: CardProps) {
-  const facts = needs.flatMap((n) => place.needs[n.id]!.facts.map((f) => ({ ...f, label: n.label })));
-  const tips = place.tips ?? [];
+  const known = needs.filter((n) => place.needs[n.id]!.status !== "미확인");
+  const source = known.flatMap((n) => place.needs[n.id]!.facts)[0]?.url;
+  const tips = (place.tips ?? []).slice(0, 2);
+  // 설명이 있는 시설만 적는다. 있고 없고는 시설 그림이 알려 준다.
+  const details = known.flatMap((n) => place.needs[n.id]!.short ?? []);
   const link = "inline-flex min-h-11 items-center font-bold text-green underline underline-offset-4";
   const arrow = "flex size-10 items-center justify-center rounded-full bg-white text-lg font-bold hover:bg-chip";
   return (
-    <li className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white">
+    <li className="flex flex-col">
+    <div className="flex grow flex-col overflow-hidden rounded-2xl border border-line bg-white">
       <div className="relative">
         <PlacePhoto name={place.name} src={place.photo} />
         <span className="absolute top-3 left-3 flex size-9 items-center justify-center rounded-full text-lg font-bold text-white" style={{ background: color }}>
@@ -246,31 +262,43 @@ function PlaceCard({ place, order, color, choice, needs, next, km, onRemove, onM
         <h3 className="text-lg leading-snug font-bold">{place.name}</h3>
         <p className="mt-0.5 mb-4 truncate text-sm text-sub" title={place.address}>{place.address.replace(/^서울특별시 /, "")}</p>
         <NeedIcons list={needs} needs={place.needs} chosen={choice.needs} />
+        {choice.transport === "자가용" && (
+          <p className="mt-4 text-sm break-keep"><b>주차</b> {place.parking ? <Marked text={place.parking.text || "○"} /> : <span className="text-sub">미확인</span>}
+            {place.parking && <a href={place.parking.url} target="_blank" rel="noreferrer" className="ml-1.5 text-xs text-sub underline underline-offset-2">출처<span className="sr-only"> {place.name} 주차, 새 창</span></a>}
+          </p>
+        )}
         {tips.length > 0 && (
           <div className="mt-4 rounded-xl bg-surface px-3.5 py-3 text-sm">
             <h4 className="mb-1 font-bold text-green">꿀팁</h4>
-            <Tips list={tips.slice(0, 2)} name={place.name} />
+            <Tips list={tips} name={place.name} />
           </div>
         )}
-        <a className={`${link} mt-2 self-start text-sm`} href={place.mapUrl} target="_blank" rel="noreferrer">네이버 장소 정보<span className="sr-only"> {place.name}, 새 창</span></a>
-        <details className="text-sm">
-          <summary className="flex min-h-11 cursor-pointer items-center text-sub">자세히 <span aria-hidden className="ml-1">▾</span><span className="sr-only"> {place.name}</span></summary>
-          {tips.length > 2 && <div className="mb-3"><Tips list={tips.slice(2)} name={place.name} /></div>}
-          <ul className="space-y-1">
-            {facts.map((f, i) => <li key={i}><b>{f.label}</b> {f.text} <span className="text-sub">({f.checkedOn} 확인)</span></li>)}
+        <p className="mt-2 flex gap-5 text-sm">
+          <a className={link} href={place.mapUrl} target="_blank" rel="noreferrer">네이버 장소 정보<span className="sr-only"> {place.name}, 새 창</span></a>
+          {source && <a className={link} href={source} target="_blank" rel="noreferrer">시설 출처<span className="sr-only"> {place.name}, 새 창</span></a>}
+        </p>
+        {details.length > 0 && <details>
+          <summary className="flex min-h-11 cursor-pointer items-center text-sm text-sub">자세히 <span aria-hidden className="ml-1">▾</span><span className="sr-only"> {place.name}</span></summary>
+          <ul className="space-y-1.5 break-keep">
+            {details.map((text) => <li key={text}><Marked text={text} /></li>)}
           </ul>
-          <p className="flex gap-5">
-            {facts[0] && <a className={link} href={facts[0].url} target="_blank" rel="noreferrer">출처<span className="sr-only"> {place.name}, 새 창</span></a>}
-          </p>
-        </details>
+        </details>}
       </div>
-      {next && (
-        <a href={naverRoute(place, next, choice.transport)} target="_blank" rel="noreferrer"
-          className="flex min-h-12 items-center justify-between border-t border-line px-4 text-sm hover:bg-surface">
-          <span className="text-sub">다음까지 직선 {formatKm(km!)}</span>
-          <span className="shrink-0 font-bold text-green">길찾기<span className="sr-only"> {place.name}에서 {next.name}, 새 창</span></span>
-        </a>
-      )}
+      {next && <Leg from={place} to={next} km={km!} transport={choice.transport} className="hidden min-h-12 border-t border-line px-4 py-2 sm:flex" />}
+    </div>
+    {next && <Leg from={place} to={next} km={km!} transport={choice.transport} arrow className="flex min-h-16 px-4 sm:hidden" />}
+    {!next && <div className="h-4 sm:hidden" />}
     </li>
+  );
+}
+
+// 다음 장소까지의 거리. 휴대폰에서는 카드와 카드 사이에, PC에서는 카드 맨 아래에 보인다.
+function Leg({ from, to, km, transport, arrow = false, className }: { from: Place; to: Place; km: number; transport: string; arrow?: boolean; className: string }) {
+  return (
+    <a href={naverRoute(from, to, transport)} target="_blank" rel="noreferrer" className={`items-center gap-3 text-sm hover:bg-surface ${className}`}>
+      {arrow && <span aria-hidden className="text-lg font-bold text-green">↓</span>}
+      <span className="min-w-0 grow text-sub"><b className="text-ink">{to.name}</b>까지 직선 {formatKm(km)}</span>
+      <span className="shrink-0 font-bold text-green">길찾기<span className="sr-only">, 새 창</span></span>
+    </a>
   );
 }

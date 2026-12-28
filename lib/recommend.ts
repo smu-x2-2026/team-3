@@ -1,7 +1,7 @@
 // 화면과 상관없는 계산만 둔다. 자료는 밖에서 받아 온다.
 export type Status = "확인됨" | "주의" | "미확인";
 export type Fact = { text: string; url: string; checkedOn: string };
-export type NeedInfo = { status: Status; facts: Fact[] };
+export type NeedInfo = { status: Status; facts: Fact[]; short?: string }; // short: "자세히"에 보일 짧은 설명
 export type Stop = { name: string; address: string | null; mapUrl: string; needs: Record<string, NeedInfo> };
 export type Trip = {
   id: string;
