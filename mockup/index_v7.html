@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>서울 무장애 여행 코스 추천 — 실데이터 연동 v6</title>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+      --chip-bg: #F2F4F3;
+      --lime: #A7E300;
+      --lime-hover: #96CC00;
+      --lime-soft: #ECF9C8;
+      --green: #0A482F;
+      --green-soft: #E6F2EC;
+      --text: #111827;
+      --text-sub: #4B5563;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --disabled-bg: #E5E7EB;
+      --disabled-text: #9CA3AF;
+      --status-yes-bg: #E6F2EC;
+      --status-yes-fg: #0A482F;
+      --status-no-bg: #FEE2E2;
+      --status-no-fg: #991B1B;
+      --status-unk-bg: #F3F4F6;
+      --status-unk-fg: #4B5563;
+      --warn-bg: #FEF9C3;
+      --warn-border: #EAB308;
+      --warn-fg: #713F12;
+      --radius-pill: 9999px;
+      --radius-card: 16px;
+      --shadow-card: 0 2px 10px rgba(17, 24, 39, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Pretendard", sans-serif;
+      background: #EEF2F0;
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 2px;
+    }
+
+    .stage {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 36px;
+      gap: 12px;
+    }
+    .stage-note {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      text-align: center;
+    }
+    .stage-note strong { color: var(--green); }
+
+    /* Input stays crisp & focused; Result expands on web to show all days at once */
+    .shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 700px;
+      background: var(--bg);
+      border-radius: 26px;
+      box-shadow: 0 18px 48px rgba(10, 72, 47, 0.13);
+      border: 1px solid rgba(10, 72, 47, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: max-width 0.2s ease;
+    }
+    .shell.wide {
+      width: 96vw;
+      max-width: 1600px;
+      min-height: auto;
+      border-radius: 20px;
+    }
+
+    @media (max-width: 480px) {
+      .stage { padding: 0; }
+      .stage-note { display: none; }
+      .shell, .shell.wide { max-width: 100%; min-height: 100vh; border-radius: 0; border: none; box-shadow: none; }
+    }
+
+    /* Top Header */
+    .topbar {
+      padding: 14px 18px 8px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--chip-bg); }
+    .icon-btn:disabled { opacity: 0.25; cursor: default; }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.02em;
+    }
+    .step-badge {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 40px;
+      text-align: right;
+    }
+    .step-badge strong { color: var(--green); }
+
+    /* Progress Bar */
+    .progress-wrap { padding: 0 20px 10px; flex-shrink: 0; }
+    .progress-track {
+      height: 6px;
+      background: #E5E7EB;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--lime);
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease;
+    }
+
+    /* Scroll Body */
+    .content { flex: 1; padding: 10px 20px 104px; }
+    .result-content { padding: 0 0 28px; }
+
+    /* Typography Hierarchy */
+    .q-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      margin-top: 6px;
+    }
+    .q-desc {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+    .group { margin-top: 24px; }
+    .group-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .group-hint { font-size: 12px; font-weight: 500; color: var(--muted); }
+
+    /* Chips */
+    .chip-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .chip-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .chip {
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid transparent;
+      background: var(--chip-bg);
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .chip:hover { background: #E7EBE9; }
+    .chip[aria-pressed="true"] {
+      background: var(--lime);
+      border-color: var(--green);
+      color: var(--green);
+    }
+    .chip-compact { min-height: 44px; padding: 8px 10px; font-size: 13px; }
+
+    /* Days Stepper */
+    .days-stepper {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-card);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .days-stepper-label { font-size: 13px; font-weight: 700; color: var(--text-sub); }
+    .stepper-controls { display: inline-flex; align-items: center; gap: 12px; }
+    .step-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--green);
+      background: var(--bg);
+      color: var(--green);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .step-btn:hover { background: var(--lime-soft); }
+    .step-btn:disabled { border-color: var(--border); color: var(--disabled-text); background: var(--chip-bg); cursor: not-allowed; }
+    .days-value { min-width: 62px; text-align: center; font-size: 15px; font-weight: 800; color: var(--green); }
+
+    /* Accessibility Option Cards */
+    .acc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .acc-card {
+      padding: 14px 12px;
+      border-radius: var(--radius-card);
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      min-height: 60px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .acc-card:hover { background: var(--surface); }
+    .acc-card[aria-pressed="true"] { background: var(--lime-soft); border-color: var(--green); color: var(--green); }
+    .acc-icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--green);
+      background: var(--bg);
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .acc-card[aria-pressed="true"] .acc-icon-circle { background: var(--green); color: #FFFFFF; }
+
+    /* Distance Radio List */
+    .dist-list { display: flex; flex-direction: column; gap: 8px; }
+    .dist-item {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-card);
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .dist-item[aria-pressed="true"] { border-color: var(--green); background: var(--green-soft); }
+    .radio-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-pill);
+      background: #E5E7EB;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .dist-item[aria-pressed="true"] .radio-dot { background: var(--lime); border: 1.5px solid var(--green); }
+    .dist-text strong { display: block; font-size: 14px; color: var(--text); }
+    .dist-text span { display: block; font-size: 12px; color: var(--text-sub); }
+
+    /* Bottom Fixed CTA */
+    .cta-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 20px 20px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+    .cta-btn {
+      width: 100%;
+      min-height: 54px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--lime);
+      color: var(--green);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cta-btn:hover { background: var(--lime-hover); }
+    .cta-btn:disabled { background: var(--disabled-bg); color: var(--disabled-text); cursor: not-allowed; }
+
+    /* ================= RESULT SCREEN (ALL DAYS ON ONE SCREEN) ================= */
+    .result-topbar {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .result-heading-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .result-sub { font-size: 13px; color: var(--text-sub); font-weight: 600; }
+    .edit-cond-btn {
+      min-height: 38px;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--green);
+      background: var(--bg);
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .edit-cond-btn:hover { background: var(--green-soft); }
+
+    /* Top Map */
+    .map-box {
+      position: relative;
+      height: 270px;
+      background: #E8F1F5;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .map-box svg { width: 100%; height: 100%; display: block; }
+    .map-legend {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      background: rgba(255,255,255,0.96);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100% - 28px);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .map-attribution {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      background: rgba(255,255,255,0.92);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 10.5px;
+      color: var(--text-sub);
+    }
+
+    /* Course Compare Summary */
+    .compare-section { padding: 16px 20px 6px; }
+    .section-title { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+    .course-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .course-tab {
+      padding: 11px 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .course-tab[aria-selected="true"] { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+    .course-tab strong { font-size: 14px; }
+    .course-tab span { font-size: 11.5px; color: var(--text-sub); font-weight: 600; }
+    .course-tab[aria-selected="true"] span { color: var(--lime); }
+
+    .cond-summary {
+      padding: 10px 20px 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cond-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .warn-banner {
+      margin: 10px 20px 2px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-fg);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .warn-banner strong { display: block; margin-bottom: 2px; }
+
+    /* Multi-day Horizontal Row (1일차 ~ N일차 좌우 정렬) */
+    .days-board {
+      padding: 14px 20px 10px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: 14px;
+      align-items: stretch;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .day-column {
+      flex: 1 0 240px;
+      min-width: 240px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+    .day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 2px 10px;
+      margin-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+    .day-title-wrap { display: flex; align-items: center; gap: 8px; }
+    .day-badge {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .day-zone { font-size: 14px; font-weight: 800; color: var(--text); }
+    .day-count { font-size: 12px; font-weight: 700; color: var(--muted); }
+
+    /* Place Cards */
+    .place-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .place-top { display: flex; gap: 11px; padding: 11px; }
+    .place-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+      padding: 4px;
+    }
+    .order-badge {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-pill);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #FFFFFF;
+    }
+    .place-info { flex: 1; min-width: 0; }
+    .place-cat {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      display: inline-block;
+      margin-bottom: 3px;
+    }
+    .place-name { font-size: 15px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+    .place-addr { font-size: 11.5px; color: var(--text-sub); margin-top: 1px; }
+    .place-source { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+
+    .acc-badges {
+      padding: 0 11px 9px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+    }
+    .acc-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .acc-pill.lit {
+      background: #DCFCE7;
+      color: #065F46;
+      border: 1.5px solid #16A34A;
+      box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.14);
+    }
+    .acc-pill.no {
+      background: var(--status-no-bg);
+      color: var(--status-no-fg);
+      border: 1.5px solid #DC2626;
+    }
+    .acc-pill.unk-sel {
+      background: #FEF9C3;
+      color: #854D0E;
+      border: 1.5px solid #CA8A04;
+    }
+    .acc-pill.dim {
+      background: #F3F4F6;
+      color: #6B7280;
+      border: 1px solid #E5E7EB;
+      font-weight: 500;
+    }
+    .acc-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #16A34A;
+      display: inline-block;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .acc-legend-note {
+      padding: 6px 20px 0;
+      font-size: 11.5px;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .place-footer {
+      padding: 7px 11px 9px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+    }
+    .place-link { font-size: 12px; font-weight: 700; color: var(--green); text-decoration: none; }
+    .place-link:hover { text-decoration: underline; }
+    .sample-tag { font-size: 10px; color: var(--muted); }
+
+    .transit-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      margin: 0 14px;
+      border-left: 2.5px dashed var(--green);
+      gap: 8px;
+    }
+    .transit-meta { font-size: 11.5px; color: var(--text-sub); font-weight: 600; }
+    .dir-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--green);
+      background: var(--bg);
+      color: var(--green);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .dir-btn:hover { background: var(--lime); }
+
+    .footer-disclaimer {
+      margin: 16px 20px 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <p class="stage-note">
+      <strong>서울 무장애 여행 코스 추천 웹 앱 — 실데이터 연동 (v6)</strong> · <code>tourism_local.db</code>에서 뽑은 <b>실제 서울 418곳</b>의 접근성 정보·좌표·링크로 동작합니다
+    </p>
+
+    <main class="shell" id="shell" aria-label="서울 무장애 여행 코스 추천 웹 앱 시안">
+      <!-- STEP INPUT VIEW -->
+      <section id="input-view" style="display:flex; flex-direction:column; flex:1;">
+        <header class="topbar">
+          <button class="icon-btn" id="btn-back" type="button" aria-label="이전 단계로 이동">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          </button>
+          <span class="brand-title">서울 모두코스</span>
+          <span class="step-badge" id="step-badge"><strong>1</strong> / 3</span>
+        </header>
+
+        <div class="progress-wrap">
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill" style="width:33.3%;"></div>
+          </div>
+        </div>
+
+        <div class="content" id="step-body"></div>
+
+        <div class="cta-bar">
+          <button class="cta-btn" id="btn-next" type="button">다음으로</button>
+        </div>
+      </section>
+
+      <!-- RESULT VIEW -->
+      <section id="result-view" class="hidden" style="display:flex; flex-direction:column; flex:1;">
+        <header class="result-topbar">
+          <div class="result-heading-wrap">
+            <span class="brand-title">추천 코스 3개</span>
+            <span class="result-sub" id="result-sub-days"></span>
+          </div>
+          <button class="edit-cond-btn" id="btn-edit" type="button">조건 바꿔 다시 추천</button>
+        </header>
+
+        <div class="content result-content" id="result-body"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="seoul_places.js"></script>
+  <script>
+    const DAY_COLORS = ['#0A482F', '#1D4ED8', '#B45309', '#7C3AED', '#BE123C', '#0F766E', '#334155'];
+
+    const state = {
+      step: 1,
+      days: 3, // 기본값을 3일로 두어 바로 1·2·3일차가 한 화면에 보이도록 설정
+      transport: '대중교통',
+      accessibility: ['엘리베이터', '장애인 화장실'],
+      distance: '하',
+      interests: ['궁궐·역사', '실내·전시'],
+      activeCourseIdx: 0,
+    };
+
+    function formatDays(n) {
+      if (n <= 1) return '당일치기';
+      return `${n - 1}박 ${n}일`;
+    }
+
+    // ======= Real Seoul Places loaded from tourism_local.db -> seoul_places.js (418곳) =======
+    const PLACES = window.SEOUL_PLACES || [];
+
+    const ACC_OPTIONS = [
+      { key: '엘리베이터', svg: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 10 3-3 3 3"/><path d="m9 14 3 3 3-3"/>' },
+      { key: '장애인 화장실', svg: '<circle cx="11" cy="5" r="2"/><path d="M9 9h4l2 5h3"/><path d="M9 11a4 4 0 1 0 5.5 5.5"/>' },
+      { key: '휠체어 대여', svg: '<circle cx="9" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M5 6h3l2 8h7"/>' },
+      { key: '수유실', svg: '<circle cx="12" cy="7" r="3"/><path d="M7 20v-4a5 5 0 0 1 10 0v4"/>' },
+    ];
+
+    const INTEREST_OPTIONS = [
+      '궁궐·역사', '자연·공원', '실내·전시',
+      '쇼핑·복합공간', '한강·야경', '카페·휴식',
+    ];
+
+    function toggleInArray(arr, val) {
+      const idx = arr.indexOf(val);
+      if (idx >= 0) arr.splice(idx, 1);
+      else arr.push(val);
+    }
+
+    function renderStep() {
+      const body = document.getElementById('step-body');
+      const badge = document.getElementById('step-badge');
+      const fill = document.getElementById('progress-fill');
+      const backBtn = document.getElementById('btn-back');
+      const nextBtn = document.getElementById('btn-next');
+
+      badge.innerHTML = `<strong>${state.step}</strong> / 3`;
+      fill.style.width = `${(state.step / 3) * 100}%`;
+      backBtn.disabled = state.step === 1;
+
+      if (state.step === 1) {
+        body.innerHTML = `
+          <h1 class="q-title">어떻게 여행하시나요?</h1>
+          <p class="q-desc">선택하신 일수만큼 <b>1일차~N일차</b> 일정이 추천되어 한 화면에 모두 표시됩니다.</p>
+
+          <div class="group">
+            <div class="group-label">여행 일수 <span class="group-hint">1일 ~ 7일</span></div>
+            <div class="chip-grid-2">
+              ${[1, 2, 3, 4].map(d => `
+                <button type="button" class="chip" data-days="${d}" aria-pressed="${state.days === d}">${formatDays(d)}</button>
+              `).join('')}
+            </div>
+            <div class="days-stepper">
+              <span class="days-stepper-label">직접 선택</span>
+              <div class="stepper-controls">
+                <button type="button" class="step-btn" id="days-minus" aria-label="여행 일수 1일 줄이기" ${state.days <= 1 ? 'disabled' : ''}>−</button>
+                <span class="days-value" id="days-value">${state.days}일</span>
+                <button type="button" class="step-btn" id="days-plus" aria-label="여행 일수 1일 늘리기" ${state.days >= 7 ? 'disabled' : ''}>+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-label">이동수단</div>
+            <div class="chip-grid-3">
+              ${['대중교통', '자가용', '휠체어·도보'].map(t => `
+                <button type="button" class="chip chip-compact" data-transport="${t}" aria-pressed="${state.transport === t}">${t}</button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        nextBtn.textContent = '다음으로';
+        nextBtn.disabled = !(state.days && state.transport);
+
+        body.querySelectorAll('[data-days]').forEach(btn => {
+          btn.onclick = () => { state.days = Number(btn.dataset.days); renderStep(); };
+        });
+        body.querySelector('#days-minus').onclick = () => {
+          if (state.days > 1) { state.days--; renderStep(); }
+        };
+        body.querySelector('#days-plus').onclick = () => {
+          if (state.days < 7) { state.days++; renderStep(); }
+        };
+        body.querySelectorAll('[data-transport]').forEach(btn => {
+          btn.onclick = () => { state.transport = btn.dataset.transport; renderStep(); };
+        });
+      }
+
+      if (state.step === 2) {
+        body.innerHTML = `
+          <h1 class="q-title">어떤 편의시설이 필요하신가요?</h1>
+          <p class="q-desc">중복으로 선택할 수 있습니다. 선택한 조건이 확인된 장소를 우선 구성합니다.</p>
+
+          <div class="group">
+            <div class="group-label">접근성 조건 <span class="group-hint">중복 선택</span></div>
+            <div class="acc-grid">
+              ${ACC_OPTIONS.map(o => `
+                <button type="button" class="acc-card" data-acc="${o.key}" aria-pressed="${state.accessibility.includes(o.key)}">
+                  <span class="acc-icon-circle" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${o.svg}</svg>
+                  </span>
+                  <span>${o.key}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-label">이동 가능 거리</div>
+            <div class="dist-list">
+              ${[
+                ['하', '가까운 장소끼리 묶기', '이동 부담이 적은 인접 동선'],
+                ['중', '권역 내 이동', '대중교통 20~30분 내외'],
+                ['상', '서울 전역 이동', '장소 간 거리가 넓어도 포함'],
+              ].map(([k, title, sub]) => `
+                <button type="button" class="dist-item" data-dist="${k}" aria-pressed="${state.distance === k}">
+                  <span class="radio-dot" aria-hidden="true">${state.distance === k ? '✓' : ''}</span>
+                  <span class="dist-text"><strong>${k} · ${title}</strong><span>${sub}</span></span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        nextBtn.textContent = '다음으로';
+        nextBtn.disabled = !(state.accessibility.length > 0 && state.distance);
+
+        body.querySelectorAll('[data-acc]').forEach(btn => {
+          btn.onclick = () => { toggleInArray(state.accessibility, btn.dataset.acc); renderStep(); };
+        });
+        body.querySelectorAll('[data-dist]').forEach(btn => {
+          btn.onclick = () => { state.distance = btn.dataset.dist; renderStep(); };
+        });
+      }
+
+      if (state.step === 3) {
+        body.innerHTML = `
+          <h1 class="q-title">어떤 관심사로 코스를 짤까요?</h1>
+          <p class="q-desc">고르신 관심사는 추천 코스 3개(${state.days}일 일정)에 반영되고, 결과 화면 맨 위 지도에 표시됩니다.</p>
+
+          <div class="group">
+            <div class="group-label">관심사 <span class="group-hint">중복 선택 (최소 1개)</span></div>
+            <div class="chip-grid-2">
+              ${INTEREST_OPTIONS.map(it => `
+                <button type="button" class="chip" data-interest="${it}" aria-pressed="${state.interests.includes(it)}">${it}</button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        nextBtn.textContent = `추천 코스 3개 보기 (${state.days}일)`;
+        nextBtn.disabled = state.interests.length === 0;
+
+        body.querySelectorAll('[data-interest]').forEach(btn => {
+          btn.onclick = () => { toggleInArray(state.interests, btn.dataset.interest); renderStep(); };
+        });
+      }
+    }
+
+    function countMatchedAcc(place) {
+      return state.accessibility.filter(k => place.acc[k] === '있음').length;
+    }
+
+    function countMatchedInterests(place) {
+      return state.interests.filter(it => place.tags.includes(it)).length;
+    }
+
+    function pickDistance(a, b) {
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    }
+
+    function scorePlace(place, targetInterest, anchor, globalUsed, courseUsed) {
+      let score = 0;
+      if (courseUsed.has(place.id)) return -1e9;
+      // 1) 다른 코스와 겹치지 않도록 강력 우선
+      if (!globalUsed.has(place.id)) score += 1000;
+      // 2) 현재 차례의 관심사 포함 여부 (모든 관심사 조합 보장)
+      if (targetInterest && place.tags.includes(targetInterest)) score += 200;
+      // 3) 선택한 관심사 다중 매칭
+      score += countMatchedInterests(place) * 45;
+      // 4) 접근성 조건 충족 수
+      const accMatched = countMatchedAcc(place);
+      score += accMatched * 60;
+      if (accMatched === state.accessibility.length) score += 80;
+      // 5) 이동 가능 거리 및 이동수단(휠체어·도보)에 따른 같은 권역/인접 거리 가중치
+      if (anchor) {
+        const dist = pickDistance(place, anchor);
+        if (state.transport === '휠체어·도보') {
+          if (place.zone === anchor.zone) score += 160;
+          score += Math.max(0, 150 - dist * 0.8);
+        } else if (state.distance === '하') {
+          if (place.zone === anchor.zone) score += 120;
+          score += Math.max(0, 120 - dist * 0.6);
+        } else if (state.distance === '중') {
+          if (place.zone === anchor.zone) score += 50;
+          score += Math.max(0, 70 - dist * 0.25);
+        }
+      }
+      return score;
+    }
+
+    function dominantZone(places) {
+      const counts = {};
+      places.forEach(p => { counts[p.zone] = (counts[p.zone] || 0) + 1; });
+      return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || '서울';
+    }
+
+    // 사전 질문(일수·이동수단·접근성·거리·관심사 조합)을 바탕으로:
+    // 1) 체크한 접근성 조건이 모두 '있음'인 장소만 엄격 필터링
+    // 2) 선택한 모든 관심사를 조합하여 각 코스를 서로 다른 장소로 구성
+    function buildCourses() {
+      const eligible = PLACES.filter(p => state.accessibility.every(k => p.acc[k] === '있음'));
+      const basePerDay = 3;
+      const selectedInterests = state.interests.length > 0 ? state.interests : ['궁궐·역사'];
+      const placesPerDay = state.days === 1 ? Math.max(basePerDay, Math.min(selectedInterests.length, 4)) : basePerDay;
+      const globalUsed = new Set();
+      const courses = [];
+
+      if (eligible.length === 0) {
+        return { courses: [], eligibleCount: 0 };
+      }
+
+      for (let cIdx = 0; cIdx < 3; cIdx++) {
+        const courseUsed = new Set();
+        const days = [];
+
+        for (let dIdx = 0; dIdx < state.days; dIdx++) {
+          const dayPlaces = [];
+          for (let slot = 0; slot < placesPerDay; slot++) {
+            const interestIdx = (dIdx * placesPerDay + slot + cIdx) % selectedInterests.length;
+            const targetInterest = selectedInterests[interestIdx];
+            const anchor = dayPlaces.length > 0 ? dayPlaces[dayPlaces.length - 1] : null;
+
+            const ranked = [...eligible]
+              .filter(p => !courseUsed.has(p.id))
+              .sort((a, b) =>
+                scorePlace(b, targetInterest, anchor, globalUsed, courseUsed) -
+                scorePlace(a, targetInterest, anchor, globalUsed, courseUsed)
+              );
+
+            if (ranked.length === 0) break;
+            const chosen = ranked[0];
+            dayPlaces.push(chosen);
+            courseUsed.add(chosen.id);
+            globalUsed.add(chosen.id);
+          }
+
+          days.push({
+            dayNum: dIdx + 1,
+            color: DAY_COLORS[dIdx % DAY_COLORS.length],
+            zone: dominantZone(dayPlaces),
+            places: dayPlaces,
+          });
+        }
+
+        const allPlaces = days.flatMap(d => d.places);
+        const totalChecks = allPlaces.length * state.accessibility.length;
+        const metChecks = allPlaces.reduce((sum, p) => sum + countMatchedAcc(p), 0);
+        const mainZone = dominantZone(allPlaces);
+        const leadPlace = allPlaces[0]?.name.split('(')[0] || '';
+        const includedInterests = selectedInterests.filter(it =>
+          allPlaces.some(p => p.tags.includes(it))
+        );
+        const hasOverlap = courses.some(prev =>
+          prev.allPlaces.some(pp => allPlaces.some(ap => ap.id === pp.id))
+        );
+
+        courses.push({
+          label: `코스 ${cIdx + 1}`,
+          subtitle: leadPlace ? `${mainZone} (${leadPlace} 등)` : `${mainZone} 중심`,
+          includedInterests,
+          hasOverlap,
+          days,
+          allPlaces,
+          totalPlaces: allPlaces.length,
+          totalChecks,
+          metChecks,
+        });
+      }
+
+      return { courses, eligibleCount: eligible.length };
+    }
+
+    function renderMapSVG(days) {
+      return `
+        <svg viewBox="0 0 740 250" role="img" aria-label="1일차부터 ${days.length}일차까지 장소를 연결한 서울 지도">
+          <rect width="740" height="250" fill="#E6F0F5"/>
+          <!-- Han River -->
+          <path d="M-10,168 Q150,145 270,185 T540,165 T760,150 L760,205 Q550,210 380,220 T-10,205 Z" fill="#C7E2F0"/>
+          <!-- Stylized Roads -->
+          <path d="M0,115 L740,115" stroke="#FFFFFF" stroke-width="4" opacity="0.8"/>
+          <path d="M250,0 L250,250" stroke="#FFFFFF" stroke-width="4" opacity="0.8"/>
+          <path d="M510,0 L535,250" stroke="#FFFFFF" stroke-width="3.5" opacity="0.75"/>
+          <path d="M120,0 L115,250" stroke="#FFFFFF" stroke-width="3" opacity="0.65"/>
+          <!-- Subtle District Labels -->
+          <text x="68" y="65" font-size="11" fill="#64748B" font-weight="700">마포구</text>
+          <text x="242" y="34" font-size="11" fill="#64748B" font-weight="700">종로구</text>
+          <text x="372" y="88" font-size="11" fill="#64748B" font-weight="700">중구</text>
+          <text x="248" y="238" font-size="11" fill="#64748B" font-weight="700">용산구</text>
+          <text x="455" y="128" font-size="11" fill="#64748B" font-weight="700">성동구</text>
+          <text x="515" y="238" font-size="11" fill="#64748B" font-weight="700">강남구</text>
+          <text x="615" y="122" font-size="11" fill="#64748B" font-weight="700">송파구</text>
+          <text x="355" y="205" font-size="10" fill="#4E7A93" font-weight="700">한강</text>
+
+          <!-- Day Routes -->
+          ${days.map(d => {
+            const pts = d.places.map(p => `${p.x},${p.y}`).join(' ');
+            return `<polyline points="${pts}" fill="none" stroke="${d.color}" stroke-width="3" stroke-dasharray="6,4" stroke-linejoin="round" opacity="0.88"/>`;
+          }).join('')}
+
+          <!-- Day Pins -->
+          ${days.map(d => d.places.map((p, idx) => `
+            <g>
+              <circle cx="${p.x}" cy="${p.y}" r="12" fill="${d.color}" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="${p.x}" y="${p.y + 3.5}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">${d.dayNum}-${idx + 1}</text>
+              <text x="${p.x}" y="${p.y + 23}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">${p.name.split('(')[0]}</text>
+            </g>
+          `).join('')).join('')}
+        </svg>
+      `;
+    }
+
+    function statusClass(key, val) {
+      const isSelected = state.accessibility.includes(key);
+      if (!isSelected) return 'dim';
+      if (val === '있음') return 'lit';
+      if (val === '없음') return 'no';
+      return 'unk-sel';
+    }
+
+    function renderResults() {
+      const body = document.getElementById('result-body');
+      const { courses, eligibleCount } = buildCourses();
+      const isTransit = state.transport !== '자가용';
+
+      document.getElementById('result-sub-days').textContent = `${formatDays(state.days)} · 1일차~${state.days}일차 전체 보기`;
+
+      if (courses.length === 0) {
+        body.innerHTML = `
+          <div class="warn-banner" role="status" style="margin:24px 20px;">
+            <strong>선택하신 접근성 조건을 모두 충족하는 장소가 없습니다</strong>
+            위 <b>조건 바꿔 다시 추천</b>에서 접근성 조건 일부를 완화해 다시 시도해 주세요.
+          </div>
+        `;
+        return;
+      }
+
+      const active = courses[state.activeCourseIdx] || courses[0];
+      const hasMissing = active.allPlaces.some(p => countMatchedAcc(p) < state.accessibility.length);
+      const isWalk = state.transport === '휠체어·도보';
+      const moveLabel = isWalk ? '휠체어·도보 이동' : (isTransit ? '대중교통' : '자가용');
+      const dirBtnLabel = isWalk ? '도보 길찾기 ↗' : '대중교통 길찾기 ↗';
+
+      body.innerHTML = `
+        <div class="map-box">
+          ${renderMapSVG(active.days)}
+          <div class="map-legend">
+            ${active.days.map(d => `
+              <span class="legend-item">
+                <i class="legend-dot" style="background:${d.color};"></i>
+                ${d.dayNum}일차 (${d.zone})
+              </span>
+            `).join('')}
+          </div>
+          <span class="map-attribution">시안용 예시 지도 (연동 시 카카오/네이버 무료 지도)</span>
+        </div>
+
+        <div class="compare-section">
+          <div class="section-title">코스 비교 요약 (관심사 조합: ${state.interests.join(' + ')} · 접근성 충족 장소 ${eligibleCount}곳 중 구성)</div>
+          <div class="course-tabs" role="tablist" aria-label="추천 코스 선택">
+            ${courses.map((c, idx) => `
+              <button type="button" class="course-tab" role="tab" data-course="${idx}" aria-selected="${idx === state.activeCourseIdx}">
+                <strong>${c.label} · ${c.subtitle}</strong>
+                <span>포함: ${c.includedInterests.join(' + ')}</span>
+                <span>${c.days.length}일 · 총 ${c.totalPlaces}곳 · 충족 ${c.metChecks}/${c.totalChecks}</span>
+                <span style="font-size:10.5px; opacity:0.9; margin-top:2px;">${c.days.map(d => `${d.dayNum}일차 ${d.zone}`).join(' · ')}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="cond-summary">
+          <span class="cond-pill">${formatDays(state.days)}</span>
+          <span class="cond-pill">${state.transport}</span>
+          <span class="cond-pill">이동거리 ${state.distance}</span>
+          ${state.interests.map(it => `<span class="cond-pill">★ ${it}</span>`).join('')}
+          ${state.accessibility.map(a => `<span class="cond-pill">${a}</span>`).join('')}
+        </div>
+
+        ${active.hasOverlap ? `
+          <div class="warn-banner" role="status">
+            <strong>일부 장소가 다른 코스와 중복 포함되었습니다</strong>
+            현재 예시 데이터 장소 수 대비 선택하신 일정(${state.days}일)이 길어 일부 장소가 재사용되었습니다. 실제 OpenAPI 연동 시 더 다양한 서울 장소로 비중복 구성됩니다.
+          </div>
+        ` : ''}
+
+        ${hasMissing ? `
+          <div class="warn-banner" role="status">
+            <strong>일부 조건이 '미확인' 또는 '없음'으로 표시됩니다</strong>
+            선택한 조건을 모두 충족하는 장소가 부족합니다. 위 <b>조건 바꿔 다시 추천</b>에서 이동 가능 거리 또는 접근성 조건을 조정해 보세요.
+          </div>
+        ` : ''}
+
+        <div class="acc-legend-note">
+          <span><i class="acc-dot"></i><b>초록색 표시</b> = 내가 선택한 접근성 조건 중 '있음' 확인 완료</span>
+          <span>· 선택하지 않은 조건은 회색으로 표시됩니다.</span>
+        </div>
+
+        <div class="days-board">
+          ${active.days.map(d => `
+            <section class="day-column" aria-label="${d.dayNum}일차 일정">
+              <div class="day-header" style="border-bottom-color:${d.color};">
+                <div class="day-title-wrap">
+                  <span class="day-badge" style="background:${d.color};">${d.dayNum}일차</span>
+                  <span class="day-zone">${d.zone}</span>
+                </div>
+                <span class="day-count">${d.places.length}곳</span>
+              </div>
+
+              ${d.places.map((p, idx) => `
+                <article class="place-card">
+                  <div class="place-top">
+                    <div class="place-thumb" style="background:${p.thumbBg};">
+                      <span class="order-badge" style="background:${d.color};">${idx + 1}</span>
+                      <span>${p.origCat || '장소'}<br>(사진 미연동)</span>
+                    </div>
+                    <div class="place-info">
+                      <span class="place-cat">${p.cat}</span>
+                      <h2 class="place-name">${p.name}</h2>
+                      <p class="place-addr">${p.addr}</p>
+                      <p class="place-source">출처: ${p.source || '한국관광공사 무장애 여행 정보'}</p>
+                    </div>
+                  </div>
+
+                  <div class="acc-badges">
+                    ${Object.entries(p.acc).map(([k, v]) => {
+                      const cls = statusClass(k, v);
+                      return `
+                        <div class="acc-pill ${cls}">
+                          <span>${cls === 'lit' ? '<i class="acc-dot" aria-hidden="true"></i>' : ''}${k}</span>
+                          <span>${v}</span>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  <div class="place-footer">
+                    <a class="place-link" href="${p.url}" target="_blank" rel="noopener noreferrer">출처·상세 보기 ↗</a>
+                    <span class="sample-tag">실제 DB 데이터</span>
+                  </div>
+                </article>
+
+                ${idx < d.places.length - 1 ? `
+                  <div class="transit-link-row">
+                    <span class="transit-meta">${idx + 1}→${idx + 2} ${moveLabel}</span>
+                    ${isTransit ? `<a class="dir-btn" href="https://map.kakao.com/link/from/${encodeURIComponent(p.name)},${p.lat},${p.lng}/to/${encodeURIComponent(d.places[idx+1].name)},${d.places[idx+1].lat},${d.places[idx+1].lng}" target="_blank" rel="noopener noreferrer">${dirBtnLabel}</a>` : ''}
+                  </div>
+                ` : ''}
+              `).join('')}
+            </section>
+          `).join('')}
+        </div>
+
+        <div class="footer-disclaimer">
+          장소명·주소·좌표·접근성 상태·링크는 로컬 tourism_local.db에서 추출한 실제 서울 데이터(418곳)입니다. 지도는 오프라인 미리보기 SVG이며, 사진 이미지는 아직 연결되지 않았습니다.
+        </div>
+      `;
+
+      body.querySelectorAll('[data-course]').forEach(btn => {
+        btn.onclick = () => {
+          state.activeCourseIdx = Number(btn.dataset.course);
+          renderResults();
+        };
+      });
+    }
+
+    function showInput() {
+      document.getElementById('shell').classList.remove('wide');
+      document.getElementById('input-view').classList.remove('hidden');
+      document.getElementById('result-view').classList.add('hidden');
+      renderStep();
+    }
+
+    function showResults() {
+      document.getElementById('shell').classList.add('wide');
+      document.getElementById('input-view').classList.add('hidden');
+      document.getElementById('result-view').classList.remove('hidden');
+      renderResults();
+    }
+
+    document.getElementById('btn-back').onclick = () => {
+      if (state.step > 1) { state.step--; renderStep(); }
+    };
+    document.getElementById('btn-next').onclick = () => {
+      if (state.step < 3) { state.step++; renderStep(); }
+      else { showResults(); }
+    };
+    document.getElementById('btn-edit').onclick = () => {
+      state.step = 1;
+      showInput();
+    };
+
+    renderStep();
+  </script>
+</body>
+</html>
