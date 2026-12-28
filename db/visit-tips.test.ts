@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import picked from "../data/place-tips.json" with { type: "json" };
+import { shortTip } from "../lib/brief.ts";
+import visit from "../data/seoul/visit_tips.json" with { type: "json" };
+import written from "../data/short-tips.json" with { type: "json" };
 import { speak, visitTips } from "./visit-tips.ts";
 
 const page = (fields: Record<string, string>, rows = "") =>
@@ -33,5 +36,18 @@ test("고른 꿀팁에는 모두 출처와 확인한 날짜가 있고 짧다", (
     assert.match(t.url, /^https:\/\//);
     assert.match(t.checkedOn, /^\d{4}-\d{2}-\d{2}$/);
     for (const text of t.tips) assert.ok(text.length <= 80, text);
+    assert.equal(t.short.length, t.tips.length);
+    for (const [i, text] of t.short.entries()) {
+      assert.ok(text.length <= 40, text);
+      assert.equal(/후기/.test(text), /후기/.test(t.tips[i]!), text); // 후기는 짧게 적어도 후기라고 밝힌다
+    }
+  }
+});
+
+test("화면에 보이는 이용 정보는 모두 짧다", () => {
+  const shown = Object.values(visit.places).flat().filter((t) => !/^(주차:|휠체어를|유모차를)/.test(t)).map((t) => shortTip(t, written));
+  for (const text of shown) {
+    assert.doesNotMatch(text, /요\.|요 ?\(/, text);
+    assert.ok(text.length <= 40, text);
   }
 });

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { Need, Status } from "../lib/recommend";
 
 const ICONS: Record<string, ReactNode> = {
-  lift: <><rect x="4" y="3" width="16" height="18" rx="2" /><path d="m9 10 3-3 3 3" /><path d="m9 14 3 3 3-3" /></>,
+  lift: <><rect x="2.5" y="2.5" width="19" height="19" rx="2" /><circle cx="8.3" cy="8.2" r="1.5" /><circle cx="15.7" cy="8.2" r="1.5" /><path d="M6 17.5v-3a2.3 2.3 0 0 1 4.6 0v3" /><path d="M13.4 17.5v-3a2.3 2.3 0 0 1 4.6 0v3" /></>,
   toilet: <><path d="M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.6a.5.5 0 0 0-.4.77l1.5 2.47a.5.5 0 0 1-.4.76H5.4a.5.5 0 0 1-.4-.76L7 18" /><path d="M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v8" /></>,
   step: <><path d="M3 20h18" /><path d="M10 16V4h9v16" /><path d="M2 14h9" /><path d="m8 11 3 3-3 3" /></>,
   wheelchairRental: <><circle cx="16" cy="4" r="1.5" /><path d="m18 19 1-7-6 1" /><path d="m5 8 3-3 5.5 3-2.4 3.5" /><path d="M4.2 14.5a5 5 0 0 0 6.9 6" /><path d="M13.8 17.5a5 5 0 0 0-6.9-6" /></>,

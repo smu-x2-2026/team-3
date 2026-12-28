@@ -17,7 +17,7 @@ test("실제 자료로 코스를 만들고 추천한다", async () => {
   await tagCourses(db, await readRules());
   const [defs, cond, rules, bars] = [await json("trips"), await json("conditions"), await json("plan-rules"), await json("bars")];
   const trips = await loadTrips(db, defs, cond);
-  const places = await loadPlaces(db, cond, rules, bars, await json("seoul/photos"));
+  const places = await loadPlaces(db, cond, rules, bars, await json("seoul/photos"), undefined, await json("detail-notes"));
   await db.close();
 
   assert.equal(trips.length, defs.dayTrips.length + defs.longTrips.length);
@@ -52,6 +52,14 @@ test("실제 자료로 코스를 만들고 추천한다", async () => {
   assert.equal(find("남대문 메사 (MESA)").interests.join(), "쇼핑·복합공간");
   assert.equal(find("창덕궁과 후원 [유네스코 세계유산]").zone, "종로구");
   assert.ok(!places.some((p) => /페어|서초구립반포도서관/.test(p.name)));
+  // "자세히"는 짧다. 계단이나 흙길처럼 조심할 말이 있는 입구에는 모두 따로 적은 말이 있다.
+  const notes: { name: string; need: string; short: string }[] = await json("detail-notes");
+  for (const n of notes) assert.ok(places.some((p) => p.name === n.name && p.needs[n.need]!.short?.includes(n.short)), n.name);
+  for (const p of places) {
+    for (const n of Object.values(p.needs)) if (n.short) assert.ok(n.short.length <= 48 && /[○✕]/.test(n.short), `${p.name}: ${n.short}`);
+    const text = p.needs.step!.facts.map((f) => f.text).join(" ").replace(/계단 없이|계단이 아니라|계단과 공연무대 단차제거|돌담길/g, "");
+    if (/계단|흙|돌길|돌구간|가파|협소|좁|불가|비포장|자갈|모래/.test(text)) assert.ok(notes.some((n) => n.name === p.name && n.need === "step"), `${p.name}: ${text}`);
+  }
   const choice = { bars: false, days: 3, transport: "대중교통", needs: ["lift", "toilet"], distance: "near", interests: ["궁궐·역사", "실내·전시"] };
   const plan = makePlans(places, choice, rules, String);
   assert.equal(plan.plans.length, 3);

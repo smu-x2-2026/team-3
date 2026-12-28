@@ -1,4 +1,7 @@
 import type { PGlite } from "@electric-sql/pglite";
+import { shortTip } from "../lib/brief.ts";
+import { shortDetail, type DetailNote } from "../lib/detail.ts";
+import { parkingText } from "../lib/parking.ts";
 import { markSites, type Place } from "../lib/plan.ts";
 import type { Fact, NeedInfo, Stop, Trip } from "../lib/recommend.ts";
 
@@ -34,8 +37,9 @@ export type InterestRules = { siteKm: number; sites: string[]; exclude: string; 
 
 const PHOTO_URL = "https://access.visitkorea.or.kr/bfvk_img/call?cmd=VIEW&id=";
 export type TipList = {
-  picked: { places: string[]; url: string; checkedOn: string; tips: string[] }[]; // 사람이 읽고 고른 꿀팁
+  picked: { places: string[]; url: string; checkedOn: string; tips: string[]; short: string[] }[]; // 읽고 고른 꿀팁. short가 화면에 보이는 짧은 말
   visit: { checkedOn: string; places: Record<string, string[]> }; // 장소 페이지에서 뽑은 이용 정보
+  written: Record<string, string>; // 규칙으로 줄이기 어려운 이용 정보의 짧은 말
 };
 export type BarList = { places: { name: string; status: string }[] };
 
@@ -70,7 +74,7 @@ const toInfo = ({ good, warn }: Found): NeedInfo =>
   ({ status: warn.length ? "주의" : good.length ? "확인됨" : "미확인", facts: [...warn, ...good] });
 
 // 코스를 짤 때 쓰는 장소: 위치를 알고, 관심사가 하나라도 있는 관광지, 음식점, 카페.
-export async function loadPlaces(db: PGlite, cond: Conditions, rules: InterestRules, bars: BarList, photos: Record<string, string>, tips?: TipList): Promise<Place[]> {
+export async function loadPlaces(db: PGlite, cond: Conditions, rules: InterestRules, bars: BarList, photos: Record<string, string>, tips?: TipList, notes: DetailNote[] = []): Promise<Place[]> {
   const access = await readAccess(db, cond);
   const origins = await db.query<{ origin_id: string; place_id: number }>(`SELECT origin_id, place_id FROM place_origins ORDER BY origin_id`);
   const photoOf = new Map(origins.rows.filter((o) => photos[o.origin_id]).map((o) => [o.place_id, PHOTO_URL + photos[o.origin_id]]));
@@ -78,11 +82,20 @@ export async function loadPlaces(db: PGlite, cond: Conditions, rules: InterestRu
   const urlOf = new Map(source.rows.map((s) => [s.id, s.url]));
   const visitOf = new Map(origins.rows.flatMap((o) => {
     const [found, url] = [tips?.visit.places[o.origin_id], urlOf.get(o.origin_id.replace(/^KTP/, "KTL"))];
-    return found && url ? [[o.place_id, found.map((text) => ({ text, url, checkedOn: tips!.visit.checkedOn }))] as const] : [];
+    return found && url ? [[o.place_id, found.map((text) => ({ text: shortTip(text, tips!.written), url, checkedOn: tips!.visit.checkedOn }))] as const] : [];
   }));
+  // 주차는 "있음"만 쓴다. "없음"은 정보가 없다는 뜻일 수도 있어 미확인으로 둔다. 여러 개면 가장 자세한 것을 쓴다.
+  const parks = await db.query<{ place_id: number; detail: string | null; url: string }>(
+    `SELECT a.place_id, a.detail, s.url FROM place_access a JOIN sources s ON s.id = a.source_id
+      WHERE a.feature LIKE '%주차여부' AND a.status = '있음' ORDER BY a.id`);
+  const parkingOf = new Map<number, { text: string; url: string }>();
+  for (const { place_id, detail, url } of parks.rows) {
+    const text = parkingText(detail);
+    if (text.length > (parkingOf.get(place_id)?.text.length ?? -1)) parkingOf.set(place_id, { text, url });
+  }
   const tipsOf = (p: { id: number; name: string }) => [
-    ...(tips?.picked ?? []).filter((t) => t.places.includes(p.name)).flatMap((t) => t.tips.map((text) => ({ text, url: t.url, checkedOn: t.checkedOn }))),
-    ...(visitOf.get(p.id) ?? []),
+    ...(tips?.picked ?? []).filter((t) => t.places.includes(p.name)).flatMap((t) => t.short.map((text) => ({ text, url: t.url, checkedOn: t.checkedOn }))),
+    ...(visitOf.get(p.id) ?? []).filter((t) => !/^(주차:|휠체어를|유모차를)/.test(t.text)), // 주차는 따로, 대여는 "자세히"에 보여 준다
   ];
   const barOf = new Map(bars.places.map((b) => [b.name, b.status]));
   const { rows } = await db.query<{ id: number; name: string; category: string | null; address: string; map_url: string | null; lat: number; lng: number }>(
@@ -99,9 +112,14 @@ export async function loadPlaces(db: PGlite, cond: Conditions, rules: InterestRu
     kind: p.category === "음식점" || p.category === "카페" ? (p.category === "카페" ? "카페" : "식당")
       : new RegExp(rules.interests.find((i) => i.category === "음식점")?.match ?? "$^").test(p.name) ? "식당" : "볼거리",
     bar: barOf.get(p.name),
+    parking: parkingOf.get(p.id),
     photo: photoOf.get(p.id),
     tips: tipsOf(p),
-    needs: Object.fromEntries(cond.needs.map((n) => [n.id, toInfo(access(n, p.id))])),
+    needs: Object.fromEntries(cond.needs.map((n) => {
+      const info = toInfo(access(n, p.id));
+      const short = info.status === "미확인" ? "" : shortDetail(p.name, n, info.facts.map((f) => f.text), notes);
+      return [n.id, short ? { ...info, short } : info];
+    })),
   })).filter((p) => p.interests.length > 0);
   return markSites(places, rules.siteKm, rules.sites);
 }

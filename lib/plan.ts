@@ -10,6 +10,7 @@ export type Place = {
   lng: number;
   mapUrl: string;
   tips?: { text: string; url: string; checkedOn: string }[]; // 꿀팁. 앞에 있을수록 먼저 보여 준다
+  parking?: { text: string; url: string }; // 주차할 곳이 있다고 적힌 장소만. 없으면 미확인
   photo?: string;
   interests: string[];
   meal?: boolean;
