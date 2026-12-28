@@ -36,6 +36,7 @@ PGlite는 설치 없이 프로젝트 폴더 안에서 도는 PostgreSQL이에요
 - 데이터 넣기: `npm.cmd run db:seed`
 - 저장된 코스 보기: `npm.cmd run db:show`
 - 장소 찾아 보기: `npm.cmd run db:show 은평한옥마을`
+- 연습용 이름표 붙이기: `npm.cmd run db:tag` (AI를 쓰지 않아 돈이 안 든다. 규칙은 `data/tag-rules.json`)
 - 원본 DB에서 서울 자료 다시 뽑기(원본 파일이 있는 사람만): `npm.cmd run db:export "원본 파일 경로"`
 
 서울 자료는 `data/seoul/`에 있다. 원본 DB는 커서 Git에 올리지 않는다. 전화번호와 사람 이름은 빼고 옮겼다. 접근성 기록의 "없음"은 시설이 없는지 정보가 없는지 알 수 없어 화면에 "미확인"으로 보여 준다(팀 결정). 화면과 추천은 `observations` 대신 `place_access`를 읽는다. "수유실 없음"처럼 "없음"으로 끝나는 태그도 추천에 쓰지 않는다.
