@@ -1,22 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { PlanChoice, PlanResult } from "../lib/plan";
-import type { Need, Pick } from "../lib/recommend";
-import { formatDays } from "./format";
+import type { Plan, PlanChoice, PlanResult } from "../lib/plan";
+import type { Need } from "../lib/recommend";
 import { InterestStep, NeedsStep, TripStep } from "./steps";
 import { Result } from "./result";
 
-export type Distance = { id: string; level: string; label: string; hint: string };
+export type Distance = { id: string; label: string; km: number | null };
 export type Options = {
+  mapClientId: string;
   needs: Need[];
   interests: string[];
   transports: string[];
   distances: Distance[];
+  kinds: string[];
+  mealInterest: string;
   maxDays: number;
   walkKm: number;
 };
-export type Answer = PlanResult & { known: Pick[] };
+export type Answer = PlanResult;
 
 const LAST = 3;
 
@@ -24,7 +26,7 @@ export function Planner(options: Options) {
   const [step, setStep] = useState(1);
   const [showResult, setShowResult] = useState(false);
   const [choice, setChoice] = useState<PlanChoice>({
-    days: 1, transport: options.transports[0]!, needs: [], distance: options.distances[0]!.id, interests: [],
+    bars: false, days: 1, transport: options.transports[0]!, needs: [], distance: options.distances[0]!.id, interests: [],
   });
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -39,7 +41,7 @@ export function Planner(options: Options) {
     top.current?.querySelector<HTMLElement>("[data-title]")?.focus({ preventScroll: true });
   }, [step, showResult]);
 
-  async function search() {
+  async function search(next = choice) {
     setShowResult(true);
     setAnswer(null);
     setError(null);
@@ -47,7 +49,7 @@ export function Planner(options: Options) {
       const response = await fetch("/api/recommend", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(choice),
+        body: JSON.stringify(next),
       });
       const body = await response.json();
       if (response.ok) setAnswer(body);
@@ -57,47 +59,54 @@ export function Planner(options: Options) {
     }
   }
 
-  const shell = "mx-auto flex w-full flex-col bg-white sm:rounded-[26px] sm:border sm:border-green/10 sm:shadow-shell";
+  // 권하는 조건을 누르면 그 조건으로 바로 다시 찾는다.
+  function apply(next: PlanChoice) {
+    setChoice(next);
+    window.scrollTo(0, 0);
+    top.current?.querySelector<HTMLElement>("[data-title]")?.focus({ preventScroll: true });
+    search(next);
+  }
+
+  const changePlan = (index: number, plan: Plan) =>
+    setAnswer((old) => old && { ...old, plans: old.plans.map((p, i) => (i === index ? plan : p)) });
 
   if (showResult) {
     return (
-      <div className="min-h-screen sm:px-4 sm:py-5">
-        <main ref={top} className={`${shell} min-h-screen max-w-[1600px] overflow-hidden sm:min-h-0`}>
-          <Result choice={choice} options={options} answer={answer} error={error} onRetry={search}
-            onEdit={() => { setStep(1); setShowResult(false); }} />
-        </main>
-      </div>
+      <main ref={top}>
+        <Result choice={choice} options={options} answer={answer} error={error} onRetry={() => search()} onApply={apply} onChange={changePlan}
+          onEdit={() => { setStep(1); setShowResult(false); }} />
+      </main>
     );
   }
 
   const blocked = step === LAST && choice.interests.length === 0;
   return (
-    <div className="min-h-screen sm:px-4 sm:py-5">
-      <main ref={top} className={`${shell} min-h-screen max-w-[560px] sm:min-h-[calc(100vh-2.5rem)]`}>
-        <header className="flex items-center justify-between px-4 pt-4 pb-2">
-          <button type="button" aria-label="이전 단계로 이동" disabled={step === 1} onClick={() => setStep(step - 1)}
-            className="flex size-12 items-center justify-center rounded-full hover:bg-chip disabled:opacity-25">
-            <svg aria-hidden width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
-          </button>
-          <span className="text-lg font-extrabold text-green">서울 모두코스</span>
-          <span className="w-12 text-right font-bold text-sub"><span className="sr-only">{LAST}단계 중 {step}단계</span><span aria-hidden><strong className="text-green">{step}</strong> / {LAST}</span></span>
+    <div className="min-h-screen sm:bg-linear-to-b sm:from-[#d3f26f] sm:to-white sm:to-70% sm:px-6 sm:py-8">
+      <p className="mx-auto hidden max-w-[1000px] pb-6 text-2xl font-bold text-green sm:block">서울 모두코스</p>
+      <main ref={top} className="mx-auto flex min-h-screen max-w-[1000px] flex-col bg-white sm:min-h-0 sm:rounded-[32px] sm:px-8 sm:py-6 sm:shadow-shell">
+        <header className="px-5 pt-3">
+          <div className="flex items-center justify-between">
+            <button type="button" aria-label="이전" disabled={step === 1} onClick={() => setStep(step - 1)}
+              className="-ml-3 flex size-12 items-center justify-center rounded-full hover:bg-chip disabled:invisible">
+              <svg aria-hidden width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 12H4" /><path d="m11 19-7-7 7-7" /></svg>
+            </button>
+            <span className="text-sub"><span className="sr-only">{LAST}단계 중 {step}단계</span><span aria-hidden><strong className="text-green">{step}</strong> / {LAST}</span></span>
+          </div>
+          <div aria-hidden className="mt-1 h-1.5 overflow-hidden rounded-full bg-line">
+            <div className="h-full rounded-full bg-lime transition-[width] motion-reduce:transition-none" style={{ width: `${(step / LAST) * 100}%` }} />
+          </div>
         </header>
-        <div aria-hidden className="mx-5 h-2 overflow-hidden rounded-full bg-line">
-          <div className="h-full rounded-full bg-lime transition-[width] motion-reduce:transition-none" style={{ width: `${(step / LAST) * 100}%` }} />
-        </div>
 
-        <div className="grow px-5 pt-5 pb-8">
+        <div className="grow px-5 pt-9 pb-10 sm:pt-12">
           {step === 1 && <TripStep choice={choice} change={change} options={options} />}
           {step === 2 && <NeedsStep choice={choice} change={change} options={options} />}
           {step === 3 && <InterestStep choice={choice} change={change} options={options} />}
         </div>
 
-        <div className="sticky bottom-0 border-t border-line bg-white px-5 pt-3 pb-5 sm:rounded-b-[26px]">
-          {blocked && <p id="why-blocked" className="mb-2 text-center text-sm text-sub">관심사를 하나 이상 골라 주세요.</p>}
-          <button type="button" disabled={blocked} aria-describedby={blocked ? "why-blocked" : undefined}
-            onClick={() => (step < LAST ? setStep(step + 1) : search())}
-            className="min-h-15 w-full rounded-full bg-lime text-lg font-extrabold text-green hover:bg-lime-hover disabled:bg-line disabled:text-sub">
-            {step < LAST ? "다음으로" : `추천 코스 보기 (${formatDays(choice.days)})`}
+        <div className="sticky bottom-0 bg-white px-5 pt-3 pb-6 sm:static sm:pt-6">
+          <button type="button" disabled={blocked} onClick={() => (step < LAST ? setStep(step + 1) : search())}
+            className="mx-auto block min-h-15 w-full max-w-lg rounded-full bg-lime text-lg font-bold hover:bg-lime-hover disabled:bg-chip disabled:text-sub">
+            {step < LAST ? "다음으로" : blocked ? "테마를 하나 이상 골라 주세요" : "추천 코스 보기"}
           </button>
         </div>
       </main>

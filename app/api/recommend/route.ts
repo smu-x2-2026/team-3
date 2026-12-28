@@ -1,8 +1,7 @@
 import conditions from "../../../data/conditions.json";
 import rules from "../../../data/plan-rules.json";
 import { makePlans } from "../../../lib/plan.ts";
-import { recommend } from "../../../lib/recommend.ts";
-import { getData, NoDataError } from "../../../lib/server-trips.ts";
+import { getPlaces, NoDataError } from "../../../lib/server-trips.ts";
 
 const strings = (value: unknown, allowed: string[]) =>
   Array.isArray(value) ? allowed.filter((a) => value.includes(a)) : [];
@@ -17,12 +16,8 @@ export async function POST(request: Request) {
   const needs = strings(body.needs, conditions.needs.map((n) => n.id));
   const label = (id: string) => conditions.needs.find((n) => n.id === id)?.label ?? id;
   try {
-    const { places, trips } = await getData();
-    const styles = rules.interests.filter((i) => interests.includes(i.label)).map((i) => i.style);
-    return Response.json({
-      ...makePlans(places, { days: body.days, transport: body.transport, distance: body.distance, needs, interests }, rules, label),
-      known: recommend(trips, { days: body.days, needs, interests: styles }, conditions.needs, conditions.styles).picks,
-    });
+    const places = await getPlaces();
+    return Response.json(makePlans(places, { bars: body.bars === true, days: body.days, transport: body.transport, distance: body.distance, needs, interests }, rules, label));
   } catch (error) {
     if (error instanceof NoDataError) {
       return Response.json({ message: "여행 자료가 아직 없어요. 먼저 데이터 넣기(npm.cmd run db:seed)를 실행해 주세요." }, { status: 503 });

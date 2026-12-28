@@ -1,5 +1,5 @@
 import type { PGlite } from "@electric-sql/pglite";
-import type { Place } from "../lib/plan.ts";
+import { markSites, type Place } from "../lib/plan.ts";
 import type { Fact, NeedInfo, Stop, Trip } from "../lib/recommend.ts";
 
 export type TripDefs = {
@@ -30,18 +30,25 @@ type TagRow = {
 
 type Need = Conditions["needs"][number];
 type Found = { good: Fact[]; warn: Fact[] };
-export type InterestRules = { exclude: string; interests: { label: string; match: string }[] };
+export type InterestRules = { siteKm: number; sites: string[]; exclude: string; interests: { label: string; match: string; category?: string }[] };
+
+const PHOTO_URL = "https://access.visitkorea.or.kr/bfvk_img/call?cmd=VIEW&id=";
+export type TipList = {
+  picked: { places: string[]; url: string; checkedOn: string; tips: string[] }[]; // 사람이 읽고 고른 꿀팁
+  visit: { checkedOn: string; places: Record<string, string[]> }; // 장소 페이지에서 뽑은 이용 정보
+};
+export type BarList = { places: { name: string; status: string }[] };
 
 // 장소마다 "확인됨"과 "주의" 근거를 찾는다. 근거가 없으면 미확인이다.
 async function readAccess(db: PGlite, cond: Conditions) {
   const { rows } = await db.query<AccessRow>(
-    `SELECT a.place_id, a.feature, a.status, a.detail, s.url, s.checked_on::text
-       FROM place_access a JOIN sources s ON s.id = a.source_id
+    `SELECT a.place_id, a.feature, a.status, a.detail, s.url, COALESCE(o.checked_on, s.checked_on)::text AS checked_on
+       FROM place_access a JOIN sources s ON s.id = a.source_id JOIN observations o ON o.id = a.id
       WHERE a.status IN ('있음', '조건부') ORDER BY a.id`);
   const byPlace = Map.groupBy(rows, (a) => a.place_id);
   const caution = new RegExp(cond.cautionDetail);
   const cleanDetail = (detail: string) =>
-    cond.officialLabels.reduce((text, label) => text.replaceAll(label, " "), detail).replace(/\s+/g, " ").trim();
+    cond.officialLabels.reduce((text, label) => text.replace(new RegExp(`${label}:?`, "g"), " "), detail).replace(/\s+/g, " ").trim();
 
   return (need: Need, placeId: number): Found => {
     const found: Found = { good: [], warn: [] };
@@ -62,19 +69,41 @@ async function readAccess(db: PGlite, cond: Conditions) {
 const toInfo = ({ good, warn }: Found): NeedInfo =>
   ({ status: warn.length ? "주의" : good.length ? "확인됨" : "미확인", facts: [...warn, ...good] });
 
-// 코스를 짤 때 쓰는 장소: 위치를 알고, 관심사가 하나라도 있는 관광지.
-export async function loadPlaces(db: PGlite, cond: Conditions, rules: InterestRules): Promise<Place[]> {
+// 코스를 짤 때 쓰는 장소: 위치를 알고, 관심사가 하나라도 있는 관광지, 음식점, 카페.
+export async function loadPlaces(db: PGlite, cond: Conditions, rules: InterestRules, bars: BarList, photos: Record<string, string>, tips?: TipList): Promise<Place[]> {
   const access = await readAccess(db, cond);
-  const { rows } = await db.query<{ id: number; name: string; address: string; map_url: string | null; lat: number; lng: number }>(
-    `SELECT id, name, address, map_url, latitude AS lat, longitude AS lng FROM places
+  const origins = await db.query<{ origin_id: string; place_id: number }>(`SELECT origin_id, place_id FROM place_origins ORDER BY origin_id`);
+  const photoOf = new Map(origins.rows.filter((o) => photos[o.origin_id]).map((o) => [o.place_id, PHOTO_URL + photos[o.origin_id]]));
+  const source = await db.query<{ id: string; url: string }>(`SELECT id, url FROM sources`);
+  const urlOf = new Map(source.rows.map((s) => [s.id, s.url]));
+  const visitOf = new Map(origins.rows.flatMap((o) => {
+    const [found, url] = [tips?.visit.places[o.origin_id], urlOf.get(o.origin_id.replace(/^KTP/, "KTL"))];
+    return found && url ? [[o.place_id, found.map((text) => ({ text, url, checkedOn: tips!.visit.checkedOn }))] as const] : [];
+  }));
+  const tipsOf = (p: { id: number; name: string }) => [
+    ...(tips?.picked ?? []).filter((t) => t.places.includes(p.name)).flatMap((t) => t.tips.map((text) => ({ text, url: t.url, checkedOn: t.checkedOn }))),
+    ...(visitOf.get(p.id) ?? []),
+  ];
+  const barOf = new Map(bars.places.map((b) => [b.name, b.status]));
+  const { rows } = await db.query<{ id: number; name: string; category: string | null; address: string; map_url: string | null; lat: number; lng: number }>(
+    `SELECT id, name, category, address, map_url, latitude AS lat, longitude AS lng FROM places
       WHERE latitude IS NOT NULL AND longitude IS NOT NULL AND address IS NOT NULL ORDER BY id`);
-  return rows.filter((p) => !new RegExp(rules.exclude).test(p.name)).map((p) => ({
+  const places = rows.filter((p) => !new RegExp(rules.exclude).test(p.name)).map((p) => ({
     id: p.id, name: p.name, address: p.address, lat: p.lat, lng: p.lng,
     zone: p.address.match(/[가-힣]+구(?=\s)/)?.[0] ?? "서울",
     mapUrl: p.map_url ?? `https://map.naver.com/p/search/${encodeURIComponent(p.name)}`,
-    interests: rules.interests.filter((i) => new RegExp(i.match).test(p.name)).map((i) => i.label),
+    // 음식점과 카페는 이름이 아니라 종류로 나눈다.
+    interests: rules.interests.filter((i) => p.category === "음식점" || p.category === "카페"
+      ? i.category === p.category : new RegExp(i.match).test(p.name)).map((i) => i.label),
+    meal: p.category === "음식점",
+    kind: p.category === "음식점" || p.category === "카페" ? (p.category === "카페" ? "카페" : "식당")
+      : new RegExp(rules.interests.find((i) => i.category === "음식점")?.match ?? "$^").test(p.name) ? "식당" : "볼거리",
+    bar: barOf.get(p.name),
+    photo: photoOf.get(p.id),
+    tips: tipsOf(p),
     needs: Object.fromEntries(cond.needs.map((n) => [n.id, toInfo(access(n, p.id))])),
   })).filter((p) => p.interests.length > 0);
+  return markSites(places, rules.siteKm, rules.sites);
 }
 
 export async function loadTrips(db: PGlite, defs: TripDefs, cond: Conditions): Promise<Trip[]> {

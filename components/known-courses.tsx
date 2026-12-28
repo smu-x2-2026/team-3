@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Need, Pick, Stop } from "../lib/recommend";
-import { NeedPill } from "./need-pill";
+import { NeedIcons } from "./need-icon";
 
 type Props = { picks: Pick[]; needs: Need[]; allNeeds: Need[] };
 
@@ -56,9 +56,7 @@ function StopItem({ stop, order, needs, allNeeds }: { stop: Stop; order: number;
   return (
     <li className="border-t border-line py-3">
       <p className="font-bold">{order}. {stop.name} <a href={stop.mapUrl} target="_blank" rel="noreferrer" className="ml-2 inline-block py-1 text-sm text-green underline underline-offset-4">지도에서 보기<span className="sr-only"> {stop.name}, 새 창</span> <span aria-hidden>↗</span></a></p>
-      <ul className="mt-1 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map((n) => <NeedPill key={n.id} label={n.label} status={stop.needs[n.id]!.status} chosen={needs.includes(n)} />)}
-      </ul>
+      <div className="mt-2"><NeedIcons list={shown} needs={stop.needs} chosen={needs.map((n) => n.id)} /></div>
       {facts.length > 0 && (
         <ul className="mt-2 space-y-1 text-sm">
           {facts.map((f, i) => (

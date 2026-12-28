@@ -10,10 +10,15 @@ const FILES = [
 export type SeoulData = Record<(typeof FILES)[number], Row[]>;
 
 export async function readSeoul(): Promise<SeoulData> {
-  const entries = await Promise.all(
-    FILES.map(async (f) => [f, JSON.parse(await readFile(new URL(`../data/seoul/${f}.json`, import.meta.url), "utf8"))]),
-  );
-  return Object.fromEntries(entries);
+  const read = async (f: string): Promise<Row[]> =>
+    JSON.parse(await readFile(new URL(`../data/seoul/${f}.json`, import.meta.url), "utf8"));
+  const data = Object.fromEntries(await Promise.all(FILES.map(async (f) => [f, await read(f)]))) as SeoulData;
+  // 나중에 장소 페이지에서 더 받은 주소, 위치, 시설 기록을 합친다(db/import-kto.ts).
+  const added = new Map((await read("added_places")).map((p) => [p.origin_id, p]));
+  data.places = data.places.map((p) => ({ ...p, ...added.get(p.origin_id!) }));
+  const known = new Set(data.places.map((p) => p.origin_id));
+  data.observations = [...data.observations, ...(await read("added_observations")).filter((o) => known.has(o.origin_id!))];
+  return data;
 }
 
 // 띄어쓰기만 다르거나 별명인 장소를 하나로 묶는다. 비어 있는 칸은 다른 기록으로 채운다.

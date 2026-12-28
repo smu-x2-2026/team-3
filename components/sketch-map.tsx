@@ -1,5 +1,6 @@
-import type { PlanDay } from "../lib/plan";
+import areas from "../data/areas.json";
 import { DAY_COLORS } from "./format";
+import type { ShownDay } from "./route-map";
 
 // 지도 KEY 없이 그리는 그림 지도. 장소는 실제 좌표로 찍고, 한강과 구 이름은 대략 넣었다.
 const HAN: [number, number][] = [
@@ -16,23 +17,78 @@ const ZONES: [string, number, number][] = [
   ["관악구", 126.945, 37.467], ["서초구", 127.032, 37.473], ["강남구", 127.063, 37.497], ["송파구", 127.115, 37.505],
   ["강동구", 127.147, 37.55],
 ];
-const HEIGHT = 300; // 화면 1px = 그림 1칸이 되게 한 높이
-const WIDTH = 330;
+const HEIGHT = 380;
+const WIDTH = 360;
 const R = 15;
+const MIN_KM = 0.9; // 동선이 짧아도 이만큼은 보여 준다. 그래야 주변 동네 이름이 들어온다.
 
 type Pin = { x: number; y: number; day: number; order: number; name: string };
 
-function layout(days: PlanDay[]) {
+type Name = { text: string; x: number; y: number; half: number };
+
+const shortName = (name: string) => {
+  const text = name.split(/[([]/)[0]!.trim();
+  return text.length > 11 ? `${text.slice(0, 10)}…` : text;
+};
+
+// 장소 이름을 번호의 아래, 위, 오른쪽, 왼쪽 중 비어 있는 곳에 적는다.
+function placeNames(pins: Pin[]): Name[] {
+  const names: Name[] = [];
+  for (const p of pins) {
+    const text = shortName(p.name), half = text.length * 6 + 2;
+    const inside = (x: number) => Math.min(Math.max(x, half + 2), WIDTH - half - 2);
+    const spots = [
+      { x: inside(p.x), y: p.y + R + 14 }, { x: inside(p.x), y: p.y - R - 6 },
+      { x: p.x + R + 5 + half, y: p.y + 4 }, { x: p.x - R - 5 - half, y: p.y + 4 },
+    ];
+    const clash = (s: { x: number; y: number }) =>
+      (s.x - half < 0 || s.x + half > WIDTH ? 5 : 0) +
+      pins.filter((q) => q !== p && Math.abs(q.x - s.x) < half + R && Math.abs(q.y - (s.y - 4)) < R + 7).length +
+      names.filter((n) => Math.abs(n.x - s.x) < n.half + half && Math.abs(n.y - s.y) < 14).length;
+    const best = spots.toSorted((a, b) => clash(a) - clash(b))[0]!;
+    names.push({ text, half, ...best });
+  }
+  return names;
+}
+
+type Label = { text: string; x: number; y: number; big: boolean };
+
+// 지도 안에 들어오는 구와 동네 이름만, 번호나 다른 이름과 겹치지 않게 고른다.
+function areaLabels(at: (lng: number, lat: number) => { x: number; y: number }, pins: Pin[], names: Name[], zones: string[], named: boolean): Label[] {
+  const half = (l: Label) => l.text.length * (l.big ? 7.5 : 6) + 3;
+  const inside = (l: Label) => l.x - half(l) > 0 && l.x + half(l) < WIDTH && l.y > 18 && l.y < HEIGHT - 8;
+  const taken = [...pins.map((p) => ({ x: p.x, y: p.y, w: R + 2, h: R + 6 })), ...names.map((n) => ({ x: n.x, y: n.y - 4, w: n.half, h: 13 }))];
+  const kept: Label[] = [];
+  const free = (l: Label) => inside(l) &&
+    taken.every((t) => Math.abs(t.x - l.x) > t.w + half(l) || Math.abs(t.y - (l.y - 4)) > t.h) &&
+    kept.every((k) => Math.abs(k.x - l.x) > half(k) + half(l) || Math.abs(k.y - l.y) > 17);
+  for (const [text, lng, lat] of ZONES) {
+    const l = { text, ...at(lng, lat), big: true };
+    if (free(l)) kept.push(l);
+  }
+  // 가까이 보면 구 한가운데가 화면 밖으로 나간다. 그럴 때는 그날 가는 구 이름을 빈 곳에 적는다.
+  for (const zone of zones.filter((z) => !kept.some((k) => k.text === z))) {
+    const spot = [26, HEIGHT - 16].flatMap((y) => [36, WIDTH / 2, WIDTH - 60].map((x) => ({ x, y }))).map((p) => ({ text: zone, ...p, big: true })).find(free);
+    if (spot) kept.push(spot);
+  }
+  for (const a of areas) {
+    const l = { text: a.name, ...at(a.lng, a.lat), big: false };
+    if (named && free(l)) kept.push(l);
+  }
+  return kept;
+}
+
+function layout(days: ShownDay[]) {
   const km = (lng: number, lat: number) => ({ x: lng * 88.3, y: -lat * 111 });
   const all = days.flatMap((d) => d.places.map((p) => km(p.lng, p.lat)));
   const xs = all.map((p) => p.x), ys = all.map((p) => p.y);
   const mid = { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2 };
-  const span = Math.max((Math.max(...xs) - Math.min(...xs)) / (WIDTH - 90), (Math.max(...ys) - Math.min(...ys)) / (HEIGHT - 110), 0.003);
+  const span = Math.max((Math.max(...xs) - Math.min(...xs)) / (WIDTH - 90), (Math.max(...ys) - Math.min(...ys)) / (HEIGHT - 110), MIN_KM / WIDTH);
   const at = (lng: number, lat: number) => {
     const p = km(lng, lat);
     return { x: WIDTH / 2 + (p.x - mid.x) / span, y: HEIGHT / 2 + 14 + (p.y - mid.y) / span };
   };
-  const pins: Pin[] = days.flatMap((d, i) => d.places.map((p, n) => ({ ...at(p.lng, p.lat), day: i, order: n + 1, name: p.name })));
+  const pins: Pin[] = days.flatMap((d) => d.places.map((p, n) => ({ ...at(p.lng, p.lat), day: d.index, order: n + 1, name: p.name })));
   // 붙어 있는 번호는 서로 살짝 밀어서 모두 읽을 수 있게 한다.
   const room = 2 * R + (days.length === 1 ? 22 : 3); // 하루짜리는 이름이 들어갈 자리까지 띄운다.
   for (let round = 0; round < 60; round++) {
@@ -47,16 +103,20 @@ function layout(days: PlanDay[]) {
   return { at, pins, kmPx: 1 / span };
 }
 
-export function SketchMap({ days }: { days: PlanDay[] }) {
+export function SketchMap({ days }: { days: ShownDay[] }) {
   const { at, pins, kmPx } = layout(days);
+  const names = days.length === 1 ? placeNames(pins) : [];
+  const labels = areaLabels(at, pins, names, [...new Set(days.flatMap((d) => d.places.map((p) => p.zone)))], days.length === 1);
   const river = HAN.map(([lng, lat]) => { const p = at(lng, lat); return `${p.x.toFixed(1)},${p.y.toFixed(1)}`; }).join(" ");
   return (
-    <figure className="border-b border-line">
-      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="block h-[300px] w-full bg-[#e6f0f5] sm:h-[360px]" role="img"
-        aria-label={days.map((d, i) => `${i + 1}일차 ${d.places.map((p) => p.name).join(", ")}`).join(". ")}>
+    <figure className="relative overflow-hidden rounded-2xl">
+      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="block max-h-[420px] w-full bg-[#eef3ee]" role="img"
+        aria-label={days.map((d) => `${d.index + 1}일차 ${d.places.map((p) => p.name).join(", ")}`).join(". ")}>
         <polyline points={river} fill="none" stroke="#c7e2f0" strokeWidth={Math.max(kmPx * 0.9, 6)} strokeLinejoin="round" strokeLinecap="round" />
-        {ZONES.map(([name, lng, lat]) => { const p = at(lng, lat); return <text key={name} x={p.x} y={p.y} textAnchor="middle" fontSize="12" fontWeight="700" fill="#64748b">{name}</text>; })}
-        {days.map((_, i) => (
+        {labels.map((l) => (
+          <text key={`${l.text}-${l.x}`} x={l.x} y={l.y} textAnchor="middle" fontSize={l.big ? 14 : 11.5} fontWeight={l.big ? 800 : 500} fill={l.big ? "#47604f" : "#64748b"}>{l.text}</text>
+        ))}
+        {days.map(({ index: i }) => (
           <polyline key={i} points={pins.filter((p) => p.day === i).map((p) => `${p.x},${p.y}`).join(" ")} fill="none"
             stroke={DAY_COLORS[i]} strokeWidth="3" strokeDasharray="6 4" strokeLinejoin="round" />
         ))}
@@ -67,18 +127,11 @@ export function SketchMap({ days }: { days: PlanDay[] }) {
             <text x={p.x} y={p.y + 4.5} textAnchor="middle" fontSize="12.5" fontWeight="800" fill="#fff">{days.length > 1 ? `${p.day + 1}-${p.order}` : p.order}</text>
           </g>
         ))}
-        {days.length === 1 && pins.map((p) => (
-          <text key={p.order} x={p.x} y={p.y + R + 14} textAnchor="middle" fontSize="12" fontWeight="700" fill="#111827" stroke="#e6f0f5" strokeWidth="3" paintOrder="stroke">{p.name.split(/[([]/)[0]}</text>
+        {names.map((n, i) => (
+          <text key={i} x={n.x} y={n.y} textAnchor="middle" fontSize="12" fontWeight="700" fill="#111827" stroke="#eef3ee" strokeWidth="3" paintOrder="stroke">{n.text}</text>
         ))}
       </svg>
-      <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-2 text-sm text-sub">
-        {days.map((d, i) => (
-          <span key={i} className="flex items-center gap-1.5 font-bold text-ink">
-            <i aria-hidden className="size-3 rounded-full" style={{ background: DAY_COLORS[i] }} />{i + 1}일차 {d.zone}
-          </span>
-        ))}
-        <span>대략 그린 그림 지도예요. 실제 길은 길찾기로 확인하세요.</span>
-      </figcaption>
+      <figcaption className="absolute right-3 bottom-2 text-xs text-sub">약도</figcaption>
     </figure>
   );
 }
