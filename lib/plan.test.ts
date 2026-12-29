@@ -132,3 +132,59 @@ test("다른 날에도 되도록 다른 종류를 넣고, 다른 종류가 없�
   const [first] = run(places, { days: 2 }).plans;
   assert.equal(first!.days.flatMap((d) => d.places).filter((p) => p.type === "한강").length, 1);
 });
+
+test("테마를 더 골라도 하루에 가는 장소가 줄지 않는다", () => {
+  const history = [0, 0.3, 0.6].map((km) => place(km));
+  const popular = [20, 20.3].map((km) => ({ ...place(km, "확인됨", ["역사", "공원"]), featured: true }));
+  const count = (interests: string[]) => run([...history, ...popular], { interests }).plans[0]!.days[0]!.places.length;
+  assert.equal(count(["역사"]), 3);
+  assert.equal(count(["역사", "공원"]), 3);
+});
+
+test("덜 찬 날에는 남은 장소를 가운데에도 넣는다", () => {
+  const r = run([place(0), place(1.9), place(3.8)]);
+  assert.equal(all(r).length, 3);
+});
+
+test("서울 어디든을 골라도 가까운 곳이 있으면 가까운 곳을 고른다", () => {
+  const start = [place(0), place(0.3)];
+  const near = place(1);
+  const far = { ...place(5.5), featured: true };
+  const r = run([...start, near, far], { distance: "far" });
+  assert.deepEqual(new Set(r.plans[0]!.days[0]!.places), new Set([...start, near]));
+});
+
+test("서울 어디든이면 가까운 식당을 먼저 넣고, 가까운 식당이 없을 때는 먼 식당도 넣는다", () => {
+  const sights = [0, 0.3, 0.6].map((km) => place(km));
+  const food = (km: number) => ({ ...place(km, "확인됨", ["맛집"]), meal: true, kind: "식당" });
+  const eat = (foods: Place[], distance: string) => makePlans([...sights, ...foods], { ...CHOICE, distance, interests: ["역사", "맛집"] }, { ...RULES, tiringKm: 6 }, () => "가").plans[0]!.days[0]!;
+  const [near, far] = [food(1), food(9)];
+  assert.deepEqual(eat([far, near], "far").places.filter((p) => p.kind === "식당"), [near]);
+  assert.deepEqual(eat([far], "far").places.filter((p) => p.kind === "식당"), [far]);
+  assert.ok(eat([far], "near").places.every((p) => p.kind !== "식당")); // 거리를 고르면 그 안에서만 고른다
+  assert.equal(eat([far], "near").noFood, true);
+});
+
+test("식당과 카페는 대여가 없어도 쓰지만 볼거리는 꼭 있어야 하고, 턱 없는 식당을 먼저 고른다", () => {
+  const rules = { ...RULES, sightOnlyNeeds: ["rent"], stepNeed: "a" };
+  const spot = (km: number, kind: string, step: Status, rent: Status): Place => ({
+    ...place(km, step, kind === "볼거리" ? ["역사"] : ["맛집"]), kind, meal: kind !== "볼거리",
+    needs: { a: { status: step, facts: [] }, rent: { status: rent, facts: [] } },
+  });
+  const plan = (places: Place[], needs: string[]) => makePlans(places, { ...CHOICE, needs, interests: ["역사", "맛집"] }, rules, () => "가");
+  const sights = [spot(0, "볼거리", "확인됨", "확인됨"), spot(0.3, "볼거리", "확인됨", "확인됨")];
+  const noRent = spot(0.2, "볼거리", "확인됨", "미확인");
+  const [bumpy, flat, cafe] = [spot(0.5, "식당", "미확인", "미확인"), spot(1, "식당", "확인됨", "미확인"), spot(0.6, "카페", "확인됨", "미확인")];
+  const r = plan([...sights, noRent, bumpy, flat], ["rent"]);
+  assert.equal(r.eligible, 4);
+  assert.deepEqual(all(r).filter((p) => p.kind === "식당"), [flat]);
+  assert.equal(plan([...sights, cafe], ["rent"]).eligible, 3);
+  assert.equal(plan([...sights, bumpy], ["a", "rent"]).eligible, 2); // 턱 없음을 골랐으면 식당도 꼭 지킨다
+});
+
+test("볼거리 테마도 골랐으면 먹는 곳만 있는 날보다 볼거리가 있는 날을 먼저 쓴다", () => {
+  const eat = (km: number, kind: string, theme: string) => ({ ...place(km, "확인됨", [theme]), kind, meal: true });
+  const near = [eat(0, "식당", "맛집"), eat(0.1, "카페", "카페")];
+  const r = run([...near, eat(1.5, "식당", "맛집"), { ...place(3), kind: "볼거리" }], { interests: ["역사", "맛집", "카페"] });
+  assert.ok(r.plans[0]!.days[0]!.places.some((p) => p.kind === "볼거리"));
+});

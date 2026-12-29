@@ -54,18 +54,18 @@ export function RouteMap({ days, clientId, needs, picked, onPick }: Props) {
   const stops = filled.flatMap((d) => d.places.map((place, i) => ({ place, label: `${d.index + 1}일차 ${i + 1}번째` })));
   const at = stops.findIndex((s) => s.place.id === picked);
   const stop = stops[at];
-  const step = "min-h-10 rounded-full px-3 text-sm font-bold hover:bg-chip disabled:text-faint";
+  const step = "min-h-10 rounded-full px-3 text-sm hover:bg-chip disabled:text-faint";
   const course = filled.map((d) => d.places.map((p) => p.id).join()).join("/"); // 코스가 바뀌면 지도를 처음 크기로 되돌린다
   const naver = clientId && !failed;
   const map = (wide: boolean) => offline ? <SketchMap key={course} days={filled} picked={picked} onPick={onPick} />
     : <TileMap key={course} days={filled} picked={picked} big={wide} onPick={onPick} onFail={() => setOffline(true)} />;
   // 번호를 가리지 않게 지도 아래에 두고, 화면이 밀리지 않게 높이를 늘 같게 한다.
   const panel = (
-    <div aria-live="polite" className="mt-2 flex h-36 flex-col justify-center rounded-2xl border border-line bg-white/80 p-2">
+    <div aria-live="polite" className="mt-2 flex h-36 flex-col justify-center rounded-2xl border border-line bg-paper/80 p-2">
       {!stop ? (
         <div className="text-center">
           <p className="mb-2 text-sm text-sub">지도의 번호를 눌러 보세요</p>
-          <button type="button" onClick={() => onPick(stops[0]!.place.id)} className="min-h-11 rounded-full fill-sky px-5 font-bold hover:brightness-95">순서대로 둘러보기</button>
+          <button type="button" onClick={() => onPick(stops[0]!.place.id)} className="min-h-11 rounded-full fill-sky px-5 hover:brightness-95">순서대로 둘러보기</button>
         </div>
       ) : (
         <>
@@ -81,7 +81,7 @@ export function RouteMap({ days, clientId, needs, picked, onPick }: Props) {
   );
   return (
     <>
-      {!naver ? <div className="relative">{map(false)}{!offline && <button type="button" onClick={() => setBig(true)} className="absolute top-2 left-2 z-30 min-h-10 rounded-xl border border-line bg-white px-3 text-sm font-bold hover:bg-chip">크게 보기</button>}</div>
+      {!naver ? <div className="relative">{map(false)}{!offline && <button type="button" onClick={() => setBig(true)} className="absolute top-[8px] left-[8px] z-30 min-h-[40px] rounded-xl border border-line bg-paper px-[12px] text-[14px] hover:bg-chip">크게 보기</button>}</div>
         : <NaverMap days={filled} clientId={clientId} picked={picked} onPick={onPick} onFail={() => setFailed(true)} />}
       {panel}
       {big && <BigMap onClose={() => setBig(false)}>{map(true)}{panel}</BigMap>}
@@ -94,11 +94,11 @@ function BigMap({ onClose, children }: { onClose: () => void; children: ReactNod
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => { dialog.current?.showModal(); }, []);
   return (
-    <dialog ref={dialog} aria-label="지도 크게 보기" onClose={onClose} className="m-auto h-[96dvh] max-h-none w-[min(1200px,96vw)] max-w-none overflow-hidden rounded-3xl bg-white p-3 text-ink backdrop:bg-ink/50">
+    <dialog ref={dialog} aria-label="지도 크게 보기" onClose={onClose} className="m-auto h-[96dvh] max-h-none w-[min(1200px,96vw)] max-w-none overflow-hidden rounded-3xl bg-paper p-3 text-ink backdrop:bg-black/50">
       <div className="flex h-full flex-col">
         <div className="mb-2 flex items-center justify-between pl-2">
           <h2 className="text-lg font-bold">코스 지도</h2>
-          <button type="button" autoFocus onClick={() => dialog.current?.close()} className="min-h-11 rounded-full bg-chip px-5 font-bold hover:bg-line">닫기</button>
+          <button type="button" autoFocus onClick={() => dialog.current?.close()} className="min-h-11 rounded-full bg-chip px-5 hover:bg-line">닫기</button>
         </div>
         <div className="flex min-h-0 grow flex-col [&>:first-child]:min-h-0 [&>:first-child]:grow [&>:first-child]:rounded-2xl">{children}</div>
       </div>
@@ -115,7 +115,7 @@ function PlacePopup({ place, needs, onClose }: PopupProps) {
       <div className="w-20 shrink-0 overflow-hidden rounded-xl text-xs"><PlacePhoto name={place.name} src={place.photo} /></div>
       <div className="min-w-0 grow">
         <p className="truncate font-bold">{place.name}</p>
-        <p className="truncate text-xs text-sub">{ok.length ? `✓ ${ok.join(", ")}` : "편의시설 미확인"}</p>
+        <p className="truncate text-xs text-sub">{ok.length ? `있음: ${ok.join(", ")}` : "편의시설 미확인"}</p>
       </div>
       <button type="button" aria-label="장소 소개 닫기" onClick={onClose} className="size-10 shrink-0 self-start rounded-full text-xl hover:bg-chip">×</button>
     </div>
@@ -180,5 +180,5 @@ function NaverMap({ days, clientId, picked, onPick, onFail }: NaverProps) {
   // 고른 번호만 크게 하고 그곳으로 옮겨 간다. 지도를 다시 그리지 않아서 확대한 정도는 그대로다.
   useEffect(() => { pins.forEach((p) => { p.show(p.id === picked); if (p.id === picked) p.center(); }); }, [pins, picked]);
 
-  return <div ref={box} role="region" aria-label="네이버 지도" className="h-[340px] overflow-hidden rounded-2xl bg-chip lg:h-[440px]" />;
+  return <div ref={box} role="region" aria-label="네이버 지도" className="h-[340px] overflow-hidden rounded-2xl bg-chip lg:h-[clamp(440px,56dvh,640px)]" />;
 }

@@ -1,5 +1,5 @@
 // 화면과 상관없는 계산만 둔다. 자료는 밖에서 받아 온다.
-export type Status = "확인됨" | "주의" | "미확인";
+export type Status = "확인됨" | "주의" | "없음" | "미확인"; // 없음: 출처에 없다고 적힌 곳. 미확인: 적혀 있지 않은 곳
 export type Fact = { text: string; url: string; checkedOn: string };
 export type NeedInfo = { status: Status; facts: Fact[]; short?: string }; // short: "자세히"에 보일 짧은 설명
 export type Stop = { name: string; address: string | null; mapUrl: string; needs: Record<string, NeedInfo> };

@@ -55,8 +55,8 @@ export function Onsudal({ busy = false, mood = "calm", className }: { busy?: boo
 // 온수달이 하는 말. 왼쪽 꼬리가 온수달을 가리킨다.
 export function Speech({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`relative rounded-3xl border border-line bg-white px-4 py-4 sm:px-5 ${className}`}>
-      <span aria-hidden className="absolute top-1/2 -left-2 size-4 -translate-y-1/2 rotate-45 border-b border-l border-line bg-white" />
+    <div className={`relative rounded-3xl border border-line bg-paper px-4 py-2.5 sm:px-5 ${className}`}>
+      <span aria-hidden className="absolute top-1/2 -left-2 size-4 -translate-y-1/2 rotate-45 border-b border-l border-line bg-paper" />
       {children}
     </div>
   );
@@ -67,7 +67,7 @@ export function OnsudalSays({ busy, mood, children }: { busy?: boolean; mood?: M
   return (
     <div className="flex items-center gap-4">
       <Onsudal busy={busy} mood={mood} className="w-22 shrink-0" />
-      <Speech className="min-w-0"><p className="font-bold">{children}</p></Speech>
+      <Speech className="min-w-0"><p>{children}</p></Speech>
     </div>
   );
 }

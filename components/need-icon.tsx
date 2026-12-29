@@ -28,34 +28,43 @@ export function BeerMug({ className }: { className?: string }) {
   );
 }
 
-// 진한 파랑은 "내가 고른 시설이 확인됨"일 때만 쓴다. 고른 시설이 확인되지 않았으면 점선과 ?로 나타내고 아래에 글로도 적는다.
+// 있으면 파랑으로 칠하고, 없으면 칠하지 않고, 미확인이면 가벼운 테두리만 씌운다. 고른 시설인지는 칸의 색에 영향을 주지 않는다.
+// 내가 고른 시설에는 언제나 초록 ✓가 붙는다.
+const LOOK: Record<Status, string> = {
+  확인됨: "border-brand bg-brand text-white",
+  없음: "border-transparent text-control",
+  미확인: "border-faint-line text-control",
+  주의: "border-faint-line text-control",
+};
+const SAY: Record<Status, string> = { 확인됨: "있음", 없음: "없음", 미확인: "미확인", 주의: "조건 확인 필요" };
+
+export function NeedIcon({ id, status, mine, className }: { id: string; status: Status; mine: boolean; className: string }) {
+  return (
+    <span className={`need relative flex aspect-square shrink-0 items-center justify-center rounded-xl border-2 ${LOOK[status]} ${className}`}>
+      <NeedSvg id={id} className="size-[68%]" />
+      {mine && <Check />}
+    </span>
+  );
+}
+
+function Check() {
+  return <span aria-hidden className="absolute -top-2 -right-1.5 flex size-5 items-center justify-center rounded-full border-2 border-white bg-check text-[0.7rem] leading-none font-bold text-white">✓</span>;
+}
+
+// 고른 시설이 없거나 확인되지 않았으면 아래에 글로도 적는다. 조건을 확인해야 하는 시설은 고르지 않았어도 적는다.
 export function NeedIcons({ list, needs, chosen }: { list: Need[]; needs: Record<string, { status: Status }>; chosen: string[] }) {
-  const unsure = list.filter((n) => chosen.includes(n.id) && needs[n.id]!.status !== "확인됨");
+  const notes = list.filter((n) => needs[n.id]!.status === "주의" || (chosen.includes(n.id) && needs[n.id]!.status !== "확인됨"));
   return (
     <>
-      <ul className="grid max-w-76 grid-cols-6 gap-1.5">
-        {list.map(({ id, label }) => {
-          const status = needs[id]!.status;
-          const mine = chosen.includes(id);
-          const look = mine ? (status === "확인됨" ? "bg-deep text-white" : "border-2 border-dashed border-warn bg-white text-warn")
-            : status === "미확인" ? "bg-chip text-faint" : "bg-chip text-ink";
-          const badge = status === "확인됨" ? "✓" : status === "주의" ? "!" : mine ? "?" : null;
-          return (
-            <li key={id} title={`${label}: ${status}`} className={`relative flex aspect-square items-center justify-center rounded-xl ${look}`}>
-              <NeedSvg id={id} className="size-[68%]" />
-              {badge && (
-                <span aria-hidden className={`absolute -top-1.5 -right-1 flex size-4 items-center justify-center rounded-full border border-white text-[0.7rem] leading-none font-bold ${badge === "✓" ? "bg-pista text-ink" : "bg-warn text-white"}`}>
-                  {badge}
-                </span>
-              )}
-              <span className="sr-only">{label}: {status}{mine && ", 내가 고른 시설"}</span>
-            </li>
-          );
-        })}
+      <ul className="needs grid max-w-76 grid-cols-6 gap-2">
+        {list.map(({ id, label }) => (
+          <li key={id} title={`${label}: ${SAY[needs[id]!.status]}`}>
+            <NeedIcon id={id} status={needs[id]!.status} mine={chosen.includes(id)} className="w-full" />
+            <span className="sr-only">{label}: {SAY[needs[id]!.status]}{chosen.includes(id) && ", 내가 고른 시설"}</span>
+          </li>
+        ))}
       </ul>
-      {unsure.length > 0 && (
-        <p className="mt-2 text-sm font-bold text-warn">{unsure.map((n) => `${n.label}: ${needs[n.id]!.status === "주의" ? "조건 확인 필요" : "미확인"}`).join(", ")}</p>
-      )}
+      {notes.length > 0 && <p aria-hidden className="mt-2 text-sm text-sub">{notes.map((n) => `${n.label} ${SAY[needs[n.id]!.status]}`).join(", ")}</p>}
     </>
   );
 }

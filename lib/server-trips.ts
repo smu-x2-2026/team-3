@@ -7,6 +7,8 @@ import notes from "../data/detail-notes.json";
 import conditions from "../data/conditions.json";
 import rules from "../data/plan-rules.json";
 import picked from "../data/place-tips.json";
+import missing from "../data/seoul/missing-needs.json";
+import parking from "../data/seoul/parking.json";
 import photos from "../data/seoul/photos.json";
 import written from "../data/short-tips.json";
 import visit from "../data/seoul/visit_tips.json";
@@ -23,7 +25,7 @@ async function read(): Promise<Place[]> {
   if (!existsSync(dir)) throw new NoDataError();
   const db = await PGlite.create(dir);
   try {
-    return await loadPlaces(db, conditions, rules, bars, photos, { picked, visit, written }, notes);
+    return await loadPlaces(db, conditions, rules, bars, photos, { picked, visit, parking, missing, written }, notes);
   } finally {
     await db.close();
   }

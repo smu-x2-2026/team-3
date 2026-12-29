@@ -32,7 +32,7 @@ export function TileMap({ days, picked, big, onPick, onFail }: Props) {
 
   useEffect(() => {
     const el = box.current!;
-    const watch = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }));
+    const watch = new ResizeObserver(() => { if (el.clientWidth && el.clientHeight) setSize({ w: el.clientWidth, h: el.clientHeight }); }) /* 다른 탭에 가려 있으면 크기가 0이다 */;
     watch.observe(el);
     return () => watch.disconnect();
   }, []);
@@ -137,17 +137,17 @@ export function TileMap({ days, picked, big, onPick, onFail }: Props) {
     <Image key={`${z}/${t.x}/${t.y}`} src={tiles.url.replace("{z}", String(z)).replace("{x}", String(t.x)).replace("{y}", String(t.y))} alt="" unoptimized loading="eager" width={256} height={256} draggable={false}
       onLoad={() => { loaded.current = true; }} onError={() => { if (!loaded.current) onFail(); }} className="pointer-events-none absolute max-w-none" style={{ left: 0, top: 0, width: Math.ceil(t.side) + 1, height: Math.ceil(t.side) + 1, transform: `translate(${t.left}px, ${t.top}px)` }} />
   ));
-  const button = "flex size-10 items-center justify-center bg-white text-xl font-bold hover:bg-chip disabled:text-faint";
+  const button = "flex size-10 items-center justify-center bg-paper text-xl hover:bg-chip disabled:text-faint";
 
   return (
     <div ref={box} role="group" aria-label="코스 지도. 화살표 키로 옮길 수 있어요" tabIndex={0} onKeyDown={onKey}
-      className={`relative isolate overflow-hidden bg-chip select-none ${big ? "h-full touch-none" : "h-[340px] touch-pan-y rounded-2xl lg:h-[440px]"} ${holding ? "cursor-grabbing" : "cursor-grab"}`}
+      className={`relative isolate overflow-hidden bg-chip select-none ${big ? "h-full touch-none" : "h-[340px] touch-pan-y rounded-2xl lg:h-[clamp(440px,56dvh,640px)]"} ${holding ? "cursor-grabbing" : "cursor-grab"}`}
       onPointerDown={(e) => { if (!fingers.current.size) dragged.current = false; fingers.current.set(e.pointerId, spotOf(e)); }}
       onPointerMove={onMove} onPointerUp={lift} onPointerCancel={lift} onPointerLeave={lift}
       onClickCapture={(e) => { if (dragged.current) { e.stopPropagation(); dragged.current = false; } }}
       onDoubleClick={(e) => { if (size && !(e.target as Element).closest("button, a")) change((v) => zoomAt(v, clampZ(v.z + 1), spotOf(e), size)); }}>
       {/* 배경 지도는 색을 살짝 옅게 해서 번호와 선이 잘 보이게 한다. 아래에 넓은 조각을 깔아 불러오는 동안 비어 보이지 않게 한다. */}
-      <div aria-hidden className="absolute inset-0 [filter:saturate(.8)_brightness(1.05)_contrast(.9)]">{layer(Math.max(tz - 2, 0))}{layer(tz)}</div>
+      <div aria-hidden className="absolute inset-0 map-tiles [filter:saturate(.8)_brightness(1.05)_contrast(.9)]">{layer(Math.max(tz - 2, 0))}{layer(tz)}</div>
       {size && (
         <svg aria-hidden width={size.w} height={size.h} className="pointer-events-none absolute inset-0">
           {days.map(({ index }) => {
@@ -162,17 +162,17 @@ export function TileMap({ days, picked, big, onPick, onFail }: Props) {
           {legs.filter((l) => l.length > 2 * R + 16).map((l) => (
             <g key={l.id}>
               <path d="M-6 -7.5L8 0L-6 7.5Z" transform={`translate(${l.x} ${l.y}) rotate(${l.turn})`} fill={DAY_COLORS[l.day]} stroke="#fff" strokeWidth="2.5" strokeLinejoin="round" />
-              {l.length > 80 && l.label && <text x={l.label.x} y={l.label.y + 5} textAnchor="middle" fontSize="13" fontWeight="800" fill={DAY_COLORS[l.day]} stroke="#fff" strokeWidth="4" paintOrder="stroke">{formatKm(l.km)}</text>}
+              {l.length > 80 && l.label && <text x={l.label.x} y={l.label.y + 5} textAnchor="middle" fontSize="13" fontWeight="600" fill={DAY_COLORS[l.day]} stroke="#fff" strokeWidth="4" paintOrder="stroke">{formatKm(l.km)}</text>}
             </g>
           ))}
         </svg>
       )}
       {names.map((n) => (
-        <span key={n.id} aria-hidden className={`pointer-events-none absolute rounded-full bg-white/90 px-2 text-xs leading-5 font-bold whitespace-nowrap ${n.id === picked ? "z-20" : ""}`} style={{ left: n.x, top: n.y, transform: "translate(-50%, -50%)" }}>{n.text}</span>
+        <span key={n.id} aria-hidden className={`pointer-events-none absolute rounded-full bg-paper/90 px-2 text-[13px] leading-5 whitespace-nowrap ${n.id === picked ? "z-20 font-bold" : ""}`} style={{ left: n.x, top: n.y, transform: "translate(-50%, -50%)" }}>{n.text}</span>
       ))}
       {pins.map((p) => (
         <button key={p.id} type="button" aria-pressed={p.id === picked} aria-label={`${p.day + 1}일차 ${p.order}번째 ${p.name}`} title={p.name} onClick={() => onPick(p.id)}
-          className={`absolute flex items-center justify-center rounded-full border-2 border-white text-sm font-bold text-white shadow-card transition-[scale] motion-reduce:transition-none ${p.id === picked ? "z-20 scale-130" : "z-10 hover:scale-110"}`}
+          className={`absolute flex items-center justify-center rounded-full border-2 border-white text-[14px] font-bold text-white shadow-card transition-[scale] motion-reduce:transition-none ${p.id === picked ? "z-20 scale-130" : "z-10 hover:scale-110"}`}
           style={{ left: p.x - R, top: p.y - R, width: 2 * R, height: 2 * R, background: DAY_COLORS[p.day] }}>
           {days.length > 1 ? `${p.day + 1}-${p.order}` : p.order}
         </button>
@@ -182,7 +182,7 @@ export function TileMap({ days, picked, big, onPick, onFail }: Props) {
         <button type="button" aria-label="지도 축소" disabled={!now || now.z <= tiles.minZoom} onClick={() => zoom(-1)} className={button}>−</button>
         {view && <button type="button" onClick={() => setView(null)} className={`${button} text-xs`}>전체<span className="sr-only"> 코스 보기</span></button>}
       </div>
-      <a href={tiles.creditUrl} target="_blank" rel="noreferrer" className="absolute right-0 bottom-0 z-30 rounded-tl-lg bg-white/85 px-2 text-[11px] leading-5 text-sub">{tiles.credit}<span className="sr-only">, 새 창</span></a>
+      <a href={tiles.creditUrl} target="_blank" rel="noreferrer" className="absolute right-0 bottom-0 z-30 rounded-tl-lg bg-paper/85 px-2 text-[11px] leading-5 text-sub">{tiles.credit}<span className="sr-only">, 새 창</span></a>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import type { PGlite } from "@electric-sql/pglite";
 import { shortTip } from "../lib/brief.ts";
 import { shortDetail, type DetailNote } from "../lib/detail.ts";
-import { parkingText } from "../lib/parking.ts";
+import type { Parking } from "../lib/parking.ts";
 import typeRules from "../data/place-types.json" with { type: "json" };
 import { markSites, markTypes, type Place } from "../lib/plan.ts";
 import type { Fact, NeedInfo, Stop, Trip } from "../lib/recommend.ts";
@@ -40,6 +40,8 @@ const PHOTO_URL = "https://access.visitkorea.or.kr/bfvk_img/call?cmd=VIEW&id=";
 export type TipList = {
   picked: { places: string[]; url: string; checkedOn: string; tips: string[]; short: string[] }[]; // 읽고 고른 꿀팁. short가 화면에 보이는 짧은 말
   visit: { checkedOn: string; places: Record<string, string[]> }; // 장소 페이지에서 뽑은 이용 정보
+  parking: { checkedOn: string; places: Record<string, string> }; // 주차장이 있는지. 적혀 있지 않은 곳은 미확인
+  missing: { checkedOn: string; places: Record<string, string[]> }; // 출처에 "없음"이라고 적힌 시설
   written: Record<string, string>; // 규칙으로 줄이기 어려운 이용 정보의 짧은 말
 };
 export type BarList = { places: { name: string; status: string }[] };
@@ -85,14 +87,17 @@ export async function loadPlaces(db: PGlite, cond: Conditions, rules: InterestRu
     const [found, url] = [tips?.visit.places[o.origin_id], urlOf.get(o.origin_id.replace(/^KTP/, "KTL"))];
     return found && url ? [[o.place_id, found.map((text) => ({ text: shortTip(text, tips!.written), url, checkedOn: tips!.visit.checkedOn }))] as const] : [];
   }));
-  // 주차는 "있음"만 쓴다. "없음"은 정보가 없다는 뜻일 수도 있어 미확인으로 둔다. 여러 개면 가장 자세한 것을 쓴다.
-  const parks = await db.query<{ place_id: number; detail: string | null; url: string }>(
-    `SELECT a.place_id, a.detail, s.url FROM place_access a JOIN sources s ON s.id = a.source_id
-      WHERE a.feature LIKE '%주차여부' AND a.status = '있음' ORDER BY a.id`);
-  const parkingOf = new Map<number, { text: string; url: string }>();
-  for (const { place_id, detail, url } of parks.rows) {
-    const text = parkingText(detail);
-    if (text.length > (parkingOf.get(place_id)?.text.length ?? -1)) parkingOf.set(place_id, { text, url });
+  // 같은 장소가 여러 번 적혀 있으면 "있음"을 먼저 쓴다.
+  const parkingOf = new Map<number, { status: Parking; url: string }>();
+  for (const { origin_id, place_id } of origins.rows) {
+    const [status, url] = [tips?.parking.places[origin_id], urlOf.get(origin_id.replace(/^KTP/, "KTL"))];
+    if ((status === "있음" || status === "없음") && url && parkingOf.get(place_id)?.status !== "있음") parkingOf.set(place_id, { status, url });
+  }
+  // 있다는 근거가 없고 출처에 "없음"이라고 적힌 시설은 미확인이 아니라 없음이다.
+  const missingOf = new Map<number, { needs: Set<string>; url: string }>();
+  for (const { origin_id, place_id } of origins.rows) {
+    const [list, url] = [tips?.missing.places[origin_id], urlOf.get(origin_id.replace(/^KTP/, "KTL"))];
+    if (list && url) missingOf.set(place_id, { needs: new Set([...(missingOf.get(place_id)?.needs ?? []), ...list]), url });
   }
   const tipsOf = (p: { id: number; name: string }) => [
     ...(tips?.picked ?? []).filter((t) => t.places.includes(p.name)).flatMap((t) => t.short.map((text) => ({ text, url: t.url, checkedOn: t.checkedOn }))),
@@ -122,6 +127,8 @@ export async function loadPlaces(db: PGlite, cond: Conditions, rules: InterestRu
     tips: tipsOf(p),
     needs: Object.fromEntries(cond.needs.map((n) => {
       const info = toInfo(access(n, p.id));
+      const none = missingOf.get(p.id);
+      if (info.status === "미확인" && none?.needs.has(n.id)) return [n.id, { status: "없음" as const, facts: [{ text: `${n.label} 없음`, url: none.url, checkedOn: tips!.missing.checkedOn }] }];
       const short = info.status === "미확인" ? "" : shortDetail(p.name, n, info.facts.map((f) => f.text), notes);
       return [n.id, short ? { ...info, short } : info];
     })),

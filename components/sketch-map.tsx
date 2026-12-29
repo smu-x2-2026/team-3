@@ -195,7 +195,7 @@ export function SketchMap({ days, picked, onPick }: Props) {
     return [...dots, { x: l.x, y: l.y - 14, w: 30, h: 14 }];
   });
   const labels = areaLabels(at, pins, names, [...new Set(seen.map((s) => days.flatMap((d) => d.places).find((p) => p.id === s.id)!.zone))], named, lines);
-  const button = "flex size-10 items-center justify-center bg-white text-xl font-bold hover:bg-chip disabled:text-faint";
+  const button = "flex size-10 items-center justify-center bg-paper text-xl hover:bg-chip disabled:text-faint";
 
   return (
     <figure className="relative overflow-hidden rounded-2xl bg-linear-160 from-[#f7fbe4] to-[#eaf5fd]">

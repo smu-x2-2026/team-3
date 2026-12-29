@@ -15,6 +15,7 @@ export default function Home() {
       distances={rules.distances}
       kinds={rules.kinds.map((k) => k.label)}
       mealInterest={rules.mealInterest}
+      sightOnlyNeeds={rules.sightOnlyNeeds}
       maxDays={rules.maxDays}
       walkKm={rules.walkKm}
     />
