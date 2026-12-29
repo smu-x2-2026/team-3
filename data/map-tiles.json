@@ -1,0 +1,10 @@
+{
+  "basis": "네이버 지도 KEY가 없을 때 쓰는 배경 지도. 이용 규칙: https://operations.osmfoundation.org/policies/tiles/ (2026-12-29 확인). 출처 표시를 지우지 않고, 보고 있는 곳의 그림만 불러온다.",
+  "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "credit": "© OpenStreetMap contributors",
+  "creditUrl": "https://www.openstreetmap.org/copyright",
+  "minZoom": 10,
+  "maxZoom": 18,
+  "fitZoom": 15,
+  "lookZoom": 14.5
+}

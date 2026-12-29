@@ -1,6 +1,8 @@
 import conditions from "../../../data/conditions.json";
+import names from "../../../data/plan-names.json";
 import rules from "../../../data/plan-rules.json";
 import { makePlans } from "../../../lib/plan.ts";
+import { namePlans } from "../../../lib/plan-name.ts";
 import { getPlaces, NoDataError } from "../../../lib/server-trips.ts";
 
 const strings = (value: unknown, allowed: string[]) =>
@@ -17,7 +19,8 @@ export async function POST(request: Request) {
   const label = (id: string) => conditions.needs.find((n) => n.id === id)?.label ?? id;
   try {
     const places = await getPlaces();
-    return Response.json(makePlans(places, { bars: body.bars === true, days: body.days, transport: body.transport, distance: body.distance, needs, interests }, rules, label));
+    const result = makePlans(places, { bars: body.bars === true, days: body.days, transport: body.transport, distance: body.distance, needs, interests }, rules, label);
+    return Response.json({ ...result, plans: namePlans(result.plans, names) });
   } catch (error) {
     if (error instanceof NoDataError) {
       return Response.json({ message: "여행 자료가 아직 없어요. 먼저 데이터 넣기(npm.cmd run db:seed)를 실행해 주세요." }, { status: 503 });

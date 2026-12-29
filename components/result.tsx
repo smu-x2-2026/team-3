@@ -1,16 +1,25 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import lines from "../data/mascot-lines.json";
+import names from "../data/plan-names.json";
 import { addPlace, hasPlace, movePlace, removePlace } from "../lib/edit-plan";
 import { naverRoute } from "../lib/naver";
 import type { Place, Plan, PlanChoice, PlanDay } from "../lib/plan";
+import { isEatery } from "../lib/plan";
+import { namePlan } from "../lib/plan-name";
 import type { Need } from "../lib/recommend";
+import { planSpeech, type Listener } from "../lib/speech";
+import { fill } from "../lib/talk";
 import { AddPlace } from "./add-place";
+import { guide, Listen } from "./comfort";
 import { DAY_COLORS, formatDays, formatKm } from "./format";
-import { NeedIcons, NeedSvg } from "./need-icon";
+import { BeerMug, NeedIcons, NeedSvg } from "./need-icon";
+import { OnsudalSays } from "./onsudal";
 import { PlacePhoto } from "./place-photo";
 import type { Answer, Options } from "./planner";
 import { RouteMap } from "./route-map";
+import { hush } from "./voice";
 
 type Props = {
   choice: PlanChoice;
@@ -23,7 +32,12 @@ type Props = {
   onEdit: () => void;
 };
 
-const outline = "min-h-11 rounded-full border border-control bg-white px-5 font-bold hover:bg-chip";
+// 부드럽게 옮겨 간다. "동작 줄이기"를 켰으면 바로 옮긴다.
+const glideTo = (id: string, block: ScrollLogicalPosition) =>
+  document.getElementById(id)?.scrollIntoView({ block, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+const isWide = () => matchMedia("(min-width: 64rem)").matches; // 지도가 카드 옆에 붙어 있는 PC 크기
+
+const outline = "min-h-11 rounded-full border border-control bg-paper px-5 hover:bg-chip";
 
 export function Result({ choice, options, answer, error, onRetry, onApply, onChange, onEdit }: Props) {
   const [active, setActive] = useState(0);
@@ -31,19 +45,44 @@ export function Result({ choice, options, answer, error, onRetry, onApply, onCha
   const [open, setOpen] = useState(false);
   const [adding, setAdding] = useState<{ day: number; kind: string | null } | null>(null); // 장소를 추가할 날과 먼저 보여 줄 종류
   const [done, setDone] = useState<{ text: string; index: number; before: Plan; focus: boolean } | null>(null); // 방금 한 일. 되돌릴 수 있다
+  const [picked, setPicked] = useState<number | null>(null); // 지도와 카드에서 함께 강조할 장소
   const plan = answer?.plans[active];
   const shown = useMemo(() => plan?.days.map((d, index) => ({ ...d, index })).filter((d) => day === null || d.index === day) ?? [], [plan, day]);
 
+  const listener: Listener = { needs: options.needs, chosen: choice.needs, car: choice.transport === "자가용" };
+  const message = answer && fill(answer.plans.length === 0 ? lines.none : answer.plans.length < 3 ? lines.few : lines.found, { count: answer.plans.length });
+
+  useEffect(() => { if (message) guide(message); }, [message]);
+  useEffect(() => hush, []); // 화면을 떠나면 읽던 것을 멈춘다
+
+  // 장소가 바뀌면 코스 이름도 다시 짓는다. 다른 코스의 이름은 그대로 둔다.
+  const rename = (next: Plan) => namePlan(next, answer!.plans.filter((_, i) => i !== active), names);
+
   function remove(from: number, place: Place) {
     setDone({ text: `${place.name} 뺐어요`, index: active, before: plan!, focus: true });
-    onChange(active, removePlace(plan!, from, place.id));
+    onChange(active, rename(removePlace(plan!, from, place.id)));
   }
 
   function add(to: number, place: Place) {
     const next = addPlace(plan!, to, place);
     const order = next.days[to]!.places.findIndex((p) => p.id === place.id) + 1;
     setDone({ text: `${order}번째에 넣었어요`, index: active, before: plan!, focus: false });
-    onChange(active, next);
+    onChange(active, rename(next));
+  }
+
+  // 고른 대여·수유실이 확인되지 않은 식당이나 카페가 이 코스에 있으면 알려 준다.
+  const missing = options.needs.filter((n) => choice.needs.includes(n.id) && options.sightOnlyNeeds.includes(n.id) &&
+    plan?.days.some((d) => d.places.some((p) => isEatery(p) && p.needs[n.id]?.status !== "확인됨"))).map((n) => n.label);
+
+  // PC에서는 지도가 옆에 그대로 보이므로 카드로 바로 옮겨 간다. 휴대폰에서는 지도를 계속 볼 수 있게 옮기지 않는다.
+  function pickOnMap(id: number | null) {
+    setPicked(id);
+    if (id !== null && isWide()) glideTo(`place-${id}`, "center");
+  }
+
+  function showOnMap(id: number) {
+    setPicked(id);
+    if (!isWide()) glideTo("route-map", "center");
   }
 
   // 옮긴 뒤에도 같은 버튼을 이어서 누를 수 있게 한다. 끝에 닿아 버튼이 없어지면 반대쪽 버튼을 고른다.
@@ -58,10 +97,11 @@ export function Result({ choice, options, answer, error, onRetry, onApply, onCha
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] px-5 pb-10 sm:px-8">
+    <div className="mx-auto max-w-[1840px] px-5 pb-10 sm:px-8">
       <header className="flex flex-wrap items-center justify-between gap-3 py-5">
         <h1 data-title tabIndex={-1} className="text-2xl font-bold tracking-tight sm:text-3xl">{formatDays(choice.days)} 추천 코스</h1>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          {plan && <Listen id="plan" label="코스 듣기" name="" text={() => planSpeech(plan.title, shown, listener)} className={outline} />}
           <button type="button" aria-expanded={open} aria-controls="my-choice" className={outline} onClick={() => setOpen(!open)}>선택한 조건 <span aria-hidden>{open ? "▴" : "▾"}</span></button>
           <button type="button" className={outline} onClick={onEdit}>다시 고르기</button>
         </div>
@@ -70,30 +110,32 @@ export function Result({ choice, options, answer, error, onRetry, onApply, onCha
       <div id="my-choice" hidden={!open}><ChoicePanel choice={choice} options={options} /></div>
 
       <div aria-live="polite">
-        {!answer && !error && <p className="py-24 text-center text-xl">코스를 짜고 있어요…</p>}
+        {!answer && !error && <div className="flex justify-center py-20"><OnsudalSays busy>{lines.loading}</OnsudalSays></div>}
+        {/* 코스가 3개면 화면에는 제목만 두고, 화면을 읽어 주는 프로그램에만 알린다. */}
+        {answer && answer.plans.length >= 3 && <p className="sr-only">{message}</p>}
         {error && (
-          <div role="alert" className="rounded-2xl bg-warn-soft p-5 text-warn">
+          <div role="alert" className="rounded-2xl border border-line bg-paper/80 p-5">
             <p className="mb-4 text-lg font-bold">{error}</p>
             <button type="button" className={outline} onClick={onRetry}>다시 찾기</button>
           </div>
         )}
         {answer && answer.plans.length < 3 && (
-          <div className="mb-5 rounded-2xl bg-warn-soft p-5 text-warn">
-            <p className="text-lg font-bold">{answer.plans.length ? `조건에 맞는 코스가 ${answer.plans.length}개예요` : "조건에 맞는 코스가 없어요"}</p>
+          <div className="mb-5 rounded-2xl border border-pista bg-pista-soft p-5">
+            <p className="mb-1 text-lg font-bold">{message}</p>
             {answer.hints.length > 0 ? (
               <>
-                <p className="mt-1">이렇게 바꾸면 더 볼 수 있어요.</p>
+                <p className="text-lg">이렇게 바꾸면 더 볼 수 있어요.</p>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {answer.hints.map((h) => (
                     <li key={h.text}>
-                      <button type="button" className={`${outline} py-2 text-left text-ink`} onClick={() => { setActive(0); setDay(null); setDone(null); onApply(h.choice); }}>
-                        {h.text} <span className="font-normal text-sub">코스 {h.count}개</span>
+                      <button type="button" className={`min-h-11 rounded-full border border-line bg-paper px-5 py-2 text-left hover:bg-chip`} onClick={() => { setActive(0); setDay(null); setDone(null); onApply(h.choice); }}>
+                        {h.text} <span className="text-deep">코스 {h.count}개</span>
                       </button>
                     </li>
                   ))}
                 </ul>
               </>
-            ) : <p className="mt-1">테마를 더 고르거나 편의시설을 줄여 보세요.</p>}
+            ) : <p className="text-lg">테마를 더 고르거나 편의시설을 줄여 보세요.</p>}
           </div>
         )}
       </div>
@@ -102,43 +144,46 @@ export function Result({ choice, options, answer, error, onRetry, onApply, onCha
         <>
           <div role="group" aria-label="코스 고르기" className="grid gap-3 md:grid-cols-3">
             {answer!.plans.map((p, i) => (
-              <PlanTab key={i} plan={p} index={i} on={i === active} onClick={() => { setActive(i); setDay(null); setDone(null); }} />
+              <PlanTab key={i} plan={p} index={i} on={i === active} onClick={() => { hush(); setActive(i); setDay(null); setDone(null); setPicked(null); }} />
             ))}
           </div>
+
+          {missing.length > 0 && <p className="mt-4 rounded-2xl bg-paper/65 px-5 py-3">고른 시설({missing.join(", ")})이 없거나 확인되지 않은 식당·카페도 있어요.</p>}
 
           {plan.days.length > 1 && (
             <div role="group" aria-label="날짜 고르기" className="mt-5 flex flex-wrap gap-2">
               {[null, ...plan.days.keys()].map((d) => (
                 <button key={d ?? "all"} type="button" aria-pressed={day === d} onClick={() => setDay(d)}
-                  className={`min-h-11 rounded-full px-4 ${day === d ? "bg-green font-bold text-white" : "bg-chip text-sub hover:bg-line"}`}>
+                  className={`flex min-h-11 items-center gap-2 rounded-full px-4 ${day === d ? "fill-deep font-bold text-white" : "bg-paper/65 text-sub hover:bg-paper"}`}>
+                  {d !== null && <i aria-hidden className="size-3 rounded-full border border-white" style={{ background: DAY_COLORS[d] }} />}
                   {d === null ? "전체" : `${d + 1}일차`}
                 </button>
               ))}
             </div>
           )}
 
-          <div className="mt-6 gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_320px]">
-            <div className="mb-7 lg:order-2 lg:mb-0"><div className="lg:sticky lg:top-5"><RouteMap days={shown} clientId={options.mapClientId} /></div></div>
+          <div className="mt-6 gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_clamp(270px,24vw,440px)]">
+            <div className="mb-7 lg:order-2 lg:mb-0"><div id="route-map" className="lg:sticky lg:top-5"><RouteMap days={shown} clientId={options.mapClientId} needs={options.needs} picked={picked} onPick={pickOnMap} /></div></div>
             <div className="space-y-9">
               {shown.map((d) => (
                 <section key={`${active}-${d.index}`} aria-label={`${d.index + 1}일차`}>
                   <h2 className="mb-3 flex items-center gap-2 text-xl font-bold">
                     <i aria-hidden className="size-3.5 rounded-full" style={{ background: DAY_COLORS[d.index] }} />{d.index + 1}일차
                     <span className="text-base font-normal text-sub">{d.zone}</span>
-                    <button type="button" onClick={() => setAdding({ day: d.index, kind: null })} className="ml-auto min-h-11 rounded-full bg-lime px-5 text-base hover:bg-lime-hover">
+                    <button type="button" onClick={() => setAdding({ day: d.index, kind: null })} className="ml-auto min-h-11 rounded-full fill-sky px-5 text-base hover:brightness-95">
                       + 장소 추가<span className="sr-only"> {d.index + 1}일차</span>
                     </button>
                   </h2>
                   {choice.interests.includes(options.mealInterest) && !d.places.some((p) => p.kind === "식당") && (
-                    <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl bg-surface py-3 pr-3 pl-5">
-                      <p>{noFoodText(d, options.needs.filter((n) => choice.needs.includes(n.id)).map((n) => n.label))}</p>
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl bg-paper/65 py-3 pr-3 pl-5">
+                      <p>{noFoodText(d, options.needs.filter((n) => choice.needs.includes(n.id) && !options.sightOnlyNeeds.includes(n.id)).map((n) => n.label))}</p>
                       <button type="button" className={outline} onClick={() => setAdding({ day: d.index, kind: "식당" })}>식당 찾기<span className="sr-only"> {d.index + 1}일차</span></button>
                     </div>
                   )}
                   {d.places.length === 0 && <p className="rounded-2xl bg-chip py-12 text-center text-sub">장소가 없어요</p>}
-                  <ol className="grid sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
+                  <ol className="grid sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-[14px]">
                     {d.places.map((p, i) => (
-                      <PlaceCard key={p.id} place={p} order={i + 1} color={DAY_COLORS[d.index]!} choice={choice} needs={options.needs} next={d.places[i + 1]} km={d.km[i]} onRemove={() => remove(d.index, p)}
+                      <PlaceCard key={p.id} place={p} order={i + 1} color={DAY_COLORS[d.index]!} choice={choice} needs={options.needs} next={d.places[i + 1]} km={d.km[i]} picked={p.id === picked} onPick={() => setPicked(p.id)} onShowMap={() => showOnMap(p.id)} onRemove={() => remove(d.index, p)}
                         onMove={{ before: i > 0 ? () => move(d.index, p, -1) : null, after: i < d.places.length - 1 ? () => move(d.index, p, 1) : null }} />
                     ))}
                   </ol>
@@ -152,9 +197,9 @@ export function Result({ choice, options, answer, error, onRetry, onApply, onCha
               onAdd={(p) => add(adding.day, p)} />
           )}
           {done && (
-            <div role="status" className="fixed inset-x-4 bottom-5 z-10 mx-auto flex max-w-md items-center gap-2 rounded-2xl bg-ink py-2 pr-2 pl-5 text-white">
+            <div role="status" className="fixed inset-x-4 bottom-5 z-10 mx-auto flex max-w-md items-center gap-2 rounded-2xl bg-toast py-2 pr-2 pl-5 text-white">
               <span className="min-w-0 grow truncate">{done.text}</span>
-              <button key={done.text} type="button" autoFocus={done.focus} className="min-h-11 shrink-0 rounded-full px-3 font-bold text-lime" onClick={() => { onChange(done.index, done.before); setDone(null); }}>되돌리기</button>
+              <button key={done.text} type="button" autoFocus={done.focus} className="min-h-11 shrink-0 rounded-full px-3 font-bold text-pista" onClick={() => { onChange(done.index, done.before); setDone(null); }}>되돌리기</button>
               <button type="button" aria-label="알림 닫기" className="size-11 shrink-0 text-xl" onClick={() => setDone(null)}>×</button>
             </div>
           )}
@@ -178,12 +223,11 @@ function noFoodText(day: PlanDay, needs: string[]) {
 }
 
 function PlanTab({ plan, index, on, onClick }: { plan: Plan; index: number; on: boolean; onClick: () => void }) {
-  const names = plan.days.flatMap((d) => d.places.map((p) => p.name)).join(", ");
   return (
     <button type="button" aria-pressed={on} onClick={onClick}
-      className={`min-w-0 rounded-2xl px-5 py-3.5 text-left ${on ? "bg-lime" : "bg-chip hover:bg-line"}`}>
-      <strong className="block text-lg">코스 {index + 1}</strong>
-      <span className={`block truncate text-sm ${on ? "text-ink" : "text-sub"}`}>{names}</span>
+      className={`min-w-0 rounded-2xl border-2 px-5 py-3 text-left ${on ? "border-deep fill-blend" : "border-transparent bg-paper/65 hover:bg-paper"}`}>
+      <span className="block text-sm text-sub">코스 {index + 1}</span>
+      <span className={`block text-lg leading-snug ${on ? "font-bold" : ""}`}>{plan.title} 코스</span>
     </button>
   );
 }
@@ -199,25 +243,24 @@ function ChoicePanel({ choice, options }: { choice: PlanChoice; options: Options
     ["테마", choice.interests.join(", ")],
   ];
   return (
-    <div className="mb-6 grid gap-6 rounded-2xl bg-surface p-5 md:grid-cols-2">
+    <div className="mb-6 grid gap-6 rounded-2xl bg-paper/65 p-5 md:grid-cols-2">
       <dl className="grid grid-cols-[5.5rem_1fr] gap-y-1.5">
-        {rows.map(([k, v]) => <div key={k} className="contents"><dt className="text-sub">{k}</dt><dd className="font-bold">{v}</dd></div>)}
+        {rows.map(([k, v]) => <div key={k} className="contents"><dt className="text-sub">{k}</dt><dd>{v}</dd></div>)}
       </dl>
       <div>
         <h2 className="mb-2 text-sub">아이콘 뜻</h2>
         <ul className="flex flex-wrap gap-x-5 gap-y-2">
-          {options.needs.map((n) => <li key={n.id} className="flex items-center gap-1.5"><NeedSvg id={n.id} className="size-6 text-green" />{n.label}</li>)}
+          {options.needs.map((n) => <li key={n.id} className="flex items-center gap-1.5"><NeedSvg id={n.id} className="size-6 text-deep" />{n.label}</li>)}
         </ul>
-        <p className="mt-3 text-sm text-sub">✓ 있음 · ! 조건 확인 필요 · ? 내가 고른 시설인데 미확인 · 흐린 그림은 정보 없음</p>
       </div>
     </div>
   );
 }
 
-// ○는 초록, ✕는 갈색으로 보인다. 화면을 읽어 주는 프로그램에는 "있음", "없음"으로 들린다.
+// ○는 파랑, ✕는 갈색으로 보인다. 화면을 읽어 주는 프로그램에는 "있음", "없음"으로 들린다.
 function Marked({ text }: { text: string }) {
   return text.split(/([○✕])/).map((part, i) => part === "○" || part === "✕"
-    ? <b key={i} className={`font-black [-webkit-text-stroke:1.5px_currentColor] ${part === "○" ? "text-green" : "text-warn"}`}><span aria-hidden>{part}</span><span className="sr-only">{part === "○" ? "있음" : "없음"}</span></b> : part);
+    ? <b key={i} className={`font-black [-webkit-text-stroke:1.5px_currentColor] ${part === "○" ? "text-deep" : "text-warn"}`}><span aria-hidden>{part}</span><span className="sr-only">{part === "○" ? "있음" : "없음"}</span></b> : part);
 }
 
 function Tips({ list, name }: { list: NonNullable<Place["tips"]>; name: string }) {
@@ -232,48 +275,65 @@ function Tips({ list, name }: { list: NonNullable<Place["tips"]>; name: string }
   );
 }
 
-type CardProps = { place: Place; order: number; color: string; choice: PlanChoice; needs: Need[]; next?: Place; km?: number; onRemove: () => void; onMove: { before: (() => void) | null; after: (() => void) | null } };
+// 술집 이름 끝에 붙는 맥주 그림. 마지막 글자와 묶어서 그림만 다음 줄로 떨어지지 않게 한다.
+function BarMark({ last }: { last: string }) {
+  return (
+    <span className="whitespace-nowrap">{last}
+      <span title="술집" className="ml-1.5 inline-block align-[-0.25em]"><BeerMug className="size-[25px]" /><span className="sr-only">술집</span></span>
+    </span>
+  );
+}
 
-function PlaceCard({ place, order, color, choice, needs, next, km, onRemove, onMove }: CardProps) {
+type CardProps = { place: Place; order: number; color: string; choice: PlanChoice; needs: Need[]; next?: Place; km?: number; picked: boolean; onPick: () => void; onShowMap: () => void; onRemove: () => void; onMove: { before: (() => void) | null; after: (() => void) | null } };
+
+function PlaceCard({ place, order, color, choice, needs, next, km, picked, onPick, onShowMap, onRemove, onMove }: CardProps) {
   const known = needs.filter((n) => place.needs[n.id]!.status !== "미확인");
   const source = known.flatMap((n) => place.needs[n.id]!.facts)[0]?.url;
   const tips = (place.tips ?? []).slice(0, 2);
   // 설명이 있는 시설만 적는다. 있고 없고는 시설 그림이 알려 준다.
   const details = known.flatMap((n) => place.needs[n.id]!.short ?? []);
-  const link = "inline-flex min-h-11 items-center font-bold text-green underline underline-offset-4";
-  const arrow = "flex size-10 items-center justify-center rounded-full bg-white text-lg font-bold hover:bg-chip";
+  const link = "inline-flex min-h-11 items-center text-deep underline underline-offset-4";
+  const arrow = "flex size-[38px] items-center justify-center rounded-full bg-paper text-[18px] font-bold hover:bg-chip";
   return (
-    <li className="flex flex-col">
-    <div className="flex grow flex-col overflow-hidden rounded-2xl border border-line bg-white">
+    // 한 번 떠오른 카드는 순서를 옮길 때 다시 떠오르지 않게 한다.
+    <li id={`place-${place.id}`} className="rise flex scroll-mt-4 flex-col" style={{ animationDelay: `${0.1 + Math.min(order - 1, 5) * 0.09}s` }}
+      onAnimationEnd={(e) => { if (e.target === e.currentTarget) e.currentTarget.classList.remove("rise"); }}>
+    {/* 카드의 빈 곳을 눌러도 지도에서 강조한다. 키보드로는 번호 버튼을 쓴다. */}
+    <div className="flex grow flex-col overflow-hidden rounded-2xl border border-line bg-paper/80 transition-shadow motion-reduce:transition-none"
+      style={picked ? { borderColor: color, boxShadow: `0 0 0 3px ${color}` } : undefined}
+      onClick={(e) => { if (!(e.target as Element).closest("a, button, summary")) onPick(); }}>
       <div className="relative">
         <PlacePhoto name={place.name} src={place.photo} />
-        <span className="absolute top-3 left-3 flex size-9 items-center justify-center rounded-full text-lg font-bold text-white" style={{ background: color }}>
-          <span className="sr-only">방문 순서 </span>{order}
-        </span>
-        <div className="absolute top-2.5 right-2.5 flex gap-1.5">
+        <button id={`pick-${place.id}`} type="button" title="지도에서 보기" aria-label={`${place.name} 지도에서 보기, 방문 순서 ${order}번째`} aria-pressed={picked} onClick={onShowMap}
+          className="absolute top-[9px] left-[9px] flex size-[40px] items-center justify-center rounded-full text-[19px] font-bold text-white" style={{ background: color }}>
+          {order}
+        </button>
+        <div className="absolute top-[9px] right-[9px] flex gap-[4px]">
           {onMove.before && <button id={`move-1-${place.id}`} type="button" title="순서 앞으로" aria-label={`${place.name} 순서 앞으로, 지금 ${order}번째`} onClick={onMove.before} className={arrow}>↑</button>}
           {onMove.after && <button id={`move1-${place.id}`} type="button" title="순서 뒤로" aria-label={`${place.name} 순서 뒤로, 지금 ${order}번째`} onClick={onMove.after} className={arrow}>↓</button>}
-          <button type="button" onClick={onRemove} className="min-h-10 rounded-full bg-white px-4 text-sm font-bold hover:bg-chip">
+          <button type="button" onClick={onRemove} className="min-h-[38px] rounded-full bg-paper px-[11px] text-[15px] hover:bg-chip">
             빼기<span className="sr-only"> {place.name}</span>
           </button>
         </div>
       </div>
-      <div className="flex grow flex-col p-4">
-        <h3 className="text-lg leading-snug font-bold">{place.name}</h3>
+      <div className="flex grow flex-col p-4 lg:p-[16px]">
+        <h3 className="text-lg leading-snug font-bold">
+          {place.bar === "술집" ? <>{place.name.slice(0, -1)}<BarMark last={place.name.slice(-1)} /></> : place.name}
+        </h3>
         <p className="mt-0.5 mb-4 truncate text-sm text-sub" title={place.address}>{place.address.replace(/^서울특별시 /, "")}</p>
         <NeedIcons list={needs} needs={place.needs} chosen={choice.needs} />
         {choice.transport === "자가용" && (
-          <p className="mt-4 text-sm break-keep"><b>주차</b> {place.parking ? <Marked text={place.parking.text || "○"} /> : <span className="text-sub">미확인</span>}
-            {place.parking && <a href={place.parking.url} target="_blank" rel="noreferrer" className="ml-1.5 text-xs text-sub underline underline-offset-2">출처<span className="sr-only"> {place.name} 주차, 새 창</span></a>}
+          <p className="mt-4 text-sm break-keep">주차장 {place.parking ? <Marked text={place.parking.status === "있음" ? "○" : "✕"} /> : <span className="text-sub">미확인</span>}
+            {place.parking && <a href={place.parking.url} target="_blank" rel="noreferrer" className="ml-1.5 text-xs text-sub underline underline-offset-2">출처<span className="sr-only"> {place.name} 주차장, 새 창</span></a>}
           </p>
         )}
         {tips.length > 0 && (
           <div className="mt-4 rounded-xl bg-surface px-3.5 py-3 text-sm">
-            <h4 className="mb-1 font-bold text-green">꿀팁</h4>
+            <h4 className="mb-1 text-deep">꿀팁</h4>
             <Tips list={tips} name={place.name} />
           </div>
         )}
-        <p className="mt-2 flex gap-5 text-sm">
+        <p className="mt-2 flex flex-wrap gap-x-5 text-sm">
           <a className={link} href={place.mapUrl} target="_blank" rel="noreferrer">네이버 장소 정보<span className="sr-only"> {place.name}, 새 창</span></a>
           {source && <a className={link} href={source} target="_blank" rel="noreferrer">시설 출처<span className="sr-only"> {place.name}, 새 창</span></a>}
         </p>
@@ -296,9 +356,9 @@ function PlaceCard({ place, order, color, choice, needs, next, km, onRemove, onM
 function Leg({ from, to, km, transport, arrow = false, className }: { from: Place; to: Place; km: number; transport: string; arrow?: boolean; className: string }) {
   return (
     <a href={naverRoute(from, to, transport)} target="_blank" rel="noreferrer" className={`items-center gap-3 text-sm hover:bg-surface ${className}`}>
-      {arrow && <span aria-hidden className="text-lg font-bold text-green">↓</span>}
-      <span className="min-w-0 grow text-sub"><b className="text-ink">{to.name}</b>까지 직선 {formatKm(km)}</span>
-      <span className="shrink-0 font-bold text-green">길찾기<span className="sr-only">, 새 창</span></span>
+      {arrow && <span aria-hidden className="text-lg font-bold text-deep">↓</span>}
+      <span className="min-w-0 grow text-sub"><span className="text-ink">{to.name}</span>까지 직선 {formatKm(km)}</span>
+      <span className="shrink-0 text-deep">길찾기<span className="sr-only">, 새 창</span></span>
     </a>
   );
 }

@@ -58,7 +58,7 @@ export function AddPlace({ title, near, kinds, firstKind, bars, needs, chosen, h
 
   return (
     <dialog ref={dialog} aria-labelledby="add-title" onClose={onClose} onClick={(e) => { if (e.target === dialog.current) dialog.current.close(); }}
-      className="m-auto h-[min(700px,90dvh)] w-[min(640px,calc(100vw-2rem))] max-w-none overflow-hidden rounded-3xl bg-white p-0 text-ink backdrop:bg-black/50">
+      className="m-auto h-[min(700px,90dvh)] w-[min(640px,calc(100vw-2rem))] max-w-none overflow-hidden rounded-3xl bg-paper p-0 text-ink backdrop:bg-black/50">
       <div className="flex h-full flex-col">
         <div className="px-5 pt-4 pb-4">
           <div className="flex items-center justify-between">
@@ -70,7 +70,7 @@ export function AddPlace({ title, near, kinds, firstKind, bars, needs, chosen, h
           <div role="group" aria-label="종류" className="mt-3 flex gap-2">
             {kinds.map((k) => (
               <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(kind === k ? null : k)}
-                className={`min-h-11 rounded-full px-5 ${kind === k ? "bg-green font-bold text-white" : "bg-chip text-sub hover:bg-line"}`}>{k}</button>
+                className={`min-h-11 rounded-full px-5 ${kind === k ? "bg-brand text-white" : "bg-chip text-sub hover:bg-line"}`}>{k}</button>
             ))}
           </div>
         </div>
@@ -88,10 +88,10 @@ export function AddPlace({ title, near, kinds, firstKind, bars, needs, chosen, h
                       <h3 className="font-bold">{p.name}</h3>
                       <p className="truncate text-sm text-sub">{p.address.replace(/^서울특별시 /, "")}</p>
                       <p className="mb-2.5 text-sm text-sub">{close && !added && `${close.from.name}에서 직선 ${formatKm(close.km)}`}</p>
-                      <div className="max-w-56"><NeedIcons list={needs} needs={p.needs} chosen={chosen} /></div>
+                      <div><NeedIcons list={needs} needs={p.needs} chosen={chosen} /></div>
                     </div>
                     <button type="button" disabled={added} onClick={() => { onAdd(p); dialog.current?.close(); }}
-                      className="min-h-11 shrink-0 rounded-full bg-lime px-5 font-bold hover:bg-lime-hover disabled:bg-chip disabled:font-normal disabled:text-sub">
+                      className="min-h-11 shrink-0 rounded-full fill-sky px-5 hover:brightness-95 disabled:bg-chip disabled:text-sub">
                       {added ? "추가됨" : "추가"}<span className="sr-only"> {p.name}</span>
                     </button>
                   </li>
