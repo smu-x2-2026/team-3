@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { PGlite } from "@electric-sql/pglite";
+import { usablePlaces } from "../lib/photo-places.ts";
 import { makePlans } from "../lib/plan.ts";
 import { recommend } from "../lib/recommend.ts";
 import { readCourses, saveCourses } from "./courses.ts";
@@ -72,5 +73,11 @@ test("실제 자료로 코스를 만들고 추천한다", async () => {
   assert.equal(dry.plans.length, 3);
   assert.ok(dry.plans.every((p) => p.days.every((d) => d.places.every((x) => !x.bar))));
   assert.equal(makePlans(places, { ...food, bars: true }, rules, String).eligible - dry.eligible, bars.places.length);
+  // 사진을 쓸 수 있는 곳은 모두 DB에 있고 번호가 겹치지 않는다. 사진이 없는 곳은 식당과 카페뿐이다.
+  const photoPlaces = await json("photo-places");
+  const usable = usablePlaces(places, photoPlaces);
+  assert.equal(usable.filter((p) => p.photo).length, photoPlaces.kept.length + photoPlaces.added.length);
+  assert.equal(new Set(usable.map((p) => p.id)).size, usable.length);
+  assert.ok(usable.every((p) => p.photo ? p.photo.startsWith("https://tong.visitkorea.or.kr/") : p.kind !== "볼거리"));
   assert.ok(used.every((p) => p.needs.lift!.status === "확인됨" && p.needs.toilet!.status === "확인됨"));
 });

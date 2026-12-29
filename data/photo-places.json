@@ -1,0 +1,8081 @@
+{
+ "about": "배포용 웹에 쓰는 서울 장소. 사진을 써도 된다고 표시된 곳만 담았다. 편의시설이 확인되지 않은 곳은 화면에 미확인으로 나온다. kept는 우리 DB에 있던 곳이라 사진만 적고, added는 새로 찾은 곳이라 정보를 함께 적었다. 제3유형 사진은 자르거나 고치면 안 된다.",
+ "source": "한국관광공사 무장애 여행 정보",
+ "sourceUrl": "https://www.data.go.kr/data/15101897/openapi.do",
+ "checkedOn": "2026-12-29",
+ "kept": [
+  {
+   "name": "서울 명동성당",
+   "contentId": "126804",
+   "url": "https://tong.visitkorea.or.kr/cms/resource_photo/34/4135034_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "남산서울타워",
+   "contentId": "126535",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/14/4151814_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "마로니에공원",
+   "contentId": "126487",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/35/3506735_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "진관사(서울)",
+   "contentId": "127558",
+   "url": "https://tong.visitkorea.or.kr/cms/resource_photo/90/3525890_image2_1.JPG",
+   "license": "제1유형"
+  },
+  {
+   "name": "은평한옥마을",
+   "contentId": "2724392",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/24/3530324_image2_1.JPG",
+   "license": "제1유형"
+  },
+  {
+   "name": "은평역사한옥박물관",
+   "contentId": "2764323",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/89/3337389_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "하늘공원",
+   "contentId": "2654607",
+   "url": "https://tong.visitkorea.or.kr/cms/resource_photo/23/4063023_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "국립중앙박물관",
+   "contentId": "129703",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/12/3495012_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "전쟁기념관",
+   "contentId": "130431",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/3465929_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "전쟁과여성인권박물관",
+   "contentId": "1907518",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/08/4097108_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "미니네",
+   "contentId": "697328",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/62/696262_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "흥인지문",
+   "contentId": "126514",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/81/4126481_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울 암사동 유적",
+   "contentId": "126519",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/39/3585939_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "롯데월드 아쿠아리움",
+   "contentId": "2476731",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/45/2384845_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "대림중앙시장",
+   "contentId": "2037026",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/39/3581039_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "인사동 문화의 거리",
+   "contentId": "132219",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/86/3571886_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "훈카츠",
+   "contentId": "2808930",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/83/4129783_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "조선갈비",
+   "contentId": "2849475",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/70/2849470_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "영등포 신길동 홍어거리",
+   "contentId": "749355",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/25/3464425_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "담은갈비",
+   "contentId": "2843041",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/27/2843027_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "명인등심 압구정 본점",
+   "contentId": "2867294",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/83/2867283_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "관악산 호수공원",
+   "contentId": "756594",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/24/3540224_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "봉화산(서울)",
+   "contentId": "1115042",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/23/3573123_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "뚝섬한강공원",
+   "contentId": "1030763",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/61/3534561_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "광진교 8번가",
+   "contentId": "1366921",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/00/3484700_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "도락",
+   "contentId": "3443159",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/61/3442861_image2_1.JPG",
+   "license": "제1유형"
+  },
+  {
+   "name": "테크노마트 강변점",
+   "contentId": "690568",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/60/3467060_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "라코펠라",
+   "contentId": "3452316",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/22/3452222_image2_1.JPEG",
+   "license": "제1유형"
+  },
+  {
+   "name": "밀콩제면소",
+   "contentId": "3444738",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/83/3444283_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "세종대왕 동상",
+   "contentId": "1364932",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/38/3590038_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "안중근의사 동상",
+   "contentId": "1829741",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/02/3506302_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "용마폭포공원",
+   "contentId": "126825",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/93/4095993_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "롯데월드 민속박물관",
+   "contentId": "130070",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/49/3501149_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "메이비카페",
+   "contentId": "2833368",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/05/4129405_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "사월의물고기",
+   "contentId": "3447411",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/98/4056698_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "경의선책거리",
+   "contentId": "2500229",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/79/3381279_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울창포원",
+   "contentId": "749216",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/87/3569087_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "하이커 그라운드",
+   "contentId": "2834048",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/95/4061495_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "호림박물관 신사분관",
+   "contentId": "753941",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/54/3507854_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "대현산배수지공원·대현산배수지공원 모노레일",
+   "contentId": "3352052",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/05/3351805_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "여의도샛강생태공원",
+   "contentId": "809596",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/74/3569374_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "용산도시기억전시관",
+   "contentId": "2714284",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/81/3437081_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "우리바다수산",
+   "contentId": "2853793",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/85/2853785_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "북촌한옥마을",
+   "contentId": "126537",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/04/3304404_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "공평도시유적전시관",
+   "contentId": "2606224",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/18/3514018_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "참만나",
+   "contentId": "820700",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/71/3570971_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "삼청공원",
+   "contentId": "126488",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/72/3400072_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "우표박물관",
+   "contentId": "660640",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/42/3569042_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "동대문종합시장 한복상가",
+   "contentId": "1013584",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/19/1015219_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "경희궁",
+   "contentId": "126484",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/37/3482237_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "강강술래 당산점",
+   "contentId": "2833021",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/18/2833018_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "카페 원오프",
+   "contentId": "3445716",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/61/3445661_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "화곡본동시장",
+   "contentId": "2753917",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/82/3566882_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "양천공원",
+   "contentId": "2612214",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/85/4065785_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "성신여자대학교박물관",
+   "contentId": "129822",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/90/3393190_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "월드컵공원",
+   "contentId": "128021",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/91/3500991_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "가야밀냉면해물칼국수",
+   "contentId": "2873184",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/70/2873170_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "다락원체육공원",
+   "contentId": "2764354",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/48/3531548_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "홍원",
+   "contentId": "681230",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/89/3569489_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "한국금융사박물관",
+   "contentId": "130157",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/92/4101292_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "코리아나 화장박물관",
+   "contentId": "231972",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/94/3507894_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "계남근린공원",
+   "contentId": "3428372",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/03/3432303_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "행복한백화점",
+   "contentId": "132686",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/10/3503510_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "성수지앵협동조합",
+   "contentId": "2900081",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/66/2900066_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "딜쿠샤",
+   "contentId": "2707460",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/66/4184966_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "AK PLAZA 홍대",
+   "contentId": "2900483",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/77/3573277_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "국립중앙박물관 어린이박물관",
+   "contentId": "1177980",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/10/3505410_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "천하제일 솥뚜껑",
+   "contentId": "2894966",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/62/2894962_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "대원뮤지엄",
+   "contentId": "3012809",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/91/3012791_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "북한산 자락길",
+   "contentId": "2406564",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/43/2405143_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "대한제빵소",
+   "contentId": "3453614",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/18/3453518_image2_1.JPG",
+   "license": "제1유형"
+  },
+  {
+   "name": "남원황토추어탕",
+   "contentId": "678522",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/35/3474635_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "국립기상박물관",
+   "contentId": "3038260",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/38/3456038_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "남대문인삼시장",
+   "contentId": "132225",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/80/4152380_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "이화여대 자연사박물관",
+   "contentId": "130949",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/46/3305246_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "숙명여자대학교 정영양자수박물관",
+   "contentId": "2366967",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/75/3505375_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "장충단공원",
+   "contentId": "126491",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/56/3077756_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울에너지드림센터",
+   "contentId": "1845410",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/50/3350450_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "슈치쿠",
+   "contentId": "1567395",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/22/4129822_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "순국선열추념탑",
+   "contentId": "1829735",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/07/3515207_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "국립4·19민주묘지",
+   "contentId": "126524",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/37/3393837_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울 석촌동 고분군",
+   "contentId": "127466",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/4129629_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "한식문화공간 이음",
+   "contentId": "3440381",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/85/4017085_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "명동교자",
+   "contentId": "403053",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/00/3111400_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "건국대학교 박물관",
+   "contentId": "129818",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/80/4069180_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "강서습지생태공원",
+   "contentId": "809490",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/69/3526769_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "벤의 서재",
+   "contentId": "3443228",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/92/3442892_image2_1.JPG",
+   "license": "제1유형"
+  },
+  {
+   "name": "팥동동",
+   "contentId": "3446122",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/66/3446066_image2_1.JPG",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울 정동교회",
+   "contentId": "250325",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/07/3510507_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "세화미술관",
+   "contentId": "130640",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/43/3505643_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "평창동 북악정",
+   "contentId": "582375",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/73/819173_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "동국대학교 박물관",
+   "contentId": "130927",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/74/3510474_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "남구로시장",
+   "contentId": "2591755",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/67/3581067_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "망우역사문화공원",
+   "contentId": "2650756",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/51/4059351_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "북촌박물관",
+   "contentId": "2445728",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/16/3303716_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "장수공원(열녀문)",
+   "contentId": "2611601",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/90/3467790_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "메이플탑",
+   "contentId": "2900247",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/43/2900243_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "강남고속터미널 혼수상가",
+   "contentId": "132201",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/32/3527832_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "앤헤이븐",
+   "contentId": "2869276",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/64/2869264_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "남대문시장",
+   "contentId": "132180",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/67/2612867_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "남산골공원서울천년타임캡슐광장",
+   "contentId": "229910",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/40/3528440_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "카페 폭포",
+   "contentId": "2996477",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/83/3570483_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "쌈지 어린이공원",
+   "contentId": "2756153",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/3468029_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "홍대 벽화거리",
+   "contentId": "2500145",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/70/3512970_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "북악스카이 팔각정",
+   "contentId": "126943",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/33/2667333_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "길음시장",
+   "contentId": "2779456",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/38/3513238_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "보라매공원",
+   "contentId": "127940",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/47/3516647_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울교육박물관",
+   "contentId": "130678",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/71/3496671_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "박가네 빈대떡",
+   "contentId": "1998216",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/46/3474846_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "광장시장 한복매장",
+   "contentId": "1013527",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/45/3412045_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "샤로수길",
+   "contentId": "3056985",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/16/3540916_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "이랜드크루즈(한강유람선)",
+   "contentId": "126701",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/80/3567180_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "한솔근린공원",
+   "contentId": "2754738",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/99/3507999_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "씨네 드 쉐프(CINE de CHEF)",
+   "contentId": "1021125",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/82/2926682_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "가담",
+   "contentId": "2869760",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/53/2869753_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "아트조선스페이스",
+   "contentId": "129768",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/65/3557365_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "양재꽃시장",
+   "contentId": "2784052",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/57/4129857_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "한양도성박물관",
+   "contentId": "1939691",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/53/3505653_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "치즈룸 안다즈",
+   "contentId": "2903331",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/16/2903316_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "퐁피두센터 한화",
+   "contentId": "4091192",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/99/4090099_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "세종대왕박물관",
+   "contentId": "129792",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/32/4062532_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "감나무집기사식당",
+   "contentId": "2843816",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/14/2843814_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "한국관광명품점",
+   "contentId": "132590",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/31/3502231_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "장수촌 풍천장어",
+   "contentId": "2629577",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/88/2629588_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "서대문독립공원",
+   "contentId": "128622",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/05/3590405_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "진향족발",
+   "contentId": "2642889",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/65/2655165_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "백리향",
+   "contentId": "684280",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/11/4129711_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "용금옥",
+   "contentId": "132820",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/95/3083895_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "난지천공원",
+   "contentId": "2784060",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/24/3565324_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "별빛 남문시장",
+   "contentId": "2756091",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/14/3526814_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "독립문",
+   "contentId": "127425",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/07/3530107_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "면목시장",
+   "contentId": "2759985",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/68/3539768_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "도일처",
+   "contentId": "678899",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/37/2685037_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "덕수궁",
+   "contentId": "126509",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/44/3584644_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "진주집",
+   "contentId": "403995",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/20/4129720_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "토탈미술관",
+   "contentId": "130272",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/99/3499799_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "세종로공원",
+   "contentId": "1604697",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/81/4123181_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "청량리청과물시장",
+   "contentId": "2759652",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/82/3474682_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "서강대학교 박물관",
+   "contentId": "130933",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/32/3520532_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "국립국악박물관",
+   "contentId": "130125",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/74/3540474_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "현대백화점 신촌점",
+   "contentId": "2915659",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/33/4020233_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울 정릉(신덕황후) [유네스코 세계유산]",
+   "contentId": "127616",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/96/3530496_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "아차산 어울림정원",
+   "contentId": "742972",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/87/4126087_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "우리옛돌박물관",
+   "contentId": "2372228",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/15/3503215_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "까치화방 성수낙낙점",
+   "contentId": "2901596",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/81/2901581_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "후암시장",
+   "contentId": "2760240",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/69/3520069_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "카페우리",
+   "contentId": "3450526",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/38/3450438_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "채석장 전망대",
+   "contentId": "2657713",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/03/3384903_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "서대문자연사박물관",
+   "contentId": "130448",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/76/3502776_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울새활용플라자",
+   "contentId": "2553908",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/08/3486408_image2_1.png",
+   "license": "제3유형"
+  },
+  {
+   "name": "비건카페 달냥",
+   "contentId": "2827829",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/81/4009781_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "육목원",
+   "contentId": "4167343",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/65/4167365_image2_1.png",
+   "license": "제3유형"
+  },
+  {
+   "name": "일민미술관",
+   "contentId": "130227",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/25/3412025_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "코엑스 아쿠아리움",
+   "contentId": "130284",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/83/3081283_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "도곡시장",
+   "contentId": "2782194",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/08/3571708_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "경희대학교 중앙박물관",
+   "contentId": "129833",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/63/3505463_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "또순이네집",
+   "contentId": "2836227",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/17/2836217_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "현대백화점 무역센터점",
+   "contentId": "132673",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/01/3490601_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "반포대교 달빛무지개분수",
+   "contentId": "729167",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/46/3515046_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "코엑스아티움 우리은행홀",
+   "contentId": "1019271",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/78/3555778_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "수락산",
+   "contentId": "126483",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/59/4135859_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "인헌시장",
+   "contentId": "2741608",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/56/3519956_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "소마미술관",
+   "contentId": "130823",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/99/3500499_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "경동시장",
+   "contentId": "948730",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/3526829_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "두산갤러리",
+   "contentId": "509267",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/25/3481925_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "경복궁",
+   "contentId": "126508",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/98/3487598_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "녹번서공원",
+   "contentId": "3453040",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/96/3452496_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "황금내근린공원",
+   "contentId": "2755447",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/51/3509751_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "몽촌토성",
+   "contentId": "127525",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/88/4129588_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "경춘선숲길",
+   "contentId": "2704696",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/56/4126256_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "허준박물관",
+   "contentId": "130552",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/57/3579657_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "헬로우뮤지움",
+   "contentId": "2488585",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/16/3467516_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "명동",
+   "contentId": "264311",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/96/3548996_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "포스코미술관",
+   "contentId": "130226",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/11/4167811_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "여의도공원",
+   "contentId": "127955",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/19/3558719_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "샛집남원추어탕",
+   "contentId": "403381",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/96/3474796_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "청량종합도매시장",
+   "contentId": "2759661",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/59/3526859_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "운산",
+   "contentId": "836855",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/86/3586486_image2_1.jpeg",
+   "license": "제3유형"
+  },
+  {
+   "name": "태릉강릉",
+   "contentId": "3457334",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/28/3457328_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "식물학 아이파크몰점",
+   "contentId": "3443017",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/40/3443040_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "오늘식탁",
+   "contentId": "3444476",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/53/3444453_image2_1.JPG",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울 경교장",
+   "contentId": "945824",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/70/3081470_image2_1.jpeg",
+   "license": "제3유형"
+  },
+  {
+   "name": "덕수궁 대한문",
+   "contentId": "1605981",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/91/3384991_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "송가네감자탕",
+   "contentId": "2778422",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/63/3576263_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "관악신사시장",
+   "contentId": "2753923",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/17/3521417_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "밀알미술관",
+   "contentId": "130627",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/83/3589983_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "강남진해장",
+   "contentId": "2871478",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/61/2871461_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "도산안창호기념관",
+   "contentId": "130926",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/38/3507938_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "잇쇼우",
+   "contentId": "3080912",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/08/3080908_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울식물원",
+   "contentId": "2589349",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/23/4078223_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "마장 축산물시장",
+   "contentId": "1253230",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/38/3463038_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울시립미술관 서소문본관",
+   "contentId": "130071",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/90/3510490_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "조계사(서울)",
+   "contentId": "128144",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/68/4151768_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "커피리브레",
+   "contentId": "1906968",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/10/1906610_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "청계천",
+   "contentId": "129507",
+   "url": "https://tong.visitkorea.or.kr/cms/resource_photo/34/3538134_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "백악미술관",
+   "contentId": "130629",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/95/3590795_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "만석장",
+   "contentId": "2563220",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/63/2563263_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "오설록 티하우스 북촌점",
+   "contentId": "3446417",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/84/3446384_image2_1.JPG",
+   "license": "제1유형"
+  },
+  {
+   "name": "목우촌숯불갈비",
+   "contentId": "2653135",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/88/2654788_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "마천시장",
+   "contentId": "2759129",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/21/3567921_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "신영시장(서울)",
+   "contentId": "2611323",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/45/3568145_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "포포브레드",
+   "contentId": "3453656",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/57/3453557_image2_1.JPG",
+   "license": "제1유형"
+  },
+  {
+   "name": "시추안하우스 본점",
+   "contentId": "2378061",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/39/3574239_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "워킹온더클라우드",
+   "contentId": "135153",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/31/4129831_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "덕수궁 돌담길",
+   "contentId": "129186",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/54/4126554_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "독립관",
+   "contentId": "1828571",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/28/2413928_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "롯데월드타워 서울스카이",
+   "contentId": "2492348",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/66/3092766_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "안중근의사기념관",
+   "contentId": "129794",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/43/4062343_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "국립고궁박물관",
+   "contentId": "129811",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/35/4054035_image2_1.png",
+   "license": "제1유형"
+  },
+  {
+   "name": "늘봄해물찜&손칼국수 답십리본점",
+   "contentId": "2842714",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/09/2842709_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "백범광장(백범 김구선생 동상)",
+   "contentId": "129418",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/70/3586270_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울홍성원",
+   "contentId": "2861171",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/06/2861006_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "플로팅아일랜드",
+   "contentId": "2745583",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/50/3386650_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "허준근린공원",
+   "contentId": "126824",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/22/3400722_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "양재천 근린공원",
+   "contentId": "827585",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/88/3540688_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "황학정",
+   "contentId": "1604450",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/31/3350631_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "일품당프리미엄",
+   "contentId": "2544584",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/57/2544557_image2_1.bmp",
+   "license": "제3유형"
+  },
+  {
+   "name": "포방터시장",
+   "contentId": "2751441",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/23/4101123_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "살곶이체육공원",
+   "contentId": "753994",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/42/3564942_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "연의근린공원",
+   "contentId": "2611679",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/09/3488509_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "쌈지길",
+   "contentId": "128553",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/72/3348672_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "갈산공원",
+   "contentId": "1116925",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/90/3467490_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울고속버스터미널 꽃도매상가",
+   "contentId": "132230",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/24/3527824_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "가쯔야",
+   "contentId": "2652903",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/21/2654721_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "신도림테크노근린공원",
+   "contentId": "3447960",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/31/3455931_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "목사랑시장",
+   "contentId": "2611287",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/19/4065919_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "관악산자연공원",
+   "contentId": "3081140",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/38/3081138_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "홍제천인공폭포",
+   "contentId": "3452906",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/45/3452745_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "와룡공원",
+   "contentId": "1019041",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/81/4152281_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울시립 북서울미술관",
+   "contentId": "1866427",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/37/4109337_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "대상해",
+   "contentId": "134030",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/88/4057988_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "화해당 여의도점",
+   "contentId": "2855255",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/48/2855248_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "올림픽공원",
+   "contentId": "126532",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/33/4129633_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "마포양지설렁탕",
+   "contentId": "2841742",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/24/4129524_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울역사박물관",
+   "contentId": "130361",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/58/4184958_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "모래내시장 먹자골목",
+   "contentId": "2773278",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/53/3506253_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울 평화시장",
+   "contentId": "132182",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/19/3077619_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "한국천주교순교자박물관",
+   "contentId": "130181",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/07/4089107_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "국립공원 산악박물관",
+   "contentId": "130182",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/46/3512846_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울대학교 치의학박물관",
+   "contentId": "130934",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/10/3496610_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울공예박물관",
+   "contentId": "2738571",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/01/4159201_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "석촌호수",
+   "contentId": "754052",
+   "url": "https://tong.visitkorea.or.kr/cms/resource_photo/10/2907610_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "새만포면옥",
+   "contentId": "2608924",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/64/2608964_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "이화여자대학교 박물관",
+   "contentId": "129815",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/61/3509961_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "코엑스",
+   "contentId": "229901",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/43/3590343_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서서울호수공원",
+   "contentId": "1265735",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/87/4002487_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울숲 곤충식물원",
+   "contentId": "3442142",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/17/3442117_image2_1.JPG",
+   "license": "제1유형"
+  },
+  {
+   "name": "무교동 북어국집",
+   "contentId": "403044",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/72/3083872_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "청계천박물관",
+   "contentId": "130658",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/11/3503011_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "현대원서공원",
+   "contentId": "1605927",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/09/3540909_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "타임스퀘어",
+   "contentId": "806322",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/55/3361455_image2_1.png",
+   "license": "제3유형"
+  },
+  {
+   "name": "양천구 역사홍보관",
+   "contentId": "2612093",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/86/3384686_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "별마당도서관",
+   "contentId": "2507822",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/3584529_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "난지한강공원",
+   "contentId": "127859",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/63/3571763_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "관악산 선우공원",
+   "contentId": "756580",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/39/4271339_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울 태릉(문정왕후)과 강릉(명종·인순왕후) [유네스코 세계유산]",
+   "contentId": "126526",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/42/4120242_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울상상나라",
+   "contentId": "1897833",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/64/3539964_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울 살곶이 다리",
+   "contentId": "753989",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/19/4123119_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "충신시장",
+   "contentId": "2759976",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/66/3571866_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "커먼그라운드",
+   "contentId": "2027870",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/24/3516224_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "역삼개나리공원",
+   "contentId": "2752545",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/86/3463086_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "경리단길",
+   "contentId": "2930839",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/85/3568185_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "이촌한강공원",
+   "contentId": "970636",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/62/4123162_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "양화진외국인선교사묘원(외인묘지)",
+   "contentId": "126938",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/36/3384436_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "신도림전주관",
+   "contentId": "2836621",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/33/4129433_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "잠실한강공원",
+   "contentId": "970460",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/10/3500910_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울대학교 박물관",
+   "contentId": "129839",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/84/4185384_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "종로구립 박노수미술관",
+   "contentId": "2739454",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/09/3350709_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "헌인릉 생태경관보전지역(오리나무림)",
+   "contentId": "827642",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/20/3499820_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "광화문광장",
+   "contentId": "775394",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/02/4080502_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "크라운해태 키즈뮤지엄",
+   "contentId": "2451912",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/30/3399730_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "백년토종삼계탕",
+   "contentId": "2642905",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/2655229_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "가나아트센터",
+   "contentId": "129854",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/11/3506711_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "디뮤지엄",
+   "contentId": "2704340",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/06/3556906_image2_1.jpeg",
+   "license": "제3유형"
+  },
+  {
+   "name": "롯데뮤지엄",
+   "contentId": "2773288",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/07/4126307_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "경희궁공원",
+   "contentId": "1604824",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/98/3531398_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "경의선숲길",
+   "contentId": "2553819",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/4067529_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "남산 한국숲정원",
+   "contentId": "1603482",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/19/4062319_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "연서시장",
+   "contentId": "2745622",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/36/4095936_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "창덕궁과 후원 [유네스코 세계유산]",
+   "contentId": "127642",
+   "url": "https://tong.visitkorea.or.kr/cms/resource_photo/09/3511909_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "율현공원",
+   "contentId": "2754732",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/83/3515783_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "더스키앤커피",
+   "contentId": "2653114",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/67/2661567_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "갤러리미",
+   "contentId": "129922",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/58/683658_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "겸재정선미술관",
+   "contentId": "774675",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/99/4078199_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "동대문종합시장",
+   "contentId": "132200",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/55/3571855_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "노들나루공원",
+   "contentId": "2763685",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/69/4271069_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "현대시장",
+   "contentId": "2759669",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/47/3526847_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울로 7017",
+   "contentId": "2495561",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/89/4123189_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "뮤지엄 김치간",
+   "contentId": "2469939",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/76/3499176_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "국토발전전시관",
+   "contentId": "2764516",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/50/3081450_image2_1.jpeg",
+   "license": "제3유형"
+  },
+  {
+   "name": "푸투라서울",
+   "contentId": "3379703",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/53/4135453_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "안양천제방벚꽃길",
+   "contentId": "2774291",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/44/3540444_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "아라리오 갤러리 서울",
+   "contentId": "130842",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/21/3465421_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "두타몰",
+   "contentId": "273756",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/48/3525648_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "디큐브시티 해바라기 공원",
+   "contentId": "3448217",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/42/3452942_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울로PH",
+   "contentId": "3458089",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/06/3455306_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "금천 체육공원",
+   "contentId": "2756126",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/36/3467636_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "한전갤러리",
+   "contentId": "130301",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/19/4167819_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "남산케이블카",
+   "contentId": "128776",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/50/3590450_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "유관순동상",
+   "contentId": "1828605",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/63/3568363_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "아현동 전골목",
+   "contentId": "749280",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/98/3465898_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "무등산",
+   "contentId": "134201",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/89/1838489_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "세디치",
+   "contentId": "2899661",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/57/2899657_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "영등포구 카페진정성",
+   "contentId": "3458259",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/09/3456009_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "카페솔라",
+   "contentId": "3448960",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/02/3448802_image2_1.JPG",
+   "license": "제1유형"
+  },
+  {
+   "name": "락희옥 마포본점",
+   "contentId": "2900435",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/31/2900431_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "사가정공원",
+   "contentId": "1117141",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/80/3412280_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울 본크레페",
+   "contentId": "3461606",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/94/3461594_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "송파책박물관",
+   "contentId": "2758152",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/16/3499716_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "아이파크몰 용산점",
+   "contentId": "688998",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/99/936299_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울어린이대공원",
+   "contentId": "126490",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/12/4143612_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "카나디안 랍스터",
+   "contentId": "134733",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/33/3568533_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "아리수나라",
+   "contentId": "2452842",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/23/3540023_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "숙명여자대학교 박물관",
+   "contentId": "129856",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/89/3515289_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "비하인드(B-hind)",
+   "contentId": "134702",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/25/3474725_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "풍납도깨비시장",
+   "contentId": "2758811",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/24/3568024_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "탑골공원",
+   "contentId": "129534",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/43/4056543_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "도산공원",
+   "contentId": "126486",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/94/3510994_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "사육신공원",
+   "contentId": "126523",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/01/3530101_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "남대문 메사 (MESA)",
+   "contentId": "132557",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/96/4152496_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "아라리오뮤지엄 인 스페이스",
+   "contentId": "1941440",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/31/3488531_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "금성관나주곰탕",
+   "contentId": "2653000",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/48/2661548_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "창경궁 대온실",
+   "contentId": "1605036",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/64/3481964_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "아현시장",
+   "contentId": "2751432",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/92/4126292_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "채홍",
+   "contentId": "3444919",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/70/3444670_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "카카오프렌즈 홍대 플래그십 스토어",
+   "contentId": "2578284",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/08/3092408_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "진남회집",
+   "contentId": "2385440",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/2385429_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "국제갤러리",
+   "contentId": "129918",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/32/3384832_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "이도림 블로트커피",
+   "contentId": "3396961",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/47/3396747_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "손기정기념관",
+   "contentId": "1799798",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/54/3504754_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "구로거리공원",
+   "contentId": "3447964",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/36/3455136_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "원조1호 장충동할머니집",
+   "contentId": "398379",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/93/1992193_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "전곡시장",
+   "contentId": "2756105",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/62/3526862_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "양화진홀 전시관",
+   "contentId": "1413224",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/21/3565321_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "한국공예관",
+   "contentId": "969942",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/33/3481933_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "교보문고",
+   "contentId": "130285",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/26/2721826_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "북서울꿈의숲",
+   "contentId": "822384",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/44/3540144_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "남강이승훈선생동상",
+   "contentId": "1827191",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/18/4126118_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "근현대사기념관",
+   "contentId": "2535347",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/35/3400835_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "용양봉저정공원",
+   "contentId": "2714856",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/32/3493732_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "K현대미술관",
+   "contentId": "2773265",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/77/2778977_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "신응암시장",
+   "contentId": "2745621",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/55/4066355_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "한미옥",
+   "contentId": "2870750",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/59/3585959_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "컴투레스트",
+   "contentId": "2781480",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/40/2795240_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "국립현대미술관 서울",
+   "contentId": "1934593",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/20/4152820_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "쟝블랑제리",
+   "contentId": "2834443",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/40/2834440_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울도시건축전시관",
+   "contentId": "2638478",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/89/4152989_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "고카페 용산아이파크몰점",
+   "contentId": "3446770",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/60/3446560_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "방이시장",
+   "contentId": "2704559",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/70/3474770_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "청계8경 버들습지",
+   "contentId": "827494",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/08/3050108_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "오근내7닭갈비",
+   "contentId": "2900785",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/84/2900784_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "장독대김치찜김치찌개_용산점",
+   "contentId": "3446973",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/32/3446832_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "중앙식당",
+   "contentId": "2383961",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/59/2383959_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "석파정",
+   "contentId": "3449598",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/32/3449432_image2_1.JPG",
+   "license": "제1유형"
+  },
+  {
+   "name": "강강술래 홍대점",
+   "contentId": "2839677",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/76/2839676_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "고궁의 아침",
+   "contentId": "1985692",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/12/4002712_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "문화비축기지",
+   "contentId": "2553929",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/67/3340967_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "세종호텔 세종갤러리",
+   "contentId": "129912",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/64/3384964_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "화랑대 철도공원",
+   "contentId": "2654601",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/16/3573216_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "노룬산골목시장",
+   "contentId": "2751406",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/56/2779656_image2_1.png",
+   "license": "제3유형"
+  },
+  {
+   "name": "새남터기념성당",
+   "contentId": "126529",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/55/4123155_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "눈스퀘어",
+   "contentId": "807619",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/81/3481981_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "세빛섬",
+   "contentId": "970052",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/10/3515810_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "대현문화공원",
+   "contentId": "3456362",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/80/3456380_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "관악도시농업공원",
+   "contentId": "3428259",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/77/3428277_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "부빔",
+   "contentId": "3388482",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/32/3388432_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "한성백제박물관",
+   "contentId": "1916296",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/55/3502855_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "반포한강공원",
+   "contentId": "970138",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/07/4061307_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "존비코올터장군상",
+   "contentId": "1836254",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/79/3569079_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "르프리크",
+   "contentId": "2778821",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/40/3576240_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "오롯이",
+   "contentId": "3449734",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/75/3449675_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "잠원한강공원",
+   "contentId": "970342",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/3515029_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "낙산냉면",
+   "contentId": "2847196",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/90/2847190_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "비마이피스",
+   "contentId": "3457554",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/59/3453759_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울 중부시장",
+   "contentId": "132217",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/46/1984446_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "춘원당한의약박물관",
+   "contentId": "774640",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/25/4153325_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "일송칼국수",
+   "contentId": "2653386",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/55/2655055_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "화담",
+   "contentId": "2855203",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/55/4126455_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "훈련원공원",
+   "contentId": "1605966",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/76/4152776_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "어나더사이드",
+   "contentId": "3588065",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/40/3588040_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "망원유수지체육공원",
+   "contentId": "3062089",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/3062029_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "3.1독립선언기념탑",
+   "contentId": "1825057",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/99/3505799_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "불암산",
+   "contentId": "126482",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/61/3589961_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "광화문",
+   "contentId": "126512",
+   "url": "https://tong.visitkorea.or.kr/cms/resource_photo/85/4120485_image2_1.JPG",
+   "license": "제1유형"
+  },
+  {
+   "name": "신곡종합시장",
+   "contentId": "2760228",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/57/3568157_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "황학동 벼룩시장",
+   "contentId": "273746",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/58/3514358_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "대학로",
+   "contentId": "126534",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/22/3384822_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "카페 아래로",
+   "contentId": "3444152",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/30/3444230_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "방신전통시장",
+   "contentId": "2759655",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/87/3566887_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "영화사(서울)",
+   "contentId": "337546",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/06/3506706_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울 의릉(경종·선의왕후) [유네스코 세계유산]",
+   "contentId": "250396",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/01/3530501_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "금천예술공장",
+   "contentId": "2553946",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/77/3400277_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "떡박물관",
+   "contentId": "130365",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/39/3540839_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "아모레퍼시픽미술관",
+   "contentId": "2773303",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/57/2780457_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "키자니아 서울",
+   "contentId": "992130",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/27/3529027_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "푸른수목원",
+   "contentId": "2675098",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/46/3545146_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "영등포공원",
+   "contentId": "1603237",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/59/3497559_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "평양면옥",
+   "contentId": "133860",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/86/3083086_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울생활사박물관",
+   "contentId": "2638474",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/84/3540384_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "터치더스카이",
+   "contentId": "1567401",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/16/4129816_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "망원월드컵시장",
+   "contentId": "2907085",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/67/2906867_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "아이파크몰 고척점",
+   "contentId": "3428365",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/51/3432251_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "꿈콩카페",
+   "contentId": "3442723",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/47/3443247_image2_1.JPG",
+   "license": "제1유형"
+  },
+  {
+   "name": "대한민국역사박물관",
+   "contentId": "1849416",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/85/4184985_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "SJ쿤스트할레",
+   "contentId": "1062450",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/59/4066759_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "신창시장",
+   "contentId": "2751420",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/75/4126275_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "맷카페",
+   "contentId": "2847035",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/27/2847027_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "비단길 현대시장",
+   "contentId": "2756098",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/16/3526816_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "한강파라다이스",
+   "contentId": "135385",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/28/4129828_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "오엔",
+   "contentId": "1541078",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/30/3564030_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "광화문미진",
+   "contentId": "134752",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/45/3083645_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "문화역 서울 284",
+   "contentId": "250364",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/58/4126558_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "숭실대학교 한국기독교박물관",
+   "contentId": "130067",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/77/3526877_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "라운드앤드",
+   "contentId": "3354907",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/64/3427964_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "매헌시민의 숲",
+   "contentId": "1131275",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/02/3571602_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "종이나라박물관",
+   "contentId": "130464",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/67/3556967_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "남산공원(서울)",
+   "contentId": "126485",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/56/3539656_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "모던눌랑 센트럴시티점",
+   "contentId": "2049609",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/81/3570681_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "차이나플레인 서울숲점",
+   "contentId": "2893900",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/85/2893885_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "응암동 감자국 거리",
+   "contentId": "713110",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/38/3465038_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "진평925",
+   "contentId": "2871291",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/82/2871282_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "모뜨",
+   "contentId": "1877251",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/64/4003764_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "언더스탠드에비뉴",
+   "contentId": "2436503",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/00/3502700_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "테이스티버거",
+   "contentId": "2946704",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/64/2947464_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "한양도성유적전시관",
+   "contentId": "3045072",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/59/4062359_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "이대거리",
+   "contentId": "2667611",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/3467629_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "엔터식스 왕십리역점",
+   "contentId": "679686",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/13/3512313_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울고속버스터미널 의류도매상가",
+   "contentId": "132184",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/41/3527841_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "국립경찰박물관",
+   "contentId": "2782735",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/68/3505668_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "반공순국용사 위령탑",
+   "contentId": "1828631",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/77/3568277_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "배꼽집",
+   "contentId": "2914789",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/82/2914782_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울시립대학교 박물관",
+   "contentId": "129828",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/17/3540417_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "용궁횟집",
+   "contentId": "2384192",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/86/3570886_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "앙떼띠 카페",
+   "contentId": "3454540",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/26/3454626_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "현래장",
+   "contentId": "2915002",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/89/2914989_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "샤브옥",
+   "contentId": "3458178",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/54/3455454_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "고척근린시장",
+   "contentId": "2743854",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/74/3463574_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "한암동 정동점",
+   "contentId": "2914031",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/19/2914019_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "남산골한옥마을",
+   "contentId": "126747",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/46/4126546_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "이봉창 의사 동상",
+   "contentId": "1835181",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/97/3502997_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울 선릉과 정릉 [유네스코 세계유산]",
+   "contentId": "126525",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/84/4116384_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "전주회관",
+   "contentId": "820648",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/08/3474908_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "남산인권숲",
+   "contentId": "3447859",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/70/3455270_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "관악산 낙성대공원",
+   "contentId": "126513",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/63/3503463_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "남대문 중앙상가",
+   "contentId": "986038",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/87/1009887_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "사당시장",
+   "contentId": "2759106",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/55/4271055_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "창경궁 홍화문",
+   "contentId": "1605009",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/96/3384896_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "꽃밥에피다",
+   "contentId": "2708791",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/05/2705105_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "부암동",
+   "contentId": "1367251",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/19/3109519_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울 중앙시장",
+   "contentId": "2589070",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/44/3414144_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "고하송진우선생동상",
+   "contentId": "1827189",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/97/3466797_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "자매공원",
+   "contentId": "331506",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/07/3526907_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울역 옥상정원(The Roof)",
+   "contentId": "3399181",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/37/3399137_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "상명대학교 박물관",
+   "contentId": "130932",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/01/3499301_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "아차산",
+   "contentId": "129552",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/37/3499237_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "올림픽공원 들꽃마루",
+   "contentId": "2758192",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/53/3516653_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "스태픽스",
+   "contentId": "2783352",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/84/2790084_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울 영휘원(순헌황귀비)과 숭인원(이진)",
+   "contentId": "126527",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/46/3055946_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "매헌윤봉길의사기념관",
+   "contentId": "753972",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/39/3521639_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "한라산 청담점",
+   "contentId": "2903470",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/60/2903460_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "길상사(서울)",
+   "contentId": "128866",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/72/3376572_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울풍물시장",
+   "contentId": "1754832",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/44/4137744_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "디마떼오",
+   "contentId": "686363",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/56/1183856_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "사직공원(서울)",
+   "contentId": "127942",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/83/3400583_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "아트사이드 갤러리",
+   "contentId": "130617",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/55/4007855_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "대도식당 마포대로점",
+   "contentId": "2842837",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/28/2842828_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "팝콘D스퀘어",
+   "contentId": "3081190",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/89/3081189_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "금호미술관",
+   "contentId": "130302",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/12/3493912_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "청량리수산시장",
+   "contentId": "2759634",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/40/3526840_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "경인미술관",
+   "contentId": "130278",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/34/3499034_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "성수동 수제화거리",
+   "contentId": "2650231",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/88/4095788_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "인왕산 대충유원지",
+   "contentId": "2848032",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/18/2848018_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "성수동 카페거리",
+   "contentId": "2930901",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/06/4095806_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "창경궁",
+   "contentId": "126511",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/94/3536794_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울 운현궁",
+   "contentId": "127454",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/06/3577706_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "경희궁 흥화문",
+   "contentId": "1604784",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/55/3384855_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "여의도한강공원",
+   "contentId": "1059479",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/89/3544389_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "신원시장",
+   "contentId": "2753920",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/20/3520820_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "설가온",
+   "contentId": "1321191",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/09/3592509_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "온수공원",
+   "contentId": "814255",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/95/3467295_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "춘보만두",
+   "contentId": "2842540",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/33/2842533_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "혜화도담",
+   "contentId": "2931776",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/33/4002833_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "장안근린공원",
+   "contentId": "2763675",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/94/3505494_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "창덕궁 인정문",
+   "contentId": "1604953",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/78/3384878_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "원당마을한옥도서관",
+   "contentId": "3334487",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/76/3334476_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "롯데월드타워&롯데월드몰",
+   "contentId": "2003909",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/04/4126304_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "삼청동거리",
+   "contentId": "250147",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/82/3498982_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "정동전망대",
+   "contentId": "2015800",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/69/3584469_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "안녕인사동",
+   "contentId": "2666751",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/36/2666736_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울 헌릉(태종·원경왕후)과 인릉(순조·순원황후) [유네스코 세계유산]",
+   "contentId": "126530",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/76/3530376_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "차이몬스터",
+   "contentId": "3450272",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/68/3449868_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "도봉산",
+   "contentId": "126481",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/47/3511647_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "공덕동 족발골목",
+   "contentId": "749192",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/23/3384423_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울 약령시장",
+   "contentId": "132220",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/25/3526825_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울퓨처랩",
+   "contentId": "3036898",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/95/4096795_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "남산예장공원",
+   "contentId": "3067314",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/98/3067298_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "뮤지엄한미 삼청",
+   "contentId": "3338707",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/11/3338711_image2_1.png",
+   "license": "제3유형"
+  },
+  {
+   "name": "세운상가",
+   "contentId": "2553876",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/60/3569460_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "박을복자수박물관",
+   "contentId": "130929",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/14/3589314_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "경창시장",
+   "contentId": "2611310",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/99/4066499_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "동대문종합시장 액세서리상가",
+   "contentId": "1013559",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/11/3571811_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "불국사(서울)",
+   "contentId": "1603100",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/82/3508082_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "솔밭근린공원",
+   "contentId": "3354733",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/3354729_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "대모산도시자연공원",
+   "contentId": "1602451",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/45/3589845_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "한양대학교 박물관",
+   "contentId": "130958",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/3537629_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "자하미술관",
+   "contentId": "1202753",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/60/3496560_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "호림박물관 신림본관",
+   "contentId": "129799",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/80/3540180_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "탄허기념불교박물관",
+   "contentId": "2553398",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/55/3511055_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서소문성지역사박물관",
+   "contentId": "2765202",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/83/4153083_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "스탈릿성수",
+   "contentId": "2850614",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/31/4123131_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "고투몰(강남터미널 지하쇼핑몰)",
+   "contentId": "132492",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/15/3503415_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "일원에코파크",
+   "contentId": "2773291",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/66/3507966_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울 구 러시아공사관",
+   "contentId": "250362",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/15/4095915_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "차돌박힌쭈꾸미 종로",
+   "contentId": "2642720",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/62/2655062_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울함공원",
+   "contentId": "2661506",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/89/4126289_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "오뜨로",
+   "contentId": "2894823",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/05/2894805_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "명동서서갈비",
+   "contentId": "2653134",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/84/2654784_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "우리집떡볶이",
+   "contentId": "697400",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/27/3474927_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "갤러리아백화점 명품관",
+   "contentId": "273772",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/94/4177394_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울대학교 미술관",
+   "contentId": "130881",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/85/3540185_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "광장시장",
+   "contentId": "132183",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/46/4135946_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "암사동 선사유적박물관",
+   "contentId": "130178",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/71/3514471_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "9로평상",
+   "contentId": "3457039",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/61/3454861_image2_1.JPG",
+   "license": "제1유형"
+  },
+  {
+   "name": "일자산 허브천문공원",
+   "contentId": "2773317",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/77/4123077_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "아이오쓰리 에이스하이엔드점",
+   "contentId": "2899296",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/94/2899294_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "세계골프역사박물관",
+   "contentId": "1911506",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/75/3503275_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "갤러리 현대",
+   "contentId": "129917",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/36/4101036_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울 효창공원",
+   "contentId": "127643",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/84/4143584_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "영등포전통시장",
+   "contentId": "2764364",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/03/4129803_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울우리소리박물관",
+   "contentId": "2678273",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/40/3499440_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "IFC몰",
+   "contentId": "1988288",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/95/3498895_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "낙원동 아구찜 거리",
+   "contentId": "699222",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/02/2526402_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "알라프리마",
+   "contentId": "2870803",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/85/2870785_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "봉은사(서울)",
+   "contentId": "126504",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/70/3422470_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "영풍문고 종각종로본점",
+   "contentId": "1304864",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/14/3571814_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "가락농수산물종합도매시장",
+   "contentId": "132215",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/37/3568037_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "친니",
+   "contentId": "1386291",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/11/3578411_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "망원한강공원",
+   "contentId": "1059638",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/92/4123092_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "밀리오레 동대문점",
+   "contentId": "273758",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/49/3065149_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "상상톡톡 미술관",
+   "contentId": "1106194",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/70/3366370_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "943 킹스크로스CAFE",
+   "contentId": "2907095",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/50/4070050_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "커넥트투",
+   "contentId": "3458576",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/76/3458476_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "전통주갤러리",
+   "contentId": "2390748",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/22/3400422_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "고촌이종근기념관",
+   "contentId": "2453179",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/45/3462945_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "길동생태공원",
+   "contentId": "127375",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/63/4123063_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "개봉중앙시장",
+   "contentId": "2758193",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/61/3558661_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "용산공원 부분개방부지",
+   "contentId": "3458416",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/53/3458353_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "잭아저씨족발보쌈 종로본점",
+   "contentId": "4060537",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/11/4060511_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "이봉",
+   "contentId": "2869692",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/83/2869683_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "마리오아울렛",
+   "contentId": "132593",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/71/3538871_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "목동깨비시장",
+   "contentId": "2611280",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/84/4068784_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "가리봉시장",
+   "contentId": "2758198",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/06/3589406_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울 풍납동 토성",
+   "contentId": "126520",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/37/4123137_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "경기여고 경운박물관(서울)",
+   "contentId": "2552251",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/99/3393799_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "갤러리 시몬",
+   "contentId": "130190",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/56/3497656_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "한국잡지박물관",
+   "contentId": "129798",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/47/3498847_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "새벽집양곱창",
+   "contentId": "2653711",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/07/2655207_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "메세나폴리스 몰",
+   "contentId": "2011782",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/68/2012068_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "남산도서관 구내식당",
+   "contentId": "3444607",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/49/3444449_image2_1.png",
+   "license": "제1유형"
+  },
+  {
+   "name": "우가육회불고기",
+   "contentId": "2642927",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/15/2655215_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "롯데월드 쇼핑몰",
+   "contentId": "132248",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/1920629_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "광나루한강공원",
+   "contentId": "250252",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/11/3393811_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "한국의집",
+   "contentId": "129749",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/70/3332270_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "동대문역사문화공원",
+   "contentId": "1906334",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/37/3566337_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "더현대 서울",
+   "contentId": "2708109",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/71/4097071_image2_1.png",
+   "license": "제3유형"
+  },
+  {
+   "name": "백범김구기념관",
+   "contentId": "130473",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/98/3521598_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "해밀톤 쇼핑센터",
+   "contentId": "132580",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/30/3467130_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울색공원",
+   "contentId": "1369066",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/77/3544377_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "갤러리 구루지",
+   "contentId": "2591878",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/14/3392914_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "용마산",
+   "contentId": "814123",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/78/4095978_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "연세로",
+   "contentId": "264375",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/73/3466373_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "기차가 있는 풍경",
+   "contentId": "3457913",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/81/3580681_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "관악산 무장애숲길",
+   "contentId": "2406545",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/09/3502109_image2_1.jpeg",
+   "license": "제3유형"
+  },
+  {
+   "name": "고척근린공원",
+   "contentId": "2591797",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/27/3400227_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "갤러리 라메르",
+   "contentId": "130577",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/07/2022407_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "동덕여자대학교 박물관",
+   "contentId": "1628531",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/50/3533050_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "국립항공박물관",
+   "contentId": "2706762",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/14/3569014_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "용산역사박물관",
+   "contentId": "3075429",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/27/3075427_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "서대문형무소역사관",
+   "contentId": "130152",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/3520329_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "성대시장",
+   "contentId": "2759678",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/03/3526803_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울대학교 규장각",
+   "contentId": "130170",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/26/762426_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "종묘 [유네스코 세계유산]",
+   "contentId": "126510",
+   "url": "https://tong.visitkorea.or.kr/cms/resource_photo/57/4063057_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "강가(무교점)",
+   "contentId": "692855",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/80/819280_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "마포농수산물시장",
+   "contentId": "2773407",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/95/3509895_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "신문박물관",
+   "contentId": "130418",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/15/3556615_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "장안문",
+   "contentId": "2642931",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/13/2655213_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "공근혜갤러리",
+   "contentId": "2739448",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/86/3095786_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "오향족발",
+   "contentId": "737570",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/03/3572303_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "국립민속박물관",
+   "contentId": "2608977",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/93/3512693_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "성수일미락",
+   "contentId": "2845075",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/68/2845068_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "신안촌",
+   "contentId": "2608933",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/26/2609026_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "청해진",
+   "contentId": "2384200",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/96/2384196_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "고려대학교 박물관",
+   "contentId": "129831",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/24/3540424_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울 광희시장",
+   "contentId": "132186",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/85/3462985_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "산울림1992",
+   "contentId": "3044074",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/53/3044053_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "국립어린이과학관",
+   "contentId": "2545920",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/12/2545812_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "옛맛서울불고기",
+   "contentId": "2642516",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/47/2661247_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "수도박물관",
+   "contentId": "2453996",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/76/3309176_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울식물원 호수공원",
+   "contentId": "2733983",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/07/3509807_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "해공신익희선생동상",
+   "contentId": "1836300",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/36/3466036_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "파르나스몰",
+   "contentId": "1985821",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/59/3463659_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "망원시장",
+   "contentId": "2499807",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/09/3509909_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "노조미일식",
+   "contentId": "2855118",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/41/4126441_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "신승관",
+   "contentId": "1325623",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/23/1290223_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "템플스테이 홍보관",
+   "contentId": "1718910",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/83/3050183_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "돈까스의집",
+   "contentId": "2843075",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/62/2843062_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "당산오돌 본점",
+   "contentId": "2854402",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/93/2854393_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "여의도 둘레길(여의도 자전거도로)",
+   "contentId": "1054888",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/87/3551287_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "커피친구",
+   "contentId": "834750",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/10/1845010_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울약령시한의약박물관",
+   "contentId": "231977",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/54/3505454_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "밀리오레 명동점",
+   "contentId": "132558",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/30/3468830_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "화랑대역사 전시관",
+   "contentId": "3456876",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/62/3456862_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "텍사스 데 브라질 센트럴시티점",
+   "contentId": "2049449",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/32/3570532_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "낙산공원",
+   "contentId": "129501",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/28/3506728_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "국립서울현충원",
+   "contentId": "126521",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/71/3531571_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "방산 종합시장",
+   "contentId": "132241",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/18/4152418_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "현대백화점 압구정본점",
+   "contentId": "132670",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/95/3490595_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "아이러브신당동떡볶이",
+   "contentId": "697349",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/74/3083874_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "일등추어탕 선릉본점",
+   "contentId": "2869810",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/76/2869776_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "아르코미술관",
+   "contentId": "130403",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/28/2993428_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "용왕산근린공원",
+   "contentId": "1116877",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/78/3347178_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "종묘광장공원",
+   "contentId": "126492",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/98/3413898_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "신성종합시장",
+   "contentId": "2774440",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/72/3467172_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "광명수산",
+   "contentId": "2653716",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/08/2655208_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "일자산근린공원",
+   "contentId": "127378",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/40/3513440_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "신세계백화점 본점",
+   "contentId": "132642",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/99/3589499_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "당산공원",
+   "contentId": "3060934",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/87/3054287_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "길음역롯데캐슬트윈골드상가",
+   "contentId": "3451976",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/65/3451865_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "노원 불빛정원",
+   "contentId": "2774274",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/98/3566898_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "인사동",
+   "contentId": "264353",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/03/3412103_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "롯데백화점 본점",
+   "contentId": "132668",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/24/2997124_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "리움미술관",
+   "contentId": "130525",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/43/4104643_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "롯데백화점 본점 에비뉴엘",
+   "contentId": "273806",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/09/3589509_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "농업박물관",
+   "contentId": "2762852",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/39/4140439_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "수락산 당고개지구 공원",
+   "contentId": "736370",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/04/3566904_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "반포 서래섬",
+   "contentId": "753983",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/23/3515023_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "들국화떡볶이",
+   "contentId": "697269",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/48/696248_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "종로 무계원",
+   "contentId": "3424542",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/35/3424735_image2_1.jpeg",
+   "license": "제1유형"
+  },
+  {
+   "name": "전기박물관",
+   "contentId": "130951",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/11/3540611_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "봉피양 마포점",
+   "contentId": "2842888",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/83/2842883_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "마실한정식 발산점",
+   "contentId": "2842434",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/33/2842433_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "서울숲",
+   "contentId": "128611",
+   "url": "https://tong.visitkorea.or.kr/cms/resource_photo/99/3580599_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "국립관세박물관",
+   "contentId": "130924",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/25/3503425_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "모연 마포본점",
+   "contentId": "2847772",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/67/2847767_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "용산전자랜드",
+   "contentId": "132229",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/37/3589437_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "양화한강공원",
+   "contentId": "1059877",
+   "url": "https://tong.visitkorea.or.kr/cms/resource_photo/46/3551346_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서룡",
+   "contentId": "2914942",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/2914929_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "문츠 바베큐",
+   "contentId": "2900146",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/25/2900125_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "선유도공원",
+   "contentId": "2661405",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/83/3512483_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "향토",
+   "contentId": "2663552",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/03/4126403_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "키다리아저씨",
+   "contentId": "1932511",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/47/3474747_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "누죤패션몰",
+   "contentId": "987071",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/65/4126565_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "이태원 앤틱 가구거리",
+   "contentId": "1019182",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/18/3520218_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "둘리뮤지엄",
+   "contentId": "2033802",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/20/3483120_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "국립항공박물관 항공도서관",
+   "contentId": "3441464",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/71/3441671_image2_1.JPG",
+   "license": "제1유형"
+  },
+  {
+   "name": "서소문역사공원",
+   "contentId": "1605977",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/82/3384982_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "신당동 떡볶이타운",
+   "contentId": "699249",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/93/3589993_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "국립대한민국임시정부기념관",
+   "contentId": "2813170",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/4095029_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "용산가족공원",
+   "contentId": "126499",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/49/3507949_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "필동면옥",
+   "contentId": "403081",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/39/3077639_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "우림시장(중랑)",
+   "contentId": "2759990",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/60/3516660_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "정릉시장",
+   "contentId": "2758180",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/35/3513235_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "통인시장",
+   "contentId": "1590323",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/39/3300739_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "하이디라오 홍대점",
+   "contentId": "2838148",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/39/2838139_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "파리공원",
+   "contentId": "1114020",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/52/3509852_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "노량진수산물도매시장",
+   "contentId": "132216",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/54/2382954_image2_1.JPG",
+   "license": "제3유형"
+  },
+  {
+   "name": "노들섬",
+   "contentId": "2638475",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/07/4078207_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울백제어린이박물관",
+   "contentId": "130274",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/43/3502843_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "목동 로데오 패션문화거리",
+   "contentId": "2612107",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/87/3467787_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "한국의집 사랑(아트샵&카페)",
+   "contentId": "132460",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/87/2514687_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "대림미술관",
+   "contentId": "130459",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/57/3571557_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "천호낙지",
+   "contentId": "2842950",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/43/2842943_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "평창동 미술관 거리",
+   "contentId": "2605926",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/76/3499776_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "서울대학교병원 의학박물관",
+   "contentId": "130275",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/75/3501275_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "사비나미술관",
+   "contentId": "130416",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/13/3527813_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "독립문영천시장",
+   "contentId": "2789102",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/79/2789779_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "중곡제일골목시장",
+   "contentId": "2751414",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/05/4126205_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "철길왕갈비살",
+   "contentId": "2778423",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/82/3576182_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "송재서재필선생상",
+   "contentId": "1829610",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/97/3465597_image2_1.jpg",
+   "license": "제3유형"
+  },
+  {
+   "name": "필즈커피 FILLZ COFFEE",
+   "contentId": "3443357",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/17/3443317_image2_1.JPG",
+   "license": "제1유형"
+  },
+  {
+   "name": "쵸이양식",
+   "contentId": "3458183",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/73/3455473_image2_1.jpg",
+   "license": "제1유형"
+  },
+  {
+   "name": "충무공 이순신 동상",
+   "contentId": "1364975",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/45/3590045_image2_1.jpg",
+   "license": "제1유형"
+  }
+ ],
+ "added": [
+  {
+   "name": "가든파이브라이프(Garden5life)",
+   "address": "서울특별시 송파구 충민로 66 (문정동)",
+   "zone": "송파구",
+   "lat": 37.4776148068,
+   "lng": 127.1249617201,
+   "kind": "볼거리",
+   "interests": [
+    "쇼핑·복합공간"
+   ],
+   "parking": "있음",
+   "contentId": "732484",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/20/3499620_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주출입구는 턱이 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구까지 턱이 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "대여가능",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "nursing": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "수유실 있음(영관 6층, 테크노관 5층, 리빙관 4층)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "strollerRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "대여가능",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "강동그린웨이 가족캠핑장",
+   "address": "서울특별시 강동구 천호대로206길 87 (둔촌동)",
+   "zone": "강동구",
+   "lat": 37.5358731233,
+   "lng": 127.1540889448,
+   "kind": "볼거리",
+   "interests": [
+    "자연·공원"
+   ],
+   "parking": "있음",
+   "contentId": "1017568",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/3548029_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음(자동미닫이문)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "골든블루마리나",
+   "address": "서울특별시 서초구 올림픽대로 2085-14",
+   "zone": "서초구",
+   "lat": 37.5124510549,
+   "lng": 126.9959796161,
+   "kind": "볼거리",
+   "interests": [
+    "한강·야경"
+   ],
+   "parking": "있음",
+   "contentId": "2647687",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/57/4063457_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주출입구는 턱이 없어 휠체어 접근 가능함(수동문)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구까지 경사로가 설치되어 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "수유실 있음(가빛섬 1층)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "국가무형유산전수교육관",
+   "address": "서울특별시 강남구 봉은사로 406",
+   "zone": "강남구",
+   "lat": 37.5101466602,
+   "lng": 127.0446277181,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "130198",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/60/3548960_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주출입구는 턱이 없어 휠체어 접근 가능함(수동문)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구까지 턱이 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "대여가능(1대)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "국립중앙도서관",
+   "address": "서울특별시 서초구 반포대로 201",
+   "zone": "서초구",
+   "lat": 37.4979251706,
+   "lng": 127.0028210295,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "130303",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/72/3491272_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 전용 엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 전용 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주출입구는 단차가 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구까지 단차가 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "국제선센터",
+   "address": "서울특별시 양천구 목동동로 167",
+   "zone": "양천구",
+   "lat": 37.5207200002,
+   "lng": 126.8700694386,
+   "kind": "볼거리",
+   "interests": [
+    "궁궐·역사"
+   ],
+   "parking": "있음",
+   "contentId": "1710166",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/64/1984664_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음(점자블록,점자조작반,점자번호판)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 전용 화장실 있음(1층)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주출입구는 단차가 없어 휠체어 접근 가능함(자동문)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구까지 단차가 없어 휠체어 접근이 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "국회의사당",
+   "address": "서울특별시 영등포구 의사당대로 1 (여의도동)",
+   "zone": "영등포구",
+   "lat": 37.5293706796,
+   "lng": 126.9166173251,
+   "kind": "볼거리",
+   "interests": [
+    "궁궐·역사"
+   ],
+   "parking": "있음",
+   "contentId": "126827",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/82/3573082_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "대여가능",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "nursing": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "수유실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "strollerRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "대여가능",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "굽네 플레이타운",
+   "address": "서울특별시 마포구 잔다리로2길 23 (서교동)",
+   "zone": "마포구",
+   "lat": 37.55170823394939,
+   "lng": 126.9211979385375,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "contentId": "3390048",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/61/3390061_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "김대중도서관",
+   "address": "서울특별시 마포구 신촌로4길 5-26",
+   "zone": "마포구",
+   "lat": 37.5569388771,
+   "lng": 126.9295598278,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "contentId": "699241",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/53/3393053_image2_1.JPG",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 전용 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "김수영문학관",
+   "address": "서울특별시 도봉구 해등로32길 80 (방학동)",
+   "zone": "도봉구",
+   "lat": 37.6599237202,
+   "lng": 127.0238015586,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "contentId": "3057862",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/3057829_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "남대문 갈치조림골목",
+   "address": "서울특별시 중구 남대문시장길 16-17 (남창동)",
+   "zone": "중구",
+   "lat": 37.5596755536,
+   "lng": 126.9769252449,
+   "kind": "식당",
+   "interests": [
+    "맛집·식사"
+   ],
+   "contentId": "748018",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/35/3082835_image2_1.png",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주출입구는 턱이 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구까지 턱이 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "내를건너서숲으로도서관",
+   "address": "서울특별시 은평구 증산로17길 50 (신사동)",
+   "zone": "은평구",
+   "lat": 37.5916962831,
+   "lng": 126.9080481641,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "3451241",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/73/3450473_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "노원수학문화관",
+   "address": "서울특별시 노원구 한글비석로19길 28 (중계동)",
+   "zone": "노원구",
+   "lat": 37.6578302154,
+   "lng": 127.0723502586,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "3349668",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/66/3349666_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음 (장애인용,휠체어 2대크기)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인용 화장실 있음(1,3층 일반화장실 내에)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주출입구에 휠체어가 통과 가능함(자동문)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "문턱없이 평지로 연결되어 휠체어 통과 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "휠체어 무료 대여(1대,안내데스크)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "nursing": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "수유실 있음(3층)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "동아완구",
+   "address": "서울특별시 종로구 종로52길 5 (창신동)",
+   "zone": "종로구",
+   "lat": 37.5718646434,
+   "lng": 127.0129645909,
+   "kind": "볼거리",
+   "interests": [
+    "쇼핑·복합공간"
+   ],
+   "contentId": "3357668",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/63/3357663_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "디키디키",
+   "address": "서울특별시 중구 을지로 281",
+   "zone": "중구",
+   "lat": 37.5681417478,
+   "lng": 127.0102960759,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "2561208",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/23/3542723_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인용 엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주출입구는 턱이 없어 휠체어 접근 가능함(자동문)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구까지 턱이 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "대여가능(지하2층 종합안내실)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "nursing": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "수유실 있음(지상1층 살림터)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "strollerRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "대여가능(만6개월~36개월,지하2층 종합안내실)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "디타워 광화문",
+   "address": "서울특별시 종로구 종로3길 17 (청진동)",
+   "zone": "종로구",
+   "lat": 37.570995897,
+   "lng": 126.9789145089,
+   "kind": "볼거리",
+   "interests": [
+    "쇼핑·복합공간"
+   ],
+   "parking": "있음",
+   "contentId": "2505619",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/06/3573106_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주출입구는 턱이 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구까지 턱이 없어 휠체어 접근 가능함(회전문,수동문)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "롯데월드 아이스링크",
+   "address": "서울특별시 송파구 올림픽로 240 (잠실동)",
+   "zone": "송파구",
+   "lat": 37.5123289178,
+   "lng": 127.0976165811,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "131297",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/94/3584594_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음(B1층)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주출입구는 턱이 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구까지 턱이 없어 휠체어 접근 가능함(수동문)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "대여가능(1층,유모차 대여소)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "nursing": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "수유실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "strollerRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "대여가능(1층 유모차대여소)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "롯데월드 어드벤처",
+   "address": "서울특별시 송파구 올림픽로 240",
+   "zone": "송파구",
+   "lat": 37.5112974856,
+   "lng": 127.0978836077,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "126498",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/00/3304300_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 전용 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "출입구가 여러곳 있으며 무단차진입 가능한 입구 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ],
+     "short": "입구: 턱 없는 입구 ○ (여러 입구 중)"
+    },
+    "wheelchairRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "휠체어 대여 가능함(10대,보증금 10,000원)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "유모차 유료대여 가능함(300대,만 36개월 미만,대여료 3,000원,보증금 10,000원)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "루위",
+   "address": "서울특별시 강남구 도산대로 211 (신사동)",
+   "zone": "강남구",
+   "lat": 37.5205859058,
+   "lng": 127.0296950634,
+   "kind": "식당",
+   "interests": [
+    "맛집·식사"
+   ],
+   "contentId": "2602869",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/70/2602870_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "리코",
+   "address": "서울특별시 강북구 도봉로68길 36 (미아동)",
+   "zone": "강북구",
+   "lat": 37.6313947898,
+   "lng": 127.0264453642,
+   "kind": "카페",
+   "interests": [
+    "카페·휴식"
+   ],
+   "contentId": "3458629",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/00/3458600_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "마곡광장",
+   "address": "서울특별시 강서구 마곡중앙5로 지하9 (마곡동)",
+   "zone": "강서구",
+   "lat": 37.5660114157,
+   "lng": 126.8269275085,
+   "kind": "볼거리",
+   "interests": [
+    "자연·공원"
+   ],
+   "parking": "있음",
+   "contentId": "3458417",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/81/3458381_image2_1.JPG",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "경사 및 단차 없음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "마포대교",
+   "address": "서울특별시 영등포구 여의도동",
+   "zone": "영등포구",
+   "lat": 37.5338,
+   "lng": 126.9371,
+   "kind": "볼거리",
+   "interests": [
+    "한강·야경"
+   ],
+   "parking": "있음",
+   "contentId": "753558",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/69/3525369_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 전용 화장실 있음(물빛광장분수 공용화장실 3곳 중 한곳은 남자화장실에 장애인 화장실이 있으며 한곳은 여자화장실에 장애인 화장실이 있음)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "만다린",
+   "address": "서울특별시 서초구 방배로6길 10-15 (방배동)",
+   "zone": "서초구",
+   "lat": 37.4784856688,
+   "lng": 127.0006128782,
+   "kind": "식당",
+   "interests": [
+    "맛집·식사"
+   ],
+   "contentId": "2856695",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/91/2856691_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "맥스타일 (maxtyle)",
+   "address": "서울특별시 중구 마장로 3",
+   "zone": "중구",
+   "lat": 37.5687500108,
+   "lng": 127.0105071491,
+   "kind": "볼거리",
+   "interests": [
+    "쇼핑·복합공간"
+   ],
+   "parking": "있음",
+   "contentId": "1113581",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/78/4126578_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 전용 화장실 있음(지하1,2층)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주출입구는 단차가 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구까지 단차가 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "명락사",
+   "address": "서울특별시 관악구 청룡1길 11",
+   "zone": "관악구",
+   "lat": 37.481409509,
+   "lng": 126.9470047167,
+   "kind": "볼거리",
+   "interests": [
+    "궁궐·역사"
+   ],
+   "contentId": "2761662",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/83/2790183_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "문래예술공장",
+   "address": "서울특별시 영등포구 경인로88길 5-4",
+   "zone": "영등포구",
+   "lat": 37.51322701,
+   "lng": 126.9001444947,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "2650230",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/16/3466116_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주출입구는 턱이 없어 휠체어 접근 가능함(수동문)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구까지 경사로가 설치되어 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "수유실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "배봉산숲속도서관",
+   "address": "서울특별시 동대문구 전농로16길 97 (전농동)",
+   "zone": "동대문구",
+   "lat": 37.5784431224,
+   "lng": 127.0627351371,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "contentId": "3456336",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/97/3455797_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "2층 주출입구 자동문 지나자마자 바로 보인다.",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "서울 고려대학교 본관",
+   "address": "서울특별시 성북구 안암로 145",
+   "zone": "성북구",
+   "lat": 37.5894117743,
+   "lng": 127.0322544366,
+   "kind": "볼거리",
+   "interests": [
+    "궁궐·역사"
+   ],
+   "parking": "있음",
+   "contentId": "252527",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/51/4167951_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인용 엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "주의",
+     "facts": [
+      {
+       "text": "주출입구는 계단이 있어 건물 뒷편의 보조출입구 경사로로 접근 가능함(수동문)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구까지 경사로가 설치되어 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ],
+     "short": "입구: 정문 계단, 건물 뒤 경사로 ○"
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "서울 연세대학교 스팀슨관",
+   "address": "서울특별시 서대문구 연세로 50 (신촌동)",
+   "zone": "서대문구",
+   "lat": 37.5660945924,
+   "lng": 126.9382483586,
+   "kind": "볼거리",
+   "interests": [
+    "궁궐·역사"
+   ],
+   "parking": "있음",
+   "contentId": "252532",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/00/4123100_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 위치 : 건물 내휠체어 사용자 호출버튼, 통화장치 등의 스위치 조작 가능.점자 표기 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 전용 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "서울 연세대학교 언더우드관",
+   "address": "서울특별시 서대문구 연세로 50",
+   "zone": "서대문구",
+   "lat": 37.5664,
+   "lng": 126.9389,
+   "kind": "볼거리",
+   "interests": [
+    "궁궐·역사"
+   ],
+   "parking": "있음",
+   "contentId": "252533",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/11/4123111_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 전용 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주출입구는 단차가 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구까지 경사로가 설치되어 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "서울광장",
+   "address": "서울특별시 중구 을지로 지하12 (을지로1가)",
+   "zone": "중구",
+   "lat": 37.565448355,
+   "lng": 126.9787818353,
+   "kind": "볼거리",
+   "interests": [
+    "궁궐·역사"
+   ],
+   "parking": "있음",
+   "contentId": "128968",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/13/3510513_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인용화장실 있음(시청 들어가는 길 옆 공중화장실과 서울시청에 있음)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "주의",
+     "facts": [
+      {
+       "text": "주출입구는 단차가 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구까지 단차가 없어 휠체어 접근 가능하나 잔디구간 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ],
+     "short": "입구: 턱 없음 ○, 잔디 구간 있음"
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "서울월드컵경기장",
+   "address": "서울특별시 마포구 월드컵로 240 (성산동)",
+   "zone": "마포구",
+   "lat": 37.5682884755,
+   "lng": 126.8972730391,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "131712",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/97/1805797_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 엘리베이터 있음(동문,서문,남문,북문)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주차장에서 경기장 엘리베이터 입구까지 턱이 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "서울책보고",
+   "address": "서울특별시 송파구 오금로 1 (신천동)",
+   "zone": "송파구",
+   "lat": 19.6944770849,
+   "lng": 117.9926027319,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "2606740",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/38/3498038_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "서울특별시교육청 남산도서관",
+   "address": "서울특별시 용산구 소월로 109 (후암동)",
+   "zone": "용산구",
+   "lat": 37.5524009695,
+   "lng": 126.9813500826,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "130352",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/73/3466473_image2_1.JPG",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음 (장애인용, 휠체어 1대 크기)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인용 화장실 있음(1층, 남녀혼용)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "주의",
+     "facts": [
+      {
+       "text": "주출입구에 휠체어가 통과 가능함(수동문)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "정문에는 경사로 있음/후문에는 계단만 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ],
+     "short": "입구: 정문 경사로 ○, 후문은 계단"
+    },
+    "wheelchairRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "휠체어 무료 대여(1대, 안내데스크)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "서울특별시교육청 어린이도서관",
+   "address": "서울특별시 종로구 사직로 89 (사직동)",
+   "zone": "종로구",
+   "lat": 37.5757913199,
+   "lng": 126.9687058696,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "130778",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/44/3414044_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인용 엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "서울특별시교육청 정독도서관",
+   "address": "서울특별시 종로구 북촌로5길 48",
+   "zone": "종로구",
+   "lat": 37.5797065143,
+   "lng": 126.9832206093,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "1019294",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/66/3510466_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "주의",
+     "facts": [
+      {
+       "text": "엘리베이터 1,2동에 설치되어 있으며 3동에는 설치되어 있지 않음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "대여 가능(1대/안내데스크)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "설마중",
+   "address": "서울특별시 서초구 남부순환로 2648 (양재동)",
+   "zone": "서초구",
+   "lat": 37.4850236482,
+   "lng": 127.0403657251,
+   "kind": "식당",
+   "interests": [
+    "맛집·식사"
+   ],
+   "contentId": "2603070",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/72/2603072_image2_1.JPG",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "성동 AI·미래기술체험센터",
+   "address": "서울특별시 성동구 살곶이길 327 (행당동)",
+   "zone": "성동구",
+   "lat": 37.5546745055,
+   "lng": 127.0404901812,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "2553911",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/28/4097428_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "성동구립매봉산숲속도서관",
+   "address": "서울특별시 성동구 매봉길 49-29 (옥수동)",
+   "zone": "성동구",
+   "lat": 37.5459070005,
+   "lng": 127.0108116267,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "3043851",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/34/3043834_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "세종문화회관",
+   "address": "서울특별시 종로구 세종대로 175 (세종로)",
+   "zone": "종로구",
+   "lat": 37.5720098878,
+   "lng": 126.9763070647,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "129735",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/87/3082687_image2_1.png",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음(가로조작반, 버튼점자, 점자블록, 음성안내, 점멸등 설치)-대극장 좌우측과 사무국, 세종뜨락, 세종 미술관 본관, 세종홀을 연결",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인용 화장실 있음(출입문 폭 0.8m이상)(점자블록,대변기,수평수직 손잡이와 회전식 손잡이)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주 출입구는 단차가 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "주차장에서 출입구까지 경사로가 있어 휠체어 접근 가능함휠체어리프트 시설 있음(대극장 1층, 세종뜨락, 세종 M씨어터 입구 계단)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "주의",
+     "facts": [
+      {
+       "text": "공연장은 대여불가하며 미술관에 1대 구비(미술관 이용시에만 가능)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ],
+     "short": "휠체어 대여: 미술관만 ○ (1대), 공연장 ✕"
+    },
+    "nursing": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "있음(기저귀 교환대, 세면대)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "세종이야기 충무공이야기",
+   "address": "서울특별시 종로구 세종대로 지하175 (세종로)",
+   "zone": "종로구",
+   "lat": 37.5725,
+   "lng": 126.9762,
+   "kind": "볼거리",
+   "interests": [
+    "궁궐·역사"
+   ],
+   "parking": "있음",
+   "contentId": "815197",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/52/3550552_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 전용 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "여러개의 입구가 있으며 무단차 입구 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구까지 단차가 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "무료대여(대여장소 : 안내데스크)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ],
+     "short": "휠체어 대여 ○ (안내데스크)"
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "손기정문화도서관",
+   "address": "서울특별시 중구 손기정로 101-3 손기정공원",
+   "zone": "중구",
+   "lat": 37.5559201882,
+   "lng": 126.9645369996,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "2904906",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/41/4153241_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "신월음악도서관",
+   "address": "서울특별시 양천구 오목로5길 34 (신월동)",
+   "zone": "양천구",
+   "lat": 37.5247181211,
+   "lng": 126.8400905011,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "2611675",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/72/3568172_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음(2F)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "안국사",
+   "address": "서울특별시 관악구 낙성대로 77 (봉천동)",
+   "zone": "관악구",
+   "lat": 37.4716399155,
+   "lng": 126.9587338341,
+   "kind": "볼거리",
+   "interests": [
+    "궁궐·역사"
+   ],
+   "contentId": "3450146",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/35/3450135_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "어둠속의대화 북촌점",
+   "address": "서울특별시 종로구 북촌로 71 (가회동)",
+   "zone": "종로구",
+   "lat": 37.5833184127,
+   "lng": 126.9848163624,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "contentId": "3013175",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/92/3012892_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "출입구에 턱이 없음, 자동문",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구에 턱이 없어 휠체어 접근 가능",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "대여 위치: 안내 데스크 / 종류: 수동 휠체어 / 개수: 2대",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ],
+     "short": "휠체어 대여 ○ (2대)"
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "여의샛강도서관",
+   "address": "서울특별시 영등포구 여의대로 24 (여의도동)",
+   "zone": "영등포구",
+   "lat": 37.5224015652,
+   "lng": 126.9197281083,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "contentId": "3458646",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/12/3458612_image2_1.JPG",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음(1층)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "열린송현 녹지광장",
+   "address": "서울 종로구 송현동 48-9",
+   "zone": "종로구",
+   "lat": 37.5766,
+   "lng": 126.9814,
+   "kind": "볼거리",
+   "interests": [
+    "자연·공원"
+   ],
+   "contentId": "3056152",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/49/3056149_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음슬라이딩손잡이, 등받이, 비상 호출벨, 영유아 거치대",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "예지원",
+   "address": "서울특별시 성북구 길음로13길 39 (길음동, 길음뉴타운)",
+   "zone": "성북구",
+   "lat": 37.608875663,
+   "lng": 127.0181502452,
+   "kind": "볼거리",
+   "interests": [
+    "궁궐·역사"
+   ],
+   "parking": "있음",
+   "contentId": "596259",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/98/696898_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "오동숲속도서관",
+   "address": "서울특별시 성북구 화랑로13가길 110-10 (하월곡동)",
+   "zone": "성북구",
+   "lat": 37.6101448944,
+   "lng": 127.0409731212,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "3012036",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/81/3516281_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "왕십리맛골목",
+   "address": "서울특별시 성동구 마조로 17 (행당동)",
+   "zone": "성동구",
+   "lat": 37.5593795644,
+   "lng": 127.0408563552,
+   "kind": "식당",
+   "interests": [
+    "맛집·식사"
+   ],
+   "contentId": "3444605",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/01/3444601_image2_1.jpeg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "외교사료관",
+   "address": "서울특별시 서초구 남부순환로 2572 (서초동)",
+   "zone": "서초구",
+   "lat": 37.4836225827,
+   "lng": 127.0312643812,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "130156",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/21/3540521_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘레베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 전용 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "주의",
+     "facts": [
+      {
+       "text": "주출입구는 계단이 많아 뒷편 보조출입구를 이용해야함(뒷문은 상시개방이 아니므로 방문 전 사전예약으로 개방가능을 확인해야 함)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ],
+     "short": "입구: 계단 많음 ✕, 뒷문은 미리 예약 ○"
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "용두동 쭈꾸미골목",
+   "address": "서울특별시 동대문구 용두동 112-10",
+   "zone": "동대문구",
+   "lat": 37.577446865,
+   "lng": 127.0313480522,
+   "kind": "식당",
+   "interests": [
+    "맛집·식사"
+   ],
+   "contentId": "2721231",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/51/3567851_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주출입구는 턱이 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구까지 턱이 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "용산역광장",
+   "address": "서울특별시 용산구 한강대로23길 55 (한강로3가)",
+   "zone": "용산구",
+   "lat": 37.5297718412,
+   "lng": 126.964741468,
+   "kind": "볼거리",
+   "interests": [
+    "쇼핑·복합공간"
+   ],
+   "contentId": "2758150",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/04/3467504_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "경사 및 단차 없음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "우리소리도서관",
+   "address": "서울특별시 종로구 삼일대로30길 47 (익선동)",
+   "zone": "종로구",
+   "lat": 37.5744920432,
+   "lng": 126.9902334066,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "contentId": "3457702",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/62/4091262_image2_1.JPG",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "윤슬 숯불구이 명동점",
+   "address": "서울특별시 중구 명동10길 19-3 (명동2가)",
+   "zone": "중구",
+   "lat": 37.5630670596,
+   "lng": 126.9856162521,
+   "kind": "식당",
+   "interests": [
+    "맛집·식사"
+   ],
+   "contentId": "3493146",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/86/4294286_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "제3의 시간",
+   "address": "서울특별시 종로구 대학로10길 8 (동숭동)",
+   "zone": "종로구",
+   "lat": 37.5815782714,
+   "lng": 127.0026179352,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "contentId": "3301905",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/85/3301885_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음(5층, 2칸 모두의 화장실)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "휠체어 무료 대여(1대, 사전 연락 필요)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "창천근린공원",
+   "address": "서울특별시 서대문구 연세로2라길 19 (창천동)",
+   "zone": "서대문구",
+   "lat": 37.5575148812,
+   "lng": 126.9403017714,
+   "kind": "볼거리",
+   "interests": [
+    "자연·공원"
+   ],
+   "contentId": "3456475",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/50/3456450_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "공원 1층 입구 엘리베이터 위치해 있으며, 접근 경사로 완만함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "천도교 중앙대교당",
+   "address": "서울특별시 종로구 삼일대로 457 (경운동)",
+   "zone": "종로구",
+   "lat": 37.5752090047,
+   "lng": 126.9865109336,
+   "kind": "볼거리",
+   "interests": [
+    "궁궐·역사"
+   ],
+   "contentId": "250323",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/64/4056564_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 전용 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "청와대 사랑채",
+   "address": "서울특별시 종로구 효자로13길 45",
+   "zone": "종로구",
+   "lat": 37.5823976601,
+   "lng": 126.9725660166,
+   "kind": "볼거리",
+   "interests": [
+    "궁궐·역사"
+   ],
+   "parking": "있음",
+   "contentId": "690984",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/26/3310126_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인용 화장실 있음 (1층 및 2층, 남녀 분리)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주출입구는 턱이 없어 휠체어 접근 가능함(자동문)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구까지 턱이 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "대여가능(1대)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "nursing": {
+     "status": "주의",
+     "facts": [
+      {
+       "text": "수유실(공사중)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "strollerRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "유모차 무료 대여 (1대, 안내데스크, 24개월 이하, 신분증보관, 사전문의여부)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "청와대 앞길",
+   "address": "서울특별시 종로구 궁정동",
+   "zone": "종로구",
+   "lat": 37.5834864376,
+   "lng": 126.9737519809,
+   "kind": "볼거리",
+   "interests": [
+    "궁궐·역사"
+   ],
+   "parking": "있음",
+   "contentId": "126533",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/93/3525393_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음(청와대 사랑채 1,2층)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "주의",
+     "facts": [
+      {
+       "text": "출입구까지 평지로 되어 있으나 흙구간 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ],
+     "short": "입구: 평평한 길 ○, 흙길 있음"
+    },
+    "wheelchairRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "대여가능(2대,청와대 사랑채 안내데스크)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "nursing": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "수유실 있음(청와대 사랑채 2층)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "strollerRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "대여가능(2대,청와대 사랑채 안내데스크)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "청운문학도서관",
+   "address": "서울특별시 종로구 자하문로36길 40 (청운동)",
+   "zone": "종로구",
+   "lat": 37.5903774186,
+   "lng": 126.9659185454,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "2692866",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/37/3531837_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주출입구는 턱이 없어 휠체어 접근 가능함(자동문)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구까지 턱이 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "카페어바웃",
+   "address": "서울특별시 성북구 장월로1마길 5 (하월곡동)",
+   "zone": "성북구",
+   "lat": 37.6046107197,
+   "lng": 127.0426736859,
+   "kind": "카페",
+   "interests": [
+    "카페·휴식"
+   ],
+   "contentId": "3446628",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/10/3446610_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "파크하비오 워터킹덤&스파",
+   "address": "서울특별시 송파구 송파대로 111 (문정동, 파크하비오)",
+   "zone": "송파구",
+   "lat": 37.4818898015,
+   "lng": 127.123210194,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "2606150",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/43/3095643_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "수유실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "평화문화진지",
+   "address": "서울특별시 도봉구 마들로 932 (도봉동)",
+   "zone": "도봉구",
+   "lat": 37.690702635,
+   "lng": 127.0464151416,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "2648051",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/27/3484127_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "폭포책방 아름인도서관",
+   "address": "서울특별시 서대문구 연희로 262-24 (홍은동)",
+   "zone": "서대문구",
+   "lat": 37.581294844,
+   "lng": 126.9370197988,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "3452874",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/74/3452674_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "풋볼 팬타지움",
+   "address": "서울특별시 마포구 월드컵로 240 (성산동)",
+   "zone": "마포구",
+   "lat": 37.5682884755,
+   "lng": 126.8972730391,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "2488359",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/70/3503170_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 전용 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "플래드카페 서울숲",
+   "address": "서울특별시 성동구 서울숲2길 12-7 (성수동1가)",
+   "zone": "성동구",
+   "lat": 37.5470895144,
+   "lng": 127.0398740638,
+   "kind": "카페",
+   "interests": [
+    "카페·휴식"
+   ],
+   "contentId": "3444690",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/33/3444633_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "한국문화의집",
+   "address": "서울특별시 강남구 테헤란로92길 12-9 (대치동)",
+   "zone": "강남구",
+   "lat": 37.5068277984,
+   "lng": 127.0604654496,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "130438",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/74/3507874_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 전용 화장실 있음(1층 안쪽)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주차장에서 출입구까지 계단 없이 평지로 연결됨",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "한내지혜의숲도서관",
+   "address": "서울특별시 노원구 마들로 86 (월계동)",
+   "zone": "노원구",
+   "lat": 37.6235756899,
+   "lng": 127.0686881765,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "contentId": "3363297",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/65/3363265_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "미확인",
+     "facts": []
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인용 화장실 있음(남,여 각 1개)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "주의",
+     "facts": [
+      {
+       "text": "주출입구 휠체어 통화가능함(수동문)중문 (자동문)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "경사로 없음, 주출입구 문턱 없이 평지로 연결되어 휠체어 통과 가능함, 중문 도난방지기로 인해 낮은 턱이 존재함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ],
+     "short": "입구: 문턱 없음 ○, 안쪽 문에 낮은 턱"
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "헬로우 에이피엠 (Hello apm)",
+   "address": "서울특별시 중구 장충단로 253",
+   "zone": "중구",
+   "lat": 37.5674195749,
+   "lng": 127.0081546388,
+   "kind": "볼거리",
+   "interests": [
+    "쇼핑·복합공간"
+   ],
+   "parking": "있음",
+   "contentId": "984585",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/14/3462914_image2_1.jpg",
+   "license": "제3유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "출입구까지 단차가 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "대여 가능",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "현대카드 뮤직 라이브러리",
+   "address": "서울특별시 용산구 이태원로 246 (한남동)",
+   "zone": "용산구",
+   "lat": 37.5366355281,
+   "lng": 127.0007020294,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "contentId": "3428325",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/57/3432157_image2_1.JPEG",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "미확인",
+     "facts": []
+    },
+    "step": {
+     "status": "미확인",
+     "facts": []
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  },
+  {
+   "name": "KT&G 상상마당 홍대",
+   "address": "서울특별시 마포구 어울마당로 65",
+   "zone": "마포구",
+   "lat": 37.5508811287,
+   "lng": 126.9210274993,
+   "kind": "볼거리",
+   "interests": [
+    "실내·전시"
+   ],
+   "parking": "있음",
+   "contentId": "397572",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/17/3526617_image2_1.jpg",
+   "license": "제1유형",
+   "needs": {
+    "lift": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 엘리베이터 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "toilet": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "장애인 화장실 있음",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "step": {
+     "status": "확인됨",
+     "facts": [
+      {
+       "text": "주출입구는 단차가 없어 휠체어 접근 가능함(자동문)",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      },
+      {
+       "text": "출입구까지 턱이 없어 휠체어 접근 가능함",
+       "url": "https://www.data.go.kr/data/15101897/openapi.do",
+       "checkedOn": "2026-12-29"
+      }
+     ]
+    },
+    "wheelchairRental": {
+     "status": "미확인",
+     "facts": []
+    },
+    "nursing": {
+     "status": "미확인",
+     "facts": []
+    },
+    "strollerRental": {
+     "status": "미확인",
+     "facts": []
+    }
+   }
+  }
+ ]
+}

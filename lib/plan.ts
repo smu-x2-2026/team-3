@@ -12,6 +12,7 @@ export type Place = {
   tips?: { text: string; url: string; checkedOn: string }[]; // 꿀팁. 앞에 있을수록 먼저 보여 준다
   parking?: { status: "있음" | "없음"; url: string }; // 비어 있으면 미확인
   photo?: string;
+  photoWhole?: boolean; // 자르면 안 되는 사진이라 전체를 보여 준다
   interests: string[];
   meal?: boolean;
   kind?: string; // 식당, 카페, 볼거리
