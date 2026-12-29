@@ -70,7 +70,7 @@ export function AddPlace({ title, near, kinds, firstKind, bars, needs, chosen, h
           <div role="group" aria-label="종류" className="mt-3 flex gap-2">
             {kinds.map((k) => (
               <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(kind === k ? null : k)}
-                className={`min-h-11 rounded-full px-5 ${kind === k ? "bg-green font-bold text-white" : "bg-chip text-sub hover:bg-line"}`}>{k}</button>
+                className={`min-h-11 rounded-full px-5 ${kind === k ? "bg-deep font-bold text-white" : "bg-chip text-sub hover:bg-line"}`}>{k}</button>
             ))}
           </div>
         </div>
@@ -91,7 +91,7 @@ export function AddPlace({ title, near, kinds, firstKind, bars, needs, chosen, h
                       <div className="max-w-56"><NeedIcons list={needs} needs={p.needs} chosen={chosen} /></div>
                     </div>
                     <button type="button" disabled={added} onClick={() => { onAdd(p); dialog.current?.close(); }}
-                      className="min-h-11 shrink-0 rounded-full bg-lime px-5 font-bold hover:bg-lime-hover disabled:bg-chip disabled:font-normal disabled:text-sub">
+                      className="min-h-11 shrink-0 rounded-full fill-sky px-5 font-bold hover:brightness-95 disabled:bg-chip disabled:font-normal disabled:text-sub">
                       {added ? "추가됨" : "추가"}<span className="sr-only"> {p.name}</span>
                     </button>
                   </li>

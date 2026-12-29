@@ -1,19 +1,17 @@
 @import "tailwindcss";
 
-/* 색과 모양은 팀이 고른 레퍼런스 앱 화면을 참고했다. 로고와 그림은 가져오지 않는다. */
+/* 하늘과 풀밭. 피스타치오(#B9C255), 프로스트(#E6F1FA), 아이스드 데님(#5798D7)을 밝게 풀어서 쓴다. */
 @theme {
-  --color-surface: #f7f7f7;
-  --color-chip: #f1f1f1;
-  --color-lime: #b2e046;
-  --color-lime-hover: #a3d134;
-  --color-lime-soft: #ebf7c8;
-  --color-green: #0a5c38;
-  --color-green-soft: #e6f2ec;
-  --color-ink: #16281d;
-  --color-sub: #4f5651;
-  --color-line: #e5e5e5;
-  --color-control: #858a87;
-  --color-faint: #b4b8b5;
+  --color-surface: #f1f7fd;
+  --color-chip: #e6f1fa;
+  --color-pista: #d3e56a;
+  --color-pista-soft: #f6fadf;
+  --color-deep: #1d5fa8;
+  --color-ink: #14283c;
+  --color-sub: #46586a;
+  --color-line: #d3e2f1;
+  --color-control: #7189a1;
+  --color-faint: #a9b6c2;
   --color-ok: #065f46;
   --color-ok-soft: #dcfce7;
   --color-ok-line: #16a34a;
@@ -21,13 +19,50 @@
   --color-warn-soft: #fef9c3;
   --color-warn-line: #ca8a04;
   --color-unknown-soft: #f3f4f6;
-  --shadow-shell: 0 18px 48px rgb(10 72 47 / 0.13);
+  --color-beer: #f9b926;
+  --color-beer-line: #8a4b08;
+  --shadow-shell: 0 18px 48px rgb(29 95 168 / 0.16);
   --shadow-card: 0 2px 10px rgb(17 24 39 / 0.06);
   --font-sans: "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Pretendard", sans-serif;
 }
 
-html { font-size: 18px; }
-body { background: #fff; color: var(--color-ink); word-break: keep-all; overflow-wrap: anywhere; }
-:focus-visible { outline: 3px solid var(--color-green); outline-offset: 3px; }
+/* 누르는 것의 색. 두 색이 이어지는 fill-blend는 큰 버튼, 고른 코스, 진행 막대에만 쓴다. */
+@utility fill-sky { &:not(:disabled) { background-image: linear-gradient(135deg, #b4dbff, #78b8f6); } }
+@utility fill-blend { &:not(:disabled) { background-image: linear-gradient(100deg, #92caff, #c8e8f8 50%, #deec82); } }
+@utility fill-deep { background-image: linear-gradient(135deg, #2f74c0, #1d5fa8); }
+
+html { font-size: 18px; background: #fff; }
+/* 화면을 내려도 하늘과 풀밭은 제자리에 있다. */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(165deg, #a6d2fe, #dceefe 32%, #fff 58%, #f0f7c4); }
+body { color: var(--color-ink); word-break: keep-all; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--color-deep); outline-offset: 3px; }
 h1:focus, h2:focus { outline: none; }
 button:not(:disabled) { cursor: pointer; }
+
+/* 온수달 둘레의 흰 테두리. 스티커처럼 배경과 또렷하게 나뉜다. */
+.onsudal .cutout { filter: drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff); }
+
+/* 화면이 넘어갈 때 옆으로 밀려 오고, 장소 카드는 차례로 떠오른다. "동작 줄이기"를 켠 사람에게는 움직이지 않는다. */
+@media (prefers-reduced-motion: no-preference) {
+  .slide-next { animation: slide-next 0.28s ease-out; }
+  .slide-prev { animation: slide-prev 0.28s ease-out; }
+  .rise { animation: rise 0.32s ease-out backwards; }
+  .pop { animation: pop 0.2s ease-out; }
+  /* 온수달은 말할 때만 잠깐 움직이고 멈춘다. 코스를 짜는 동안에는 계속 지도를 살핀다. */
+  .hop { animation: hop 0.45s ease-out; }
+  .onsudal :is(.tail, .eyes, .head, .map) { transform-box: fill-box; }
+  .onsudal .tail { transform-origin: 0 60%; animation: wag 0.6s ease-in-out 5; }
+  .onsudal .eyes { transform-origin: center; animation: blink 2.2s 2; }
+  .onsudal .head { transform-origin: 50% 90%; animation: nod 1.4s ease-in-out 2; }
+  .onsudal .map { transform-origin: center; }
+  .onsudal.is-busy .map { animation: wag 0.9s ease-in-out infinite; }
+  .onsudal.is-busy :is(.tail, .eyes, .head) { animation-iteration-count: infinite; }
+}
+@keyframes hop { 40% { transform: translateY(-12px); } }
+@keyframes wag { 50% { transform: rotate(-7deg); } }
+@keyframes blink { 46%, 54% { transform: none; } 50% { transform: scaleY(0.1); } }
+@keyframes nod { 30% { transform: rotate(-3deg); } 70% { transform: rotate(3deg); } }
+@keyframes slide-next { from { transform: translateX(48px); opacity: 0; } }
+@keyframes slide-prev { from { transform: translateX(-48px); opacity: 0; } }
+@keyframes rise { from { transform: translateY(22px); opacity: 0; } }
+@keyframes pop { from { opacity: 0; } }

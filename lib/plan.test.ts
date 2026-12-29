@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { distanceKm, makePlans, markSites, type Place, type PlanChoice } from "./plan.ts";
+import typeRules from "../data/place-types.json" with { type: "json" };
+import { distanceKm, makePlans, markSites, markTypes, type Place, type PlanChoice } from "./plan.ts";
 import type { Status } from "./recommend.ts";
 
 const RULES = {
@@ -91,4 +92,43 @@ test("갈 수 있는 거리에 조건에 맞는 식당이 없는 날만 noFood�
   assert.equal(noFood([...spots, food(0.1, "미확인"), food(9)]), true);
   assert.equal(noFood([...spots, food(0.1)]), undefined);
   assert.equal(noFood(spots, { interests: ["역사"] }), undefined);
+});
+
+const named = (name: string, km: number, interests = ["역사"], kind = "볼거리"): Place => ({ ...place(km, "확인됨", interests), name, kind });
+
+test("이름만 다르고 사실상 같은 장소는 하루에 한 번만 넣는다", () => {
+  const places = markTypes([
+    named("반포한강공원", 0), named("잠원한강공원", 0.1), named("뚝섬한강공원", 0.2), named("세빛섬", 0.3),
+    named("도산공원", 0.4), named("서울숲", 0.5), named("리움미술관", 0.6), named("갤러리 현대", 0.7), named("남산서울타워", 0.8),
+  ], typeRules);
+  assert.deepEqual(places.map((p) => p.type), ["한강", "한강", "한강", "한강", "공원", "공원", "미술관", "미술관", "전망대"]);
+  for (const p of run(places, { days: 1 }).plans) for (const d of p.days) {
+    assert.equal(new Set(d.places.map((x) => x.type)).size, d.places.length, d.places.map((x) => x.name).join());
+  }
+  // 한강공원밖에 없으면 억지로 코스를 만들지 않는다.
+  assert.equal(run(places.slice(0, 4)).plans.length, 0);
+});
+
+test("같은 메뉴와 먹자골목 안의 식당은 같은 종류로 보고, 메뉴를 모르면 묶지 않는다", () => {
+  const types = markTypes([
+    named("신당동 떡볶이타운", 0, ["맛집"], "식당"), named("우정", 0.1, ["맛집"], "식당"), named("오늘식탁", 5, ["맛집"], "식당"),
+    named("이화감자국", 9, ["맛집"], "식당"), named("원조 감자탕", 12, ["맛집"], "식당"),
+  ], typeRules).map((p) => p.type);
+  assert.deepEqual(types, ["떡볶이", "떡볶이", undefined, "감자탕", "감자탕"]);
+});
+
+test("야경은 하루의 마지막에 두고, 너무 먼 곳은 억지로 넣지 않는다", () => {
+  const rules = { ...RULES, tiringKm: 6, nightInterest: "야경" };
+  const go = (places: Place[]) => makePlans(places, { ...CHOICE, distance: "far", interests: ["역사", "야경"] }, rules, String).plans[0]!.days[0]!.places.map((p) => p.name);
+  assert.equal(go([named("전망", 0, ["야경"]), named("고택", 0.5), named("성곽", 1)]).at(-1), "전망");
+  assert.ok(!go([named("전망", 0, ["야경"]), named("고택", 0.5), named("먼 곳", 30)]).includes("먼 곳"));
+});
+
+test("다른 날에도 되도록 다른 종류를 넣고, 다른 종류가 없을 때만 되풀이한다", () => {
+  const places = markTypes([
+    named("반포한강공원", 0), named("도산공원", 0.2), named("리움미술관", 0.4),
+    named("잠원한강공원", 0.6), named("남산서울타워", 0.8), named("북촌한옥마을", 1), named("전쟁기념관", 1.2),
+  ], typeRules);
+  const [first] = run(places, { days: 2 }).plans;
+  assert.equal(first!.days.flatMap((d) => d.places).filter((p) => p.type === "한강").length, 1);
 });

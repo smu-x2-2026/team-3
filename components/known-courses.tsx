@@ -20,11 +20,11 @@ export function KnownCourses({ picks, needs, allNeeds }: Props) {
               <button type="button" aria-expanded={open} onClick={() => setOpenId(open ? null : trip.id)}
                 className="flex w-full items-center justify-between gap-3 rounded-2xl p-4 text-left hover:bg-surface">
                 <span>
-                  <span className="mr-2 rounded-full bg-green-soft px-3 py-0.5 text-sm font-bold text-green">{trip.firsthand ? "당사자 글" : "기관 소개"}</span>
+                  <span className="mr-2 rounded-full bg-deep-soft px-3 py-0.5 text-sm font-bold text-deep">{trip.firsthand ? "당사자 글" : "기관 소개"}</span>
                   <strong className="text-lg">{trip.title}</strong>
                   <span className="mt-1 block text-sm text-sub">{reason}</span>
                 </span>
-                <span className="shrink-0 font-bold text-green">{open ? "닫기" : "보기"}</span>
+                <span className="shrink-0 font-bold text-deep">{open ? "닫기" : "보기"}</span>
               </button>
               {open && (
                 <div className="px-4 pb-4">
@@ -37,7 +37,7 @@ export function KnownCourses({ picks, needs, allNeeds }: Props) {
                     </div>
                   ))}
                   <p className="mt-3 text-sm text-sub">
-                    <a href={trip.sourceUrl} target="_blank" rel="noreferrer" className="inline-block py-2 font-bold text-green underline underline-offset-4">코스 출처 보기<span className="sr-only"> 새 창</span> <span aria-hidden>↗</span></a>
+                    <a href={trip.sourceUrl} target="_blank" rel="noreferrer" className="inline-block py-2 font-bold text-deep underline underline-offset-4">코스 출처 보기<span className="sr-only"> 새 창</span> <span aria-hidden>↗</span></a>
                     {" "}({trip.checkedOn} 확인) · 순서: {trip.orderBasis}
                   </p>
                 </div>
@@ -55,7 +55,7 @@ function StopItem({ stop, order, needs, allNeeds }: { stop: Stop; order: number;
   const facts = shown.flatMap((n) => stop.needs[n.id]!.facts.map((f) => ({ ...f, label: n.label })));
   return (
     <li className="border-t border-line py-3">
-      <p className="font-bold">{order}. {stop.name} <a href={stop.mapUrl} target="_blank" rel="noreferrer" className="ml-2 inline-block py-1 text-sm text-green underline underline-offset-4">지도에서 보기<span className="sr-only"> {stop.name}, 새 창</span> <span aria-hidden>↗</span></a></p>
+      <p className="font-bold">{order}. {stop.name} <a href={stop.mapUrl} target="_blank" rel="noreferrer" className="ml-2 inline-block py-1 text-sm text-deep underline underline-offset-4">지도에서 보기<span className="sr-only"> {stop.name}, 새 창</span> <span aria-hidden>↗</span></a></p>
       <div className="mt-2"><NeedIcons list={shown} needs={stop.needs} chosen={needs.map((n) => n.id)} /></div>
       {facts.length > 0 && (
         <ul className="mt-2 space-y-1 text-sm">

@@ -2,7 +2,8 @@ import type { PGlite } from "@electric-sql/pglite";
 import { shortTip } from "../lib/brief.ts";
 import { shortDetail, type DetailNote } from "../lib/detail.ts";
 import { parkingText } from "../lib/parking.ts";
-import { markSites, type Place } from "../lib/plan.ts";
+import typeRules from "../data/place-types.json" with { type: "json" };
+import { markSites, markTypes, type Place } from "../lib/plan.ts";
 import type { Fact, NeedInfo, Stop, Trip } from "../lib/recommend.ts";
 
 export type TripDefs = {
@@ -97,6 +98,9 @@ export async function loadPlaces(db: PGlite, cond: Conditions, rules: InterestRu
     ...(tips?.picked ?? []).filter((t) => t.places.includes(p.name)).flatMap((t) => t.short.map((text) => ({ text, url: t.url, checkedOn: t.checkedOn }))),
     ...(visitOf.get(p.id) ?? []).filter((t) => !/^(주차:|휠체어를|유모차를)/.test(t.text)), // 주차는 따로, 대여는 "자세히"에 보여 준다
   ];
+  // 모아 둔 실제 여행 코스에 나온 곳은 추천할 때 조금 앞세운다.
+  const stops = await db.query<{ place_id: number }>("SELECT DISTINCT place_id FROM course_stops");
+  const featured = new Set(stops.rows.map((s) => s.place_id));
   const barOf = new Map(bars.places.map((b) => [b.name, b.status]));
   const { rows } = await db.query<{ id: number; name: string; category: string | null; address: string; map_url: string | null; lat: number; lng: number }>(
     `SELECT id, name, category, address, map_url, latitude AS lat, longitude AS lng FROM places
@@ -114,6 +118,7 @@ export async function loadPlaces(db: PGlite, cond: Conditions, rules: InterestRu
     bar: barOf.get(p.name),
     parking: parkingOf.get(p.id),
     photo: photoOf.get(p.id),
+    featured: featured.has(p.id),
     tips: tipsOf(p),
     needs: Object.fromEntries(cond.needs.map((n) => {
       const info = toInfo(access(n, p.id));
@@ -121,7 +126,7 @@ export async function loadPlaces(db: PGlite, cond: Conditions, rules: InterestRu
       return [n.id, short ? { ...info, short } : info];
     })),
   })).filter((p) => p.interests.length > 0);
-  return markSites(places, rules.siteKm, rules.sites);
+  return markTypes(markSites(places, rules.siteKm, rules.sites), typeRules);
 }
 
 export async function loadTrips(db: PGlite, defs: TripDefs, cond: Conditions): Promise<Trip[]> {

@@ -16,7 +16,19 @@ export function NeedSvg({ id, className = "size-5" }: { id: string; className?: 
   );
 }
 
-// 녹색은 "내가 고른 시설이 확인됨"일 때만 쓴다. 고른 시설이 확인되지 않았으면 점선과 ?로 나타내고 아래에 글로도 적는다.
+// 술집 표시. 글자와 헷갈리지 않게 선 그림이 아니라 색을 채운 그림으로 보여 준다.
+export function BeerMug({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden className={className} viewBox="0 0 24 24" fill="none" stroke="var(--color-beer-line)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M17 11h1.5a2.5 2.5 0 0 1 2.5 2.5v2a2.5 2.5 0 0 1-2.5 2.5H17" strokeWidth="1.6" />
+      <path d="M4.5 8v12a2 2 0 0 0 2 2H15a2 2 0 0 0 2-2V8Z" fill="var(--color-beer)" />
+      <path d="M8.5 13.5v5M13 13.5v5" stroke="#fff" strokeWidth="1.6" />
+      <path d="M5 10a3.2 3.2 0 0 1 .2-6.3 4 4 0 0 1 6.2-1A3.4 3.4 0 0 1 17 5a2.6 2.6 0 0 1 0 5Z" fill="#fff" />
+    </svg>
+  );
+}
+
+// 진한 파랑은 "내가 고른 시설이 확인됨"일 때만 쓴다. 고른 시설이 확인되지 않았으면 점선과 ?로 나타내고 아래에 글로도 적는다.
 export function NeedIcons({ list, needs, chosen }: { list: Need[]; needs: Record<string, { status: Status }>; chosen: string[] }) {
   const unsure = list.filter((n) => chosen.includes(n.id) && needs[n.id]!.status !== "확인됨");
   return (
@@ -25,14 +37,14 @@ export function NeedIcons({ list, needs, chosen }: { list: Need[]; needs: Record
         {list.map(({ id, label }) => {
           const status = needs[id]!.status;
           const mine = chosen.includes(id);
-          const look = mine ? (status === "확인됨" ? "bg-green text-white" : "border-2 border-dashed border-warn bg-white text-warn")
+          const look = mine ? (status === "확인됨" ? "bg-deep text-white" : "border-2 border-dashed border-warn bg-white text-warn")
             : status === "미확인" ? "bg-chip text-faint" : "bg-chip text-ink";
           const badge = status === "확인됨" ? "✓" : status === "주의" ? "!" : mine ? "?" : null;
           return (
             <li key={id} title={`${label}: ${status}`} className={`relative flex aspect-square items-center justify-center rounded-xl ${look}`}>
               <NeedSvg id={id} className="size-[68%]" />
               {badge && (
-                <span aria-hidden className={`absolute -top-1.5 -right-1 flex size-4 items-center justify-center rounded-full border border-white text-[0.7rem] leading-none font-bold ${badge === "✓" ? "bg-lime text-ink" : "bg-warn text-white"}`}>
+                <span aria-hidden className={`absolute -top-1.5 -right-1 flex size-4 items-center justify-center rounded-full border border-white text-[0.7rem] leading-none font-bold ${badge === "✓" ? "bg-pista text-ink" : "bg-warn text-white"}`}>
                   {badge}
                 </span>
               )}
