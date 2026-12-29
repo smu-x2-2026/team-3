@@ -6,7 +6,7 @@ import type { Place } from "../lib/plan";
 import type { Need } from "../lib/recommend";
 import { formatKm } from "./format";
 import { NeedIcons } from "./need-icon";
-import { PlacePhoto } from "./place-photo";
+import { photoNote, PlacePhoto } from "./place-photo";
 
 type Props = {
   title: string;
@@ -83,7 +83,7 @@ export function AddPlace({ title, near, kinds, firstKind, bars, needs, chosen, h
                 const close = nearest(near, p);
                 return (
                   <li key={p.id} className="flex items-center gap-4 border-b border-line py-4 last:border-0">
-                    <div className="hidden w-28 shrink-0 overflow-hidden rounded-xl min-[480px]:block"><PlacePhoto name={p.name} src={p.photo} /></div>
+                    <div className="hidden w-28 shrink-0 overflow-hidden rounded-xl min-[480px]:block"><PlacePhoto place={p} /></div>
                     <div className="min-w-0 grow">
                       <h3 className="font-bold">{p.name}</h3>
                       <p className="truncate text-sm text-sub">{p.address.replace(/^서울특별시 /, "")}</p>
@@ -99,6 +99,7 @@ export function AddPlace({ title, near, kinds, firstKind, bars, needs, chosen, h
               })}
             </ul>
           )}
+          {ready && [...new Set(found.places?.map(photoNote))].map((note) => <p key={note} className="py-2 text-xs text-sub">{note}</p>)}
         </div>
       </div>
     </dialog>

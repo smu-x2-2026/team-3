@@ -1,0 +1,16 @@
+# 여기 적은 것만 Vercel에 올린다. KEY 파일, 영상, 문서, DB는 올리지 않는다.
+/*
+!/app
+!/components
+!/data
+!/lib
+!/public
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/next.config.ts
+!/postcss.config.mjs
+!/vercel.json
+/data/seoul
+*.test.ts
+.env*

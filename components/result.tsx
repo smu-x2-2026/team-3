@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import lines from "../data/mascot-lines.json";
+import photoCredit from "../data/photo-credit.json";
 import names from "../data/plan-names.json";
 import { addPlace, hasPlace, movePlace, removePlace } from "../lib/edit-plan";
 import { naverRoute } from "../lib/naver";
@@ -16,7 +17,7 @@ import { guide, Listen } from "./comfort";
 import { DAY_COLORS, formatDays, formatKm } from "./format";
 import { BeerMug, NeedIcons, NeedSvg } from "./need-icon";
 import { OnsudalSays } from "./onsudal";
-import { PlacePhoto } from "./place-photo";
+import { photoNote, PlacePhoto } from "./place-photo";
 import type { Answer, Options } from "./planner";
 import { RouteMap } from "./route-map";
 import { hush } from "./voice";
@@ -205,7 +206,9 @@ export function Result({ choice, options, answer, active, setActive, error, onRe
             </div>
           )}
           <p className="mt-10 text-sm text-sub">운영시간 및 실시간 공지는 가게별로 수시로 변경될 수 있으니 보다 정확한 정보는 웹사이트나 SNS 계정을 통해 확인해주세요.</p>
-          <p className="mt-1 text-sm text-sub">사진·시설 정보: 한국관광공사 열린관광 모두의 여행{checkedText(plan)}</p>
+          <p className="mt-1 text-sm text-sub">시설 정보: 한국관광공사 열린관광 모두의 여행, 무장애 여행 정보{checkedText(plan)}</p>
+          <p className="mt-1 text-sm text-sub">사진 {photoCredit.credit} · <a href={photoCredit.policyUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">사진 저작권 정책<span className="sr-only">, 새 창</span></a></p>
+          <p className="mt-1 text-sm text-sub">학생 과제로 만든 웹이에요. 방문하기 전에 시설과 운영 여부를 꼭 확인해 주세요.</p>
         </>
       )}
     </div>
@@ -304,7 +307,7 @@ function PlaceCard({ place, order, color, choice, needs, next, km, picked, onPic
       style={picked ? { borderColor: color, boxShadow: `0 0 0 3px ${color}` } : undefined}
       onClick={(e) => { if (!(e.target as Element).closest("a, button, summary")) onPick(); }}>
       <div className="relative">
-        <PlacePhoto name={place.name} src={place.photo} />
+        <PlacePhoto place={place} />
         <button id={`pick-${place.id}`} type="button" title="지도에서 보기" aria-label={`${place.name} 지도에서 보기, 방문 순서 ${order}번째`} aria-pressed={picked} onClick={onShowMap}
           className="absolute top-[9px] left-[9px] flex size-[40px] items-center justify-center rounded-full text-[19px] font-bold text-white" style={{ background: color }}>
           {order}
@@ -317,7 +320,8 @@ function PlaceCard({ place, order, color, choice, needs, next, km, picked, onPic
           </button>
         </div>
       </div>
-      <div className="flex grow flex-col p-4 lg:p-[16px]">
+      <p className="px-4 pt-1.5 text-right text-xs text-sub">{photoNote(place)}</p>
+      <div className="flex grow flex-col p-4 pt-2 lg:p-[16px] lg:pt-2">
         <h3 className="text-lg leading-snug font-bold">
           {place.bar === "술집" ? <>{place.name.slice(0, -1)}<BarMark last={place.name.slice(-1)} /></> : place.name}
         </h3>

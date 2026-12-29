@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Place, PlanDay } from "../lib/plan";
 import type { Need } from "../lib/recommend";
 import { DAY_COLORS } from "./format";
-import { PlacePhoto } from "./place-photo";
+import { photoNote, PlacePhoto } from "./place-photo";
 import { SketchMap } from "./sketch-map";
 import { TileMap } from "./tile-map";
 
@@ -112,10 +112,11 @@ function PlacePopup({ place, needs, onClose }: PopupProps) {
   const ok = needs.filter((n) => place.needs[n.id]?.status === "확인됨").map((n) => n.label);
   return (
     <div className="pop flex min-w-0 items-center gap-3">
-      <div className="w-20 shrink-0 overflow-hidden rounded-xl text-xs"><PlacePhoto name={place.name} src={place.photo} /></div>
+      <div className="w-20 shrink-0 overflow-hidden rounded-xl text-xs"><PlacePhoto place={place} /></div>
       <div className="min-w-0 grow">
         <p className="truncate font-bold">{place.name}</p>
         <p className="truncate text-xs text-sub">{ok.length ? `있음: ${ok.join(", ")}` : "편의시설 미확인"}</p>
+        <p className="text-xs break-keep text-sub">{photoNote(place)}</p>
       </div>
       <button type="button" aria-label="장소 소개 닫기" onClick={onClose} className="size-10 shrink-0 self-start rounded-full text-xl hover:bg-chip">×</button>
     </div>
