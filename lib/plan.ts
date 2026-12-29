@@ -52,6 +52,7 @@ const FOOD_DAY = 100; // 식당이 있는 날이 없는 날보다 항상 앞서�
 const KM_COST = 1; // 1km 갈 때마다 이만큼 덜 좋아한다. 멀리 가도 된다고 골랐어도 가까운 곳이 있으면 가까운 곳을 고른다.
 const FULL_DAY = 30; // 하루가 다 찬 날을 두 곳뿐인 날보다 앞세운다. 식당이 있는 날보다는 뒤다.
 const HARD_IN = 3; // 대여나 수유실을 골랐을 때 입구 턱이 없다고 확인되지 않은 식당·카페는 이만큼 덜 좋아한다.
+const HAS_ROOM = 3; // 고른 대여나 수유실이 있다고 확인된 식당·카페는 시설 하나마다 이만큼 더 좋아한다.
 const NO_SIGHT = 50; // 볼거리 테마도 골랐는데 먹는 곳만 있는 날은 이만큼 덜 좋아한다.
 const REPEAT = 6; // 같은 코스의 다른 날에 이미 간 종류는 이만큼 덜 좋아한다.
 
@@ -167,11 +168,13 @@ function assemble(places: Place[], choice: PlanChoice, rules: PlanRules, food: b
   // 휠체어나 유모차로 다니는 분이 많으니, 입구 턱이 없다고 확인된 식당·카페를 먼저 고른다.
   const careful = choice.needs.some((n) => rules.sightOnlyNeeds?.includes(n));
   const hardIn = (p: Place) => careful && isEatery(p) && p.needs[rules.stepNeed ?? ""]?.status !== "확인됨";
+  const chosenRooms = choice.needs.filter((n) => rules.sightOnlyNeeds?.includes(n));
+  const rooms = (p: Place) => (isEatery(p) ? chosenRooms.filter((n) => p.needs[n]?.status === "확인됨").length : 0);
   const eateries = [...left].filter(isEatery).flatMap((p) => p.interests);
   const wantsSight = choice.interests.some((i) => !eateries.includes(i)); // 먹는 곳으로는 채울 수 없는 테마를 골랐다
 
   // 관심사가 똑같은 장소끼리 묶고, 가까운 순서로 미리 적어 둔다. 그러면 묶음마다 가장 가까운 한 곳만 비교하면 된다.
-  const groupOf = (p: Place) => `${p.type ?? ""}|${p.minor ? "작은 곳" : ""}|${p.featured ? "코스" : ""}|${p.meal ? "식사" : ""}|${isFood(p) ? "식당" : ""}|${hardIn(p) ? "턱 미확인" : ""}|${p.interests.filter((i) => choice.interests.includes(i)).join("|")}`;
+  const groupOf = (p: Place) => `${p.type ?? ""}|${p.minor ? "작은 곳" : ""}|${p.featured ? "코스" : ""}|${p.meal ? "식사" : ""}|${isFood(p) ? "식당" : ""}|${hardIn(p) ? "턱 미확인" : ""}|${rooms(p)}|${p.interests.filter((i) => choice.interests.includes(i)).join("|")}`;
   const groups = [...Map.groupBy(left, groupOf).values()];
   const near = new Map([...left].map((a) => [a, groups.map((group) => group.flatMap((p) => {
     const km = p === a ? Infinity : distanceKm(a, p);
@@ -180,7 +183,7 @@ function assemble(places: Place[], choice: PlanChoice, rules: PlanRules, food: b
 
   const liking = (p: Place, target: string) =>
     (p.interests.includes(target) ? 3 : 0) + p.interests.filter((i) => choice.interests.includes(i)).length +
-    (p.featured ? 1 : 0) - (p.minor ? 3 : 0) - (hardIn(p) ? HARD_IN : 0);
+    (p.featured ? 1 : 0) - (p.minor ? 3 : 0) - (hardIn(p) ? HARD_IN : 0) + rooms(p) * HAS_ROOM;
 
   // 첫 장소 후보마다 가까운 곳을 이어 보고, 점수가 가장 높은 하루를 고른다.
   function bestDay(turn: number, seen: Set<string | undefined>): Place[] {

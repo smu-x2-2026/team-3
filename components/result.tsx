@@ -25,6 +25,8 @@ type Props = {
   choice: PlanChoice;
   options: Options;
   answer: Answer | null;
+  active: number; // 보고 있는 코스
+  setActive: (index: number) => void;
   error: string | null;
   onRetry: () => void;
   onApply: (choice: PlanChoice) => void;
@@ -39,8 +41,7 @@ const isWide = () => matchMedia("(min-width: 64rem)").matches; // 지도가 카�
 
 const outline = "min-h-11 rounded-full border border-control bg-paper px-5 hover:bg-chip";
 
-export function Result({ choice, options, answer, error, onRetry, onApply, onChange, onEdit }: Props) {
-  const [active, setActive] = useState(0);
+export function Result({ choice, options, answer, active, setActive, error, onRetry, onApply, onChange, onEdit }: Props) {
   const [day, setDay] = useState<number | null>(null); // null이면 전체
   const [open, setOpen] = useState(false);
   const [adding, setAdding] = useState<{ day: number; kind: string | null } | null>(null); // 장소를 추가할 날과 먼저 보여 줄 종류
@@ -167,10 +168,10 @@ export function Result({ choice, options, answer, error, onRetry, onApply, onCha
             <div className="space-y-9">
               {shown.map((d) => (
                 <section key={`${active}-${d.index}`} aria-label={`${d.index + 1}일차`}>
-                  <h2 className="mb-3 flex items-center gap-2 text-xl font-bold">
-                    <i aria-hidden className="size-3.5 rounded-full" style={{ background: DAY_COLORS[d.index] }} />{d.index + 1}일차
-                    <span className="text-base font-normal text-sub">{d.zone}</span>
-                    <button type="button" onClick={() => setAdding({ day: d.index, kind: null })} className="ml-auto min-h-11 rounded-full fill-sky px-5 text-base hover:brightness-95">
+                  <h2 className="mb-3 flex flex-wrap items-center gap-2 text-xl font-bold">
+                    <i aria-hidden className="size-3.5 rounded-full" style={{ background: DAY_COLORS[d.index] }} /><span className="whitespace-nowrap">{d.index + 1}일차</span>
+                    <span className="text-base font-normal whitespace-nowrap text-sub">{d.zone}</span>
+                    <button type="button" onClick={() => setAdding({ day: d.index, kind: null })} className="ml-auto min-h-11 whitespace-nowrap rounded-full fill-sky px-5 text-base hover:brightness-95">
                       + 장소 추가<span className="sr-only"> {d.index + 1}일차</span>
                     </button>
                   </h2>
@@ -181,7 +182,7 @@ export function Result({ choice, options, answer, error, onRetry, onApply, onCha
                     </div>
                   )}
                   {d.places.length === 0 && <p className="rounded-2xl bg-chip py-12 text-center text-sub">장소가 없어요</p>}
-                  <ol className="grid sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-[14px]">
+                  <ol className="grid grid-cols-1 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-[14px]">
                     {d.places.map((p, i) => (
                       <PlaceCard key={p.id} place={p} order={i + 1} color={DAY_COLORS[d.index]!} choice={choice} needs={options.needs} next={d.places[i + 1]} km={d.km[i]} picked={p.id === picked} onPick={() => setPicked(p.id)} onShowMap={() => showOnMap(p.id)} onRemove={() => remove(d.index, p)}
                         onMove={{ before: i > 0 ? () => move(d.index, p, -1) : null, after: i < d.places.length - 1 ? () => move(d.index, p, 1) : null }} />
@@ -289,7 +290,7 @@ type CardProps = { place: Place; order: number; color: string; choice: PlanChoic
 function PlaceCard({ place, order, color, choice, needs, next, km, picked, onPick, onShowMap, onRemove, onMove }: CardProps) {
   const known = needs.filter((n) => place.needs[n.id]!.status !== "미확인");
   const source = known.flatMap((n) => place.needs[n.id]!.facts)[0]?.url;
-  const tips = (place.tips ?? []).slice(0, 2);
+  const tips = place.tips ?? [];
   // 설명이 있는 시설만 적는다. 있고 없고는 시설 그림이 알려 준다.
   const details = known.flatMap((n) => place.needs[n.id]!.short ?? []);
   const link = "inline-flex min-h-11 items-center text-deep underline underline-offset-4";
@@ -328,10 +329,14 @@ function PlaceCard({ place, order, color, choice, needs, next, km, picked, onPic
           </p>
         )}
         {tips.length > 0 && (
-          <div className="mt-4 rounded-xl bg-surface px-3.5 py-3 text-sm">
-            <h4 className="mb-1 text-deep">꿀팁</h4>
-            <Tips list={tips} name={place.name} />
-          </div>
+          <details className="group mt-4 rounded-xl bg-surface px-3.5 text-sm">
+            <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-2 text-deep">
+              <span>꿀팁<span className="sr-only"> {place.name}</span></span>
+              <span className="group-open:hidden">더보기 <span aria-hidden>▾</span></span>
+              <span className="hidden group-open:inline">접기 <span aria-hidden>▴</span></span>
+            </summary>
+            <div className="pb-3"><Tips list={tips} name={place.name} /></div>
+          </details>
         )}
         <p className="mt-2 flex flex-wrap gap-x-5 text-sm">
           <a className={link} href={place.mapUrl} target="_blank" rel="noreferrer">네이버 장소 정보<span className="sr-only"> {place.name}, 새 창</span></a>
